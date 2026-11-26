@@ -29,6 +29,10 @@ Legenda grande, centralizada, palavra por palavra. Trilha tensa e baixa. Imagens
 Filha descobre que o pai (Arlindo) escondeu R$ 4,2 milhões de um bolão da fábrica. Personagens: Narradora (~25 anos, sem nome), Arlindo, Cida (mãe), Léo (irmão), Zé (morto), Sônia (viúva do Zé), Valdir, Nena e Tião.
 Roteiros completos dos 7 episódios estão no PDF (páginas 8 a 14).
 
+## Série 2 — "O holerite" (tema trabalho)
+A narradora (~27, sem nome) descobre na impressora que a melhor amiga Paula, contratada no mesmo dia e no mesmo cargo, ganha o dobro (R$ 7.800 contra R$ 3.900). O aumento foi aprovado pela gerente (R. Moura) três dias depois de negar aumento à narradora. Roteiro do EP01 em `roteiros/O_holerite_EP01.md`; código em `video/src/holerite01`. Vozes: narradora "Bruna da Costa", Paula "Bea".
+Arquivos desta série: `O_holerite_EP01.mp4`, `O_holerite_EP02-A.mp4`…
+
 ## Validação (dia 8)
 Retenção > 40% (ótimo > 60%), taxa de voto > 0,5% (ótimo > 1%), retorno estável ou crescendo. Regras de decisão na seção 5 do PDF.
 

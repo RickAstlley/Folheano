@@ -2,6 +2,8 @@ import {Composition} from 'remotion';
 import {EP01} from './ep01/EP01';
 import timeline from './ep01/timeline.json';
 import {Sheet} from './Sheet';
+import {Holerite01} from './holerite01/Holerite01';
+import holeriteTl from './holerite01/timeline.json';
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -14,5 +16,6 @@ export const RemotionRoot: React.FC = () => (
     width={1080}
     height={1920}
   />
+  <Composition id="HOLERITE-EP01" component={Holerite01} durationInFrames={holeriteTl.durationInFrames} fps={30} width={1080} height={1920} />
   </>
 );

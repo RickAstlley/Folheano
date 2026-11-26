@@ -36,7 +36,7 @@ export const Captions: React.FC<{words: Word[]; hidden: [number, number][]; y?: 
   if (!page) return null;
   if (t * 1000 > page.startMs + page.durationMs + 700) return null;
 
-  const isPai = page.speaker === 'pai';
+  const isPai = page.speaker !== 'narradora'; // fala de personagem: itálico, entre aspas
   const appear = Math.min(1, (t * 1000 - page.startMs) / 120);
 
   return (
