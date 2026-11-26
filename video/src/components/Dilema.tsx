@@ -2,15 +2,16 @@ import {AbsoluteFill, Easing, spring, useCurrentFrame, useVideoConfig} from 'rem
 import {LogoMark} from './Logo';
 import {C, sans, serif} from '../theme';
 import {ease, lin} from '../lib/anim';
+import {SAFE} from './SafeZone';
 
 const Card: React.FC<{letter: string; text: string; color: string; p: number; fromLeft: boolean}> = ({letter, text, color, p, fromLeft}) => (
   <div
     style={{
-      width: 920,
+      width: SAFE.right - SAFE.left,
       display: 'flex',
       alignItems: 'center',
-      gap: 34,
-      padding: '38px 44px',
+      gap: 28,
+      padding: '30px 34px',
       borderRadius: 40,
       background: 'rgba(255,246,234,0.06)',
       border: `4px solid ${color}`,
@@ -19,10 +20,10 @@ const Card: React.FC<{letter: string; text: string; color: string; p: number; fr
       opacity: p,
     }}
   >
-    <div style={{width: 150, height: 150, borderRadius: 75, background: color, color: C.navy, fontFamily: serif, fontWeight: 700, fontSize: 104, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0}}>
+    <div style={{width: 124, height: 124, borderRadius: 62, background: color, color: C.navy, fontFamily: serif, fontWeight: 700, fontSize: 86, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0}}>
       {letter}
     </div>
-    <div style={{fontFamily: sans, fontWeight: 700, fontSize: 60, lineHeight: 1.12, color: C.cream}}>{text}</div>
+    <div style={{fontFamily: sans, fontWeight: 700, fontSize: 52, lineHeight: 1.12, color: C.cream}}>{text}</div>
   </div>
 );
 
@@ -42,22 +43,22 @@ export const Dilema: React.FC<{label: string; a: string; b: string; aT: number; 
           background: `radial-gradient(circle at ${30 + Math.sin(frame / 40) * 10}% 35%, ${C.teal}22, transparent 45%), radial-gradient(circle at ${70 + Math.cos(frame / 45) * 10}% 65%, ${C.pink}22, transparent 45%)`,
         }}
       />
-      <AbsoluteFill style={{alignItems: 'center'}}>
-        <div style={{marginTop: 130}}>
-          <LogoMark size={200} grow={grow} />
+      <div style={{position: 'absolute', left: SAFE.left, width: SAFE.right - SAFE.left, top: 0, bottom: 0, display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+        <div style={{marginTop: SAFE.top}}>
+          <LogoMark size={150} grow={grow} />
         </div>
         <div style={{marginTop: 20, fontFamily: sans, fontWeight: 600, fontSize: 34, letterSpacing: 8, color: C.yellow}}>{label}</div>
-        <div style={{marginTop: 60, fontFamily: serif, fontWeight: 700, fontSize: 104, color: C.cream}}>O que eu faço?</div>
-        <div style={{marginTop: 70, display: 'flex', flexDirection: 'column', gap: 46}}>
+        <div style={{marginTop: 30, fontFamily: serif, fontWeight: 700, fontSize: 92, color: C.cream}}>O que eu faço?</div>
+        <div style={{marginTop: 40, display: 'flex', flexDirection: 'column', gap: 30}}>
           <Card letter="A" text={a} color={C.teal} p={pa} fromLeft />
           <Card letter="B" text={b} color={C.pink} p={pb} fromLeft={false} />
         </div>
-        <div style={{marginTop: 90, padding: '26px 64px', borderRadius: 999, background: C.yellow, color: C.navy, fontFamily: sans, fontWeight: 800, fontSize: 66, transform: `scale(${pc * pulse})`, opacity: pc}}>
+        <div style={{marginTop: 50, padding: '22px 52px', borderRadius: 999, background: C.yellow, color: C.navy, fontFamily: sans, fontWeight: 800, fontSize: 58, transform: `scale(${pc * pulse})`, opacity: pc}}>
           COMENTA A OU B
         </div>
-        <div style={{marginTop: 34, fontFamily: sans, fontWeight: 500, fontSize: 36, color: 'rgba(255,246,234,0.8)', opacity: pc}}>A mais votada vira o próximo episódio.</div>
-        <div style={{position: 'absolute', bottom: 120, fontFamily: sans, fontWeight: 500, fontSize: 30, color: 'rgba(255,246,234,0.5)'}}>história fictícia · episódio novo todo dia às 20h</div>
-      </AbsoluteFill>
+        <div style={{marginTop: 24, fontFamily: sans, fontWeight: 500, fontSize: 32, color: 'rgba(255,246,234,0.8)', opacity: pc}}>A mais votada vira o próximo episódio.</div>
+        <div style={{marginTop: 18, fontFamily: sans, fontWeight: 500, fontSize: 26, color: 'rgba(255,246,234,0.5)'}}>história fictícia · episódio novo todo dia às 20h</div>
+      </div>
     </AbsoluteFill>
   );
 };

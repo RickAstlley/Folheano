@@ -1,6 +1,7 @@
 import {useMemo} from 'react';
 import {AbsoluteFill, useCurrentFrame, useVideoConfig} from 'remotion';
 import {C, sans, serifItalic} from '../theme';
+import {SAFE} from './SafeZone';
 
 type Word = {text: string; start: number; end: number; speaker: string};
 
@@ -8,7 +9,7 @@ type Word = {text: string; start: number; end: number; speaker: string};
  * Legenda palavra por palavra: mostra a frase curta atual e destaca em amarelo a palavra falada.
  * `hidden` recebe intervalos em segundos em que a legenda some (gancho, tela do dilema).
  */
-export const Captions: React.FC<{words: Word[]; hidden: [number, number][]; y?: number}> = ({words, hidden, y = 1290}) => {
+export const Captions: React.FC<{words: Word[]; hidden: [number, number][]; y?: number}> = ({words, hidden, y = 1150}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = frame / fps;
@@ -40,12 +41,13 @@ export const Captions: React.FC<{words: Word[]; hidden: [number, number][]; y?: 
   const appear = Math.min(1, (t * 1000 - page.startMs) / 120);
 
   return (
-    <AbsoluteFill style={{justifyContent: 'flex-start', alignItems: 'center', pointerEvents: 'none'}}>
+    <AbsoluteFill style={{pointerEvents: 'none'}}>
       <div
         style={{
           position: 'absolute',
           top: y,
-          width: 940,
+          left: SAFE.left,
+          width: SAFE.right - SAFE.left, // fora da coluna de ícones de TikTok e Reels
           textAlign: 'center',
           fontFamily: isPai ? serifItalic : sans,
           fontWeight: isPai ? 500 : 800,
