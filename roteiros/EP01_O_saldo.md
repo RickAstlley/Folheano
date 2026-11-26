@@ -12,11 +12,13 @@ Legenda: grande, centralizada, palavra por palavra, palavra falada em amarelo.
 ## Cena 1 · Gancho — 0:00 a 0:05
 
 **Texto na tela (0 a 3 s, grande, sobre a imagem):**
+
 > Meu pai ganhou na loteria e escondeu da família inteira.
 
 **Imagem:** close lento de um bilhete de loteria amassado sobre a mesa, luz baixa. Zoom de 100% a 108%.
 
 **Narração:**
+
 > Meu pai ganhou na loteria há três anos. E escondeu da família inteira.
 
 **Som:** drone grave entra já no primeiro frame. Sem silêncio inicial.
@@ -28,6 +30,7 @@ Legenda: grande, centralizada, palavra por palavra, palavra falada em amarelo.
 **Imagem:** mão de homem, dedos grossos, segurando um celular. Uma mão mais jovem aponta para a tela do app do banco.
 
 **Narração:**
+
 > Eu descobri sem querer. Fui ajudar ele a mexer no aplicativo do banco, porque ele nunca sabe.
 
 ---
@@ -37,6 +40,7 @@ Legenda: grande, centralizada, palavra por palavra, palavra falada em amarelo.
 **Imagem:** tela do celular em primeiro plano. O saldo conta de `R$ 0,00` até **`R$ 4.200.000,00`** em ~1,5 s e para. Um leve tremor da câmera quando o número para.
 
 **Narração:**
+
 > E apareceu o saldo. *(pausa de 1 s)* Quatro milhões e duzentos mil reais.
 
 **Som:** batida grave (impacto) quando o número para.
@@ -48,6 +52,7 @@ Legenda: grande, centralizada, palavra por palavra, palavra falada em amarelo.
 **Imagem:** o celular sai do quadro num puxão rápido (0,2 s, com motion blur). Fica a mão vazia por um instante.
 
 **Narração:**
+
 > Eu congelei. Ele pegou o celular da minha mão rápido demais.
 
 **Som:** drone corta junto com o puxão. Meio segundo de silêncio total, depois o drone volta.
@@ -73,9 +78,11 @@ Três imagens em sequência, cada uma com zoom lento.
 **Imagem:** portão de ferro à noite, luz de poste amarelada. Câmera se aproxima devagar.
 
 **Narração:**
+
 > Na hora de ir embora, ele me segurou no portão e falou baixinho:
 
 **Fala do pai (voz mais baixa e próxima; legenda em itálico, entre aspas):**
+
 > "Filha, você não viu nada. Ainda não é a hora. Confia em mim."
 
 **Som:** música baixa quase some durante a fala do pai.
@@ -87,6 +94,7 @@ Três imagens em sequência, cada uma com zoom lento.
 **Imagem:** mesa posta para o almoço de domingo, cadeiras vazias, toalha xadrez. Uma cadeira na ponta, em destaque.
 
 **Narração:**
+
 > Domingo tem almoço de família. Todo mundo vai estar lá. *(pausa)* E eu preciso decidir.
 
 ---
@@ -101,6 +109,7 @@ Três imagens em sequência, cada uma com zoom lento.
 Embaixo, pulsando: **Comenta A ou B.** Menor: *A mais votada vira o próximo episódio.*
 
 **Narração:**
+
 > A: conto tudo no almoço. B: fico calada e investigo sozinha. Comenta A ou B.
 
 **Som:** tique-taque de relógio baixo até o fim.
