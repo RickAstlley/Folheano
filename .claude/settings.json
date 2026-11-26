@@ -1,0 +1,14 @@
+{
+  "extraKnownMarketplaces": {
+    "alexgreensh-anidoodle": {
+      "source": { "source": "github", "repo": "alexgreensh/anidoodle" }
+    },
+    "javascript-animation-skills": {
+      "source": { "source": "github", "repo": "iart-ai/javascript-animation-skills" }
+    }
+  },
+  "enabledPlugins": {
+    "anidoodle@alexgreensh-anidoodle": true,
+    "javascript-animation-skills@javascript-animation-skills": true
+  }
+}

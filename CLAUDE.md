@@ -1,0 +1,42 @@
+# Folheando — histórias que você decide
+
+Novela interativa em vídeos curtos (Reels, TikTok, Shorts). Documento completo: `docs/Folheando_MVP.pdf`.
+
+## Formato
+- Episódios de 60 a 90 s, vertical 9:16 (1080 × 1920), narrados em primeira pessoa.
+- Todo episódio termina num dilema A ou B. O público vota nos comentários; a opção vencedora vira o episódio do dia seguinte.
+- Técnica "ramifica e junta": a partir do ep. 2, cada episódio tem duas aberturas curtas (A e B, 15 a 20 s) e um corpo comum. Só o ep. 7 tem dois finais completos.
+- Temporada 1 = 13 vídeos: EP01, EP02-A/B … EP06-A/B, EP07-A/B. Nomeie arquivos assim.
+- É ficção. Toda legenda e a bio dizem "história fictícia".
+
+## Anatomia de um episódio
+| Tempo | Conteúdo |
+|---|---|
+| 0–3 s | Frase-gancho em texto grande, voz já falando |
+| 3–8 s | "Anteriormente" (a partir do ep. 2) |
+| 8–25 s | Abertura A ou B: "vocês escolheram…" |
+| 25–75 s | Corpo comum, terminando numa revelação |
+| últimos 8 s | Tela do dilema com A e B + "Comenta A ou B" |
+
+Legenda grande, centralizada, palavra por palavra. Trilha tensa e baixa. Imagens lentas e escuras.
+
+## Identidade visual (do PDF)
+- Fundo azul-marinho escuro (~#12122B), texto creme (~#FFF6EA).
+- A = verde-água (~#2EC4B6), B = rosa (~#FF4F8B), ponto amarelo (~#FFC93C).
+- Títulos em serifa; texto em sans geométrica (estilo Poppins).
+
+## Temporada 1 — "O saldo"
+Filha descobre que o pai (Arlindo) escondeu R$ 4,2 milhões de um bolão da fábrica. Personagens: Narradora (~25 anos, sem nome), Arlindo, Cida (mãe), Léo (irmão), Zé (morto), Sônia (viúva do Zé), Valdir, Nena e Tião.
+Roteiros completos dos 7 episódios estão no PDF (páginas 8 a 14).
+
+## Validação (dia 8)
+Retenção > 40% (ótimo > 60%), taxa de voto > 0,5% (ótimo > 1%), retorno estável ou crescendo. Regras de decisão na seção 5 do PDF.
+
+## Skills instaladas
+Ficam em `.agents/skills/` (link em `.claude/skills/`) e em `skills-lock.json`. Plugins em `.claude/settings.json`.
+- Vídeo por código: `remotion-*` (melhor para montar episódios 9:16 com legenda e tela de dilema), `whiteboard-video`, `huashu-art-motion`, `manim-*`; plugins `anidoodle` e `javascript-animation-skills`.
+- Movimento e design: `motion-design`, `frontend-design`, `impeccable`, `canvas-design` (capas), `algorithmic-art`.
+- Imagem: `claude` (Claude Drawing, pintura por código), `nano-banana` (precisa do Gemini CLI e de chave do Google), `img2threejs`.
+- Verificação: `playwright-cli`.
+
+Peça uma skill pelo nome quando quiser usar uma específica.
