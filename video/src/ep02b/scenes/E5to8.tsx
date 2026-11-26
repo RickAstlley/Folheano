@@ -115,7 +115,7 @@ export const E6Bilhete: React.FC<P> = ({dur, start}) => {
             ))}
             <line x1={240} y1={640} x2={240} y2={1200} stroke="#E8A0A0" strokeWidth={2} />
             <g clipPath="url(#writeClip)">
-              <text x={280} y={960} fontFamily={serifItalic} fontStyle="italic" fontWeight={500} fontSize={124} fill="#1B2A6B">Me perdoa, Zé.</text>
+              <text x={265} y={955} fontFamily={serifItalic} fontStyle="italic" fontWeight={500} fontSize={100} fill="#1B2A6B">Me perdoa, Zé.</text>
             </g>
           </g>
         </svg>
