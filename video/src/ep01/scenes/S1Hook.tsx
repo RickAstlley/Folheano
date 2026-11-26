@@ -112,7 +112,8 @@ export const S1Hook: React.FC<{dur: number; start: number}> = ({dur}) => {
       <AbsoluteFill style={{alignItems: 'center', paddingTop: 330, opacity: textOut}}>
         <div style={{width: 960, textAlign: 'center', fontFamily: sans, fontWeight: 800, fontSize: 118, lineHeight: 1.04, color: C.cream, letterSpacing: -2}}>
           {words.map((w, i) => {
-            const s = spring({frame: frame - i * 3, fps, config: {damping: 14, stiffness: 180}});
+            // Começa já visível no frame 0 (é o quadro que aparece no feed), com um leve assentamento.
+            const s = spring({frame: frame + 14 - i * 2, fps, config: {damping: 14, stiffness: 180}});
             return (
               <span key={i}>
                 <span

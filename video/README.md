@@ -23,8 +23,10 @@ npx remotion studio
 ```
 
 ```bash
-npx remotion render EP01 out/EP01.mp4 --codec=h264 --crf=18
+npm run render:ep01
 ```
+
+O script renderiza e normaliza o áudio em −14 LUFS (padrão de Reels, TikTok e Shorts).
 
 O render usa o Chromium headless já instalado no ambiente e WebGL por software (`remotion.config.ts`).
 As fontes ficam em `public/fonts` porque o Chromium do render não acessa o Google Fonts por trás do proxy.
