@@ -20,7 +20,7 @@ export const Captions: React.FC<{words: Word[]; hidden: [number, number][]; y?: 
     let cur: Pg | null = null;
     words.forEach((w, i) => {
       const prev = words[i - 1];
-      const brk = !cur || cur.speaker !== w.speaker || cur.tokens.length >= 4 || (prev && /[.?!:]$/.test(prev.text)) || (prev && w.start - prev.end > 0.45);
+      const brk = !cur || cur.speaker !== w.speaker || cur.tokens.length >= 4 || (prev && /[.?!:]["”]?$/.test(prev.text)) || (prev && w.start - prev.end > 0.45);
       if (brk) {
         cur = {startMs: w.start * 1000, durationMs: 0, speaker: w.speaker, tokens: []};
         out.push(cur);

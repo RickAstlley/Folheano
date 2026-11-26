@@ -5,7 +5,7 @@ import {EXPR, Head, mixExpr, Person, useBlink} from '../../components/Characters
 import {ease, f, lin, rand} from '../../lib/anim';
 import {D, M} from '../marks';
 
-const Night: React.FC<{frame: number}> = ({frame}) => (
+export const Night: React.FC<{frame: number}> = ({frame}) => (
   <svg width={1080} height={1920}>
     <defs>
       <linearGradient id="sky6" x1="0" y1="0" x2="0" y2="1">

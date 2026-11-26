@@ -5,7 +5,8 @@
   "scripts": {
     "studio": "remotion studio",
     "render:ep01": "remotion render EP01 out/EP01_raw.mp4 --codec=h264 --crf=18 --audio-bitrate=192k && ffmpeg -v error -y -i out/EP01_raw.mp4 -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 -c:a aac -b:a 192k -ar 48000 out/EP01.mp4 && rm out/EP01_raw.mp4",
-    "render:holerite01": "remotion render HOLERITE-EP01 out/O_holerite_EP01_raw.mp4 --codec=h264 --crf=18 --audio-bitrate=192k && ffmpeg -v error -y -i out/O_holerite_EP01_raw.mp4 -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 -c:a aac -b:a 192k -ar 48000 out/O_holerite_EP01.mp4 && rm out/O_holerite_EP01_raw.mp4"
+    "render:holerite01": "remotion render HOLERITE-EP01 out/O_holerite_EP01_raw.mp4 --codec=h264 --crf=18 --audio-bitrate=192k && ffmpeg -v error -y -i out/O_holerite_EP01_raw.mp4 -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 -c:a aac -b:a 192k -ar 48000 out/O_holerite_EP01.mp4 && rm out/O_holerite_EP01_raw.mp4",
+    "render:ep02b": "remotion render EP02-B out/EP02-B_raw.mp4 --codec=h264 --crf=18 --audio-bitrate=192k && ffmpeg -v error -y -i out/EP02-B_raw.mp4 -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 -c:a aac -b:a 192k -ar 48000 out/EP02-B.mp4 && rm out/EP02-B_raw.mp4"
   },
   "dependencies": {
     "@react-three/fiber": "^8.18.0",
