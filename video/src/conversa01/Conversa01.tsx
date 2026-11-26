@@ -3,6 +3,7 @@ import {AbsoluteFill, Audio, Easing, Sequence, interpolate, spring, staticFile, 
 import {EXPR, Expr, Person, PersonBack, mixExpr} from '../components/Characters';
 import {LogoMark} from '../components/Logo';
 import {Grain} from '../components/Overlays';
+import {SAFE, SafeZoneOverlay} from '../components/SafeZone';
 import {C, sans, serifItalic} from '../theme';
 import {ease, f, lin, rand, shake} from '../lib/anim';
 import timeline from './timeline.json';
@@ -13,9 +14,10 @@ type Ev = {
   start: number; typingStart?: number; typingDur?: number; audioDur?: number;
 };
 const EVENTS = timeline.events as Ev[];
-const TOP_H = 900;
+const TOP_H = 720; // cena de cima; o celular fica dentro da zona segura (y 690 a 1440)
 const END = EVENTS.find((e) => e.kind === 'end')!.start;
 const NOTIFY = EVENTS.find((e) => e.kind === 'notify')!;
+const HOOK_END = EVENTS[0].audioDur! - 0.1;
 const CHAT_SWITCH = NOTIFY.start + 1.1;
 
 const EXPRS: Record<string, Expr> = {
@@ -35,9 +37,9 @@ const sceneAt = (t: number) => {
 };
 
 /* ---------- Cenários de cima ---------- */
-const ThoughtBubble: React.FC<{text: string; p: number; x: number; y: number}> = ({text, p, x, y}) => (
-  <div style={{position: 'absolute', left: x, top: y, transform: `scale(${0.6 + 0.4 * p})`, transformOrigin: '10% 100%', opacity: p}}>
-    <div style={{background: '#FFF6EA', borderRadius: 60, padding: '22px 38px', fontFamily: serifItalic, fontStyle: 'italic', fontWeight: 500, fontSize: 54, lineHeight: 1.1, color: C.navy, boxShadow: '0 12px 40px rgba(0,0,0,0.45)', maxWidth: 520}}>{text}</div>
+const ThoughtBubble: React.FC<{text: string; p: number; x: number; y: number; frame: number}> = ({text, p, x, y, frame}) => (
+  <div style={{position: 'absolute', left: x, top: y + Math.sin(frame / 12) * 6, transform: `scale(${p})`, transformOrigin: '10% 100%', opacity: Math.min(1, p * 1.5)}}>
+    <div style={{background: '#FFF6EA', borderRadius: 60, padding: '22px 38px', fontFamily: serifItalic, fontStyle: 'italic', fontWeight: 500, fontSize: 50, lineHeight: 1.1, color: C.navy, boxShadow: '0 12px 40px rgba(0,0,0,0.45)', maxWidth: 440}}>{text}</div>
     <div style={{position: 'absolute', left: 30, bottom: -34, width: 30, height: 30, borderRadius: 15, background: '#FFF6EA'}} />
     <div style={{position: 'absolute', left: 10, bottom: -62, width: 18, height: 18, borderRadius: 9, background: '#FFF6EA'}} />
   </div>
@@ -47,8 +49,11 @@ const BiaRoom: React.FC<{t: number; ev?: Ev; frame: number}> = ({t, ev, frame}) 
   const think = ev?.kind === 'think' ? ev : undefined;
   const expr = EXPRS[ev?.expr ?? 'neutral'] ?? EXPR.neutral;
   const stand = ev?.standUp ? lin(t, [ev.start + 0.3, ev.start + 0.9], [0, 1]) : 0;
-  const zoom = 1.05 + Math.sin(frame / 90) * 0.02 + (think ? 0.06 : 0);
+  const {fps} = useVideoConfig();
+  const zoom = 1.04 + Math.sin(frame / 90) * 0.015 + (think ? 0.05 : 0);
   const sh = ev?.expr === 'shock' && ev.kind === 'think' ? shake(frame, f(ev.start), 10, 8) : {x: 0, y: 0};
+  const startle = ev?.expr === 'shock' ? spring({frame: frame - f(ev.start), fps, config: {damping: 9, stiffness: 220}}) : 0;
+  const breathe = Math.sin(frame / 22) * 0.008;
   return (
     <AbsoluteFill style={{background: '#211C33', transform: `translate(${sh.x}px, ${sh.y}px) scale(${zoom})`}}>
       <svg width={1080} height={TOP_H}>
@@ -66,7 +71,7 @@ const BiaRoom: React.FC<{t: number; ev?: Ev; frame: number}> = ({t, ev, frame}) 
         <rect x={80} y={700} width={920} height={200} fill="#3A2C4A" />
       </svg>
       <svg width={1080} height={TOP_H} style={{position: 'absolute', left: 0, top: 0}}>
-        <g transform={`translate(400 ${215 - stand * 60}) scale(0.58)`}>
+        <g transform={`translate(400 ${300 - stand * 60 - startle * 18 + (1 - startle) * 0}) scale(${0.52 * (1 + breathe)}) rotate(${-startle * 3 * (1 - lin(t, [ev?.start ?? 0, (ev?.start ?? 0) + 0.8], [0, 1]))})`}>
           <Person
             who="bia"
             id="bia"
@@ -80,14 +85,17 @@ const BiaRoom: React.FC<{t: number; ev?: Ev; frame: number}> = ({t, ev, frame}) 
           />
         </g>
       </svg>
-      <AbsoluteFill style={{background: 'radial-gradient(circle at 37% 40%, rgba(90,150,255,0.22), rgba(0,0,0,0) 30%)', mixBlendMode: 'screen'}} />
-      {think && <ThoughtBubble text={think.text!} p={lin(t, [think.start, think.start + 0.25], [0, 1]) * lin(t, [think.start + think.audioDur! + 0.25, think.start + think.audioDur! + 0.45], [1, 0])} x={520} y={60} />}
+      <AbsoluteFill style={{background: 'radial-gradient(circle at 37% 55%, rgba(90,150,255,0.22), rgba(0,0,0,0) 30%)', mixBlendMode: 'screen'}} />
+      {think && <ThoughtBubble text={think.text!} p={spring({frame: frame - f(think.start), fps, config: {damping: 11, stiffness: 200}}) * lin(t, [think.start + think.audioDur! + 0.15, think.start + think.audioDur! + 0.35], [1, 0])} x={430} y={250} frame={frame} />}
     </AbsoluteFill>
   );
 };
 
 const RafaBar: React.FC<{t: number; ev?: Ev; frame: number}> = ({ev, frame}) => {
   const expr = EXPRS[ev?.expr ?? 'neutral'] ?? EXPR.neutral;
+  const laughing = ev?.expr === 'laugh';
+  const bob = laughing ? Math.abs(Math.sin(frame / 3)) * -10 : Math.sin(frame / 22) * 3;
+  const tilt = laughing ? Math.sin(frame / 3) * 3 : ev?.expr === 'nervous' ? Math.sin(frame / 6) * 2 : 0;
   return (
     <AbsoluteFill style={{background: '#0B0D1E', transform: `scale(${1.04 + Math.sin(frame / 80) * 0.02})`}}>
       <svg width={1080} height={TOP_H}>
@@ -106,7 +114,7 @@ const RafaBar: React.FC<{t: number; ev?: Ev; frame: number}> = ({ev, frame}) => 
       </svg>
       <AbsoluteFill style={{background: 'radial-gradient(ellipse at 35% 20%, rgba(255,78,114,0.25), rgba(0,0,0,0) 45%)', mixBlendMode: 'screen'}} />
       <svg width={1080} height={TOP_H} style={{position: 'absolute', left: 0, top: 0}}>
-        <g transform="translate(840 180) scale(0.52)">
+        <g transform={`translate(700 ${300 + bob}) scale(0.48) rotate(${tilt})`}>
           <Person who="rafa" id="rafa" pose="stand" expr={expr} look={{x: -0.1, y: 0.8}} arms={{left: {elbow: [-200, 480], hand: [-40, 420]}, right: {elbow: [210, 500], hand: [140, 640]}}} holdPhone="left" phoneGlow={1} blinkSeed={6} />
         </g>
       </svg>
@@ -131,7 +139,7 @@ const OutraBar: React.FC<{frame: number}> = ({frame}) => (
     </svg>
     {/* a outra: silhueta com luz de neon no contorno */}
     <svg width={1080} height={TOP_H} style={{position: 'absolute', left: 0, top: 0}}>
-      <g transform="translate(330 300)">
+      <g transform="translate(330 400) scale(0.62)">
         <path d="M -130 -40 C -150 -200 150 -200 130 -40 C 150 60 160 160 120 260 L -120 260 C -160 160 -150 60 -130 -40 Z" fill="#05040A" stroke="#FF4E72" strokeWidth={5} opacity={0.98} />
         <path d="M -230 600 C -230 380 -150 300 0 300 C 150 300 230 380 230 600 Z" fill="#05040A" stroke="#2EC4B6" strokeWidth={4} />
         <rect x={150} y={420} width={60} height={110} rx={8} fill="#E8A55A" opacity={0.6} />
@@ -139,7 +147,7 @@ const OutraBar: React.FC<{frame: number}> = ({frame}) => (
       <rect x={0} y={760} width={1080} height={140} fill="#14111E" />
     </svg>
     <AbsoluteFill style={{background: 'radial-gradient(ellipse at 15% 30%, rgba(255,78,114,0.2), rgba(0,0,0,0) 45%)', mixBlendMode: 'screen'}} />
-    <div style={{position: 'absolute', left: 280, top: 150, fontFamily: sans, fontWeight: 800, fontSize: 120, color: '#FF4E72', opacity: 0.25 + 0.15 * Math.sin(frame / 10)}}>?</div>
+    <div style={{position: 'absolute', left: 300, top: 250, fontFamily: sans, fontWeight: 800, fontSize: 110, color: '#FF4E72', opacity: 0.25 + 0.15 * Math.sin(frame / 10)}}>?</div>
   </AbsoluteFill>
 );
 
@@ -161,15 +169,17 @@ const bubblesFor = (chat: string, t: number): Bubble[] => {
   return out;
 };
 
-const ChatBubble: React.FC<{b: Bubble; t: number; time: string}> = ({b, t, time}) => {
+const ChatBubble: React.FC<{b: Bubble; t: number; time: string; frame: number}> = ({b, t, time, frame}) => {
+  const {fps} = useVideoConfig();
   const mine = b.from === 'bia';
-  const p = lin(t, [b.at, b.at + 0.18], [0, 1]);
+  const p = spring({frame: frame - Math.round(b.at * 30), fps, config: {damping: 13, stiffness: 190}});
+  const grow = lin(t, [b.at, b.at + 0.2], [0, 1]);
   return (
-    <div style={{display: 'flex', justifyContent: mine ? 'flex-end' : 'flex-start', margin: '10px 26px', transform: `scale(${0.85 + 0.15 * p}) translateY(${(1 - p) * 20}px)`, transformOrigin: mine ? '100% 100%' : '0% 100%', opacity: p}}>
+    <div style={{maxHeight: grow * 240, overflow: 'visible', display: 'flex', justifyContent: mine ? 'flex-end' : 'flex-start', margin: `${8 * grow}px 22px`, transform: `scale(${0.7 + 0.3 * p})`, transformOrigin: mine ? '100% 100%' : '0% 100%', opacity: Math.min(1, grow * 2)}}>
       <div
         style={{
-          maxWidth: 680,
-          padding: '18px 26px 14px',
+          maxWidth: 600,
+          padding: '16px 24px 12px',
           borderRadius: 30,
           borderBottomRightRadius: mine ? 8 : 30,
           borderBottomLeftRadius: mine ? 30 : 8,
@@ -178,8 +188,8 @@ const ChatBubble: React.FC<{b: Bubble; t: number; time: string}> = ({b, t, time}
           fontFamily: sans,
           fontStyle: b.deleted ? 'italic' : 'normal',
           fontWeight: 500,
-          fontSize: 44,
-          lineHeight: 1.25,
+          fontSize: 40,
+          lineHeight: 1.22,
           boxShadow: b.bomb && !b.deleted ? `0 0 0 4px ${C.pink}, 0 10px 30px rgba(0,0,0,0.35)` : '0 6px 18px rgba(0,0,0,0.3)',
         }}
       >
@@ -193,7 +203,7 @@ const ChatBubble: React.FC<{b: Bubble; t: number; time: string}> = ({b, t, time}
 const Phone: React.FC<{t: number; frame: number}> = ({t, frame}) => {
   const chat = t >= CHAT_SWITCH ? 'outra' : 'rafa';
   const slide = ease(t, [CHAT_SWITCH - 0.25, CHAT_SWITCH + 0.15], [0, 1]);
-  const bubbles = bubblesFor(chat, t).slice(-7);
+  const bubbles = bubblesFor(chat, t).slice(-6);
   const typingEv = EVENTS.find((e) => e.kind === 'msg' && e.chat === chat && t >= e.typingStart! && t < e.start);
   const otherTyping = typingEv && typingEv.from !== 'bia';
   const myTyping = typingEv && typingEv.from === 'bia' ? typingEv : undefined;
@@ -209,57 +219,52 @@ const Phone: React.FC<{t: number; frame: number}> = ({t, frame}) => {
     <div
       style={{
         position: 'absolute',
-        left: 60,
-        top: 860 - bombK * 120,
-        width: 960,
-        height: 1200,
-        borderRadius: 64,
+        left: SAFE.left,
+        top: 690 - bombK * 40 + Math.sin(frame / 40) * 4,
+        width: SAFE.right - SAFE.left,
+        height: SAFE.bottom - 690,
+        borderRadius: 56,
         background: '#0E1226',
         border: '14px solid #1B1E2E',
         boxShadow: '0 -20px 60px rgba(0,0,0,0.6)',
         overflow: 'hidden',
-        transform: `translate(${sh.x}px, ${sh.y}px) scale(${1 + bombK * 0.06})`,
+        transform: `translate(${sh.x}px, ${sh.y}px) scale(${1 + bombK * 0.04}) rotate(${Math.sin(frame / 55) * 0.4}deg)`,
         transformOrigin: '50% 30%',
       }}
     >
-      {/* barra de status */}
-      <div style={{display: 'flex', justifyContent: 'space-between', padding: '16px 40px 0', fontFamily: sans, fontWeight: 600, fontSize: 28, color: 'rgba(249,237,206,0.85)'}}>
-        <span>{clock}</span>
-        <span>▮▮▮ 78%</span>
-      </div>
       {/* cabeçalho da conversa */}
-      <div style={{display: 'flex', alignItems: 'center', gap: 22, padding: '18px 30px', borderBottom: '2px solid rgba(249,237,206,0.08)', transform: `translateX(${chat === 'outra' ? (1 - slide) * 300 : 0}px)`}}>
+      <div style={{display: 'flex', alignItems: 'center', gap: 20, padding: '16px 26px', borderBottom: '2px solid rgba(249,237,206,0.08)', transform: `translateX(${chat === 'outra' ? (1 - slide) * 300 : 0}px)`}}>
         <span style={{fontSize: 44, color: C.teal}}>‹</span>
-        <div style={{width: 84, height: 84, borderRadius: 42, background: chat === 'rafa' ? C.pink : '#5A5F6E', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: sans, fontWeight: 800, fontSize: 40, color: C.navy}}>
+        <div style={{width: 76, height: 76, borderRadius: 38, background: chat === 'rafa' ? C.pink : '#5A5F6E', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: sans, fontWeight: 800, fontSize: 40, color: C.navy}}>
           {chat === 'rafa' ? 'R' : '?'}
         </div>
         <div>
-          <div style={{fontFamily: sans, fontWeight: 700, fontSize: 40, color: '#F9EDCE'}}>{name}</div>
+          <div style={{fontFamily: sans, fontWeight: 700, fontSize: 36, color: '#F9EDCE'}}>{name}</div>
           <div style={{fontFamily: sans, fontWeight: 500, fontSize: 28, color: otherTyping ? C.teal : 'rgba(249,237,206,0.6)'}}>{status}</div>
         </div>
       </div>
       {/* mensagens, empilhadas de baixo pra cima */}
-      <div style={{position: 'absolute', left: 0, right: 0, top: 170, bottom: 260, display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', overflow: 'hidden', backgroundImage: 'radial-gradient(rgba(249,237,206,0.05) 2px, transparent 2px)', backgroundSize: '40px 40px', transform: `translateX(${chat === 'outra' ? (1 - slide) * 960 : 0}px)`}}>
+      <div style={{position: 'absolute', left: 0, right: 0, top: 112, bottom: 118, display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', overflow: 'hidden', backgroundImage: 'radial-gradient(rgba(249,237,206,0.05) 2px, transparent 2px)', backgroundSize: '40px 40px', transform: `translateX(${chat === 'outra' ? (1 - slide) * 960 : 0}px)`}}>
         {bubbles.map((b) => (
-          <ChatBubble key={b.key} b={b} t={t} time={clock} />
+          <ChatBubble key={b.key} b={b} t={t} time={clock} frame={frame} />
         ))}
         {otherTyping && (
           <div style={{margin: '10px 26px', display: 'flex'}}>
             <div style={{background: '#F9EDCE', borderRadius: 30, padding: '22px 30px', display: 'flex', gap: 12}}>
               {[0, 1, 2].map((i) => (
-                <div key={i} style={{width: 18, height: 18, borderRadius: 9, background: C.navy, opacity: 0.35 + 0.65 * Math.abs(Math.sin(frame / 5 - i * 0.8))}} />
+                <div key={i} style={{width: 16, height: 16, borderRadius: 8, background: C.navy, opacity: 0.45 + 0.55 * Math.abs(Math.sin(frame / 5 - i * 0.8)), transform: `translateY(${-Math.abs(Math.sin(frame / 5 - i * 0.8)) * 8}px)`}} />
               ))}
             </div>
           </div>
         )}
       </div>
       {/* campo de digitar */}
-      <div style={{position: 'absolute', left: 24, right: 24, bottom: 120, height: 100, borderRadius: 50, background: 'rgba(249,237,206,0.1)', display: 'flex', alignItems: 'center', padding: '0 34px', fontFamily: sans, fontSize: 38, color: typed ? '#F9EDCE' : 'rgba(249,237,206,0.4)'}}>
+      <div style={{position: 'absolute', left: 20, right: 20, bottom: 18, height: 84, borderRadius: 42, background: 'rgba(249,237,206,0.1)', display: 'flex', alignItems: 'center', padding: '0 30px', fontFamily: sans, fontSize: 34, color: typed ? '#F9EDCE' : 'rgba(249,237,206,0.4)'}}>
         {typed || 'Mensagem'}
         {myTyping && <span style={{opacity: frame % 20 < 10 ? 1 : 0, color: C.teal}}>|</span>}
       </div>
       {/* notificação da mensagem desconhecida */}
-      <div style={{position: 'absolute', left: 24, right: 24, top: 20 + (1 - notifyP) * -200, opacity: notifyP, background: '#F9EDCE', borderRadius: 30, padding: '22px 30px', boxShadow: '0 20px 50px rgba(0,0,0,0.5)'}}>
+      <div style={{position: 'absolute', left: 20, right: 20, top: 14 + (1 - notifyP) * -200, opacity: notifyP, background: '#F9EDCE', borderRadius: 30, padding: '22px 30px', boxShadow: '0 20px 50px rgba(0,0,0,0.5)'}}>
         <div style={{fontFamily: sans, fontWeight: 700, fontSize: 30, color: C.navy}}>+55 11 98•••-••47</div>
         <div style={{fontFamily: sans, fontWeight: 500, fontSize: 36, color: C.navy}}>{NOTIFY.text}</div>
       </div>
@@ -271,15 +276,15 @@ const Phone: React.FC<{t: number; frame: number}> = ({t, frame}) => {
 const Hook: React.FC<{frame: number}> = ({frame}) => {
   const {fps} = useVideoConfig();
   const words = [{t: 'MEU NAMORADO'}, {t: 'MANDOU PRA MIM'}, {t: 'UMA MENSAGEM'}, {t: 'QUE ERA PRA'}, {t: 'OUTRA.', hi: true}];
-  const out = lin(frame, [f(3.9), f(4.3)], [1, 0]);
+  const out = lin(frame, [f(HOOK_END) - 8, f(HOOK_END)], [1, 0]);
   return (
-    <AbsoluteFill style={{height: TOP_H, alignItems: 'center', justifyContent: 'center', background: 'rgba(10,10,26,0.55)', opacity: out}}>
-      <div style={{textAlign: 'center', fontFamily: sans, fontWeight: 800, fontSize: 96, lineHeight: 1.06, color: C.cream, letterSpacing: -2}}>
+    <AbsoluteFill style={{height: TOP_H, background: 'rgba(10,10,26,0.6)', opacity: out}}>
+      <div style={{position: 'absolute', left: SAFE.left, width: SAFE.right - SAFE.left, top: SAFE.top + 4, textAlign: 'center', fontFamily: sans, fontWeight: 800, fontSize: 76, lineHeight: 1.06, color: C.cream, letterSpacing: -2}}>
         {words.map((w, i) => {
           const s = spring({frame: frame + 14 - i * 2, fps, config: {damping: 14, stiffness: 180}});
           return (
             <div key={i} style={{transform: `translateY(${(1 - s) * 30}px)`, opacity: s}}>
-              <span style={{background: w.hi ? C.yellow : 'transparent', color: w.hi ? C.navy : C.cream, padding: w.hi ? '0 22px' : 0, borderRadius: 10, fontSize: w.hi ? 130 : 96, textShadow: w.hi ? 'none' : '0 8px 30px rgba(0,0,0,0.85)'}}>{w.t}</span>
+              <span style={{background: w.hi ? C.yellow : 'transparent', color: w.hi ? C.navy : C.cream, padding: w.hi ? '0 22px' : 0, borderRadius: 10, fontSize: w.hi ? 100 : 76, textShadow: w.hi ? 'none' : '0 8px 30px rgba(0,0,0,0.85)'}}>{w.t}</span>
             </div>
           );
         })}
@@ -292,39 +297,76 @@ const EndCard: React.FC<{frame: number}> = ({frame}) => {
   const {fps} = useVideoConfig();
   const s = spring({frame, fps, config: {damping: 14, stiffness: 140}});
   return (
-    <AbsoluteFill style={{background: C.navy, alignItems: 'center', opacity: lin(frame, [0, 8], [0, 1])}}>
-      <AbsoluteFill style={{background: `radial-gradient(circle at 50% 45%, ${C.pink}33, transparent 55%)`}} />
-      <div style={{marginTop: 360}}>
+    <AbsoluteFill style={{background: C.navy}}>
+      <AbsoluteFill style={{background: `radial-gradient(circle at 44% 45%, ${C.pink}33, transparent 55%)`}} />
+      <div style={{position: 'absolute', left: SAFE.left, width: SAFE.right - SAFE.left, top: 0, bottom: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', transform: `scale(${1.12 - 0.12 * s})`}}>
+      <div style={{marginTop: 300}}>
         <LogoMark size={190} grow={s} />
       </div>
       <div style={{marginTop: 26, fontFamily: sans, fontWeight: 600, fontSize: 34, letterSpacing: 8, color: C.yellow}}>CONVERSAS · FOLHEANDO</div>
-      <div style={{marginTop: 80, fontFamily: sans, fontWeight: 800, fontSize: 150, lineHeight: 0.98, color: C.cream, textAlign: 'center', transform: `scale(${0.8 + 0.2 * s})`}}>
+      <div style={{marginTop: 70, fontFamily: sans, fontWeight: 800, fontSize: 140, lineHeight: 0.98, color: C.cream, textAlign: 'center'}}>
         PARTE 2<br />
         <span style={{color: C.pink}}>AMANHÃ</span>
       </div>
-      <div style={{marginTop: 60, padding: '24px 56px', borderRadius: 999, background: C.yellow, color: C.navy, fontFamily: sans, fontWeight: 800, fontSize: 54}}>12h · SEGUE PRA NÃO PERDER</div>
-      <div style={{position: 'absolute', bottom: 120, fontFamily: sans, fontWeight: 500, fontSize: 30, color: 'rgba(255,246,234,0.5)'}}>história fictícia</div>
+      <div style={{marginTop: 60, padding: '22px 44px', borderRadius: 999, background: C.yellow, color: C.navy, fontFamily: sans, fontWeight: 800, fontSize: 46}}>12h · SEGUE PRA NÃO PERDER</div>
+      <div style={{marginTop: 40, fontFamily: sans, fontWeight: 500, fontSize: 30, color: 'rgba(255,246,234,0.55)'}}>história fictícia</div>
+      </div>
+      <AbsoluteFill style={{background: '#FFFFFF', opacity: lin(frame, [0, 2, 9], [0.85, 0.85, 0])}} />
     </AbsoluteFill>
   );
 };
 
 /* ---------- Composição ---------- */
-export const Conversa01: React.FC = () => {
+const nameAt = (t: number) => (t < HOOK_END ? 'bia' : sceneAt(t)?.scene ?? 'bia');
+const evAt = (t: number) => (t < HOOK_END ? undefined : sceneAt(t));
+
+// Momentos em que a cena de cima troca (para a transição)
+const CHANGES: number[] = [];
+{
+  let prev = nameAt(0);
+  for (let fr = 1; fr < f(END); fr++) {
+    const n = nameAt(fr / 30);
+    if (n !== prev) CHANGES.push(fr / 30);
+    prev = n;
+  }
+}
+const TRANS = 0.3;
+
+const TopScene: React.FC<{name: string; t: number; frame: number}> = ({name, t, frame}) =>
+  name === 'rafa' ? <RafaBar t={t} ev={evAt(t)} frame={frame} /> : name === 'outra' ? <OutraBar frame={frame} /> : <BiaRoom t={t} ev={evAt(t)} frame={frame} />;
+
+export const Conversa01: React.FC<{showSafe?: boolean}> = ({showSafe = false}) => {
   const frame = useCurrentFrame();
   const t = frame / 30;
-  const ev = sceneAt(t);
-  const sceneName = t < 5.2 ? 'bia' : ev?.scene ?? 'bia';
   const cl = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
+  const change = CHANGES.find((c) => t >= c && t < c + TRANS);
+  const p = change !== undefined ? Easing.inOut(Easing.cubic)((t - change) / TRANS) : 1;
+  const blur = change !== undefined ? Math.sin(Math.PI * p) * 14 : 0;
+  // pulso rosa nas bordas quando chega mensagem-bomba
+  const bombTimes = EVENTS.filter((e) => e.kind === 'msg' && e.bomb).map((e) => (e.split ? e.start + e.audioDur! * (e.splitAt ?? 0.5) : e.start));
+  const pulse = Math.max(0, ...bombTimes.map((b) => lin(t, [b, b + 0.1, b + 0.9], [0, 1, 0])));
   return (
-    <AbsoluteFill style={{background: '#0A0B18'}}>
+    <AbsoluteFill style={{background: 'linear-gradient(180deg, #0A0B18 0%, #0A0B18 60%, #14162B 100%)'}}>
       {t < END ? (
         <>
           <AbsoluteFill style={{height: TOP_H, overflow: 'hidden'}}>
-            {sceneName === 'rafa' ? <RafaBar t={t} ev={ev} frame={frame} /> : sceneName === 'outra' ? <OutraBar frame={frame} /> : <BiaRoom t={t} ev={t < 5.2 ? undefined : ev} frame={frame} />}
-            <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0) 70%, rgba(10,11,24,0.9) 100%)'}} />
-            {t < 4.4 && <Hook frame={frame} />}
+            {change !== undefined ? (
+              <>
+                <AbsoluteFill style={{transform: `translateX(${-p * 1080}px)`, filter: `blur(${blur}px)`}}>
+                  <TopScene name={nameAt(change - 0.01)} t={change - 0.01} frame={frame} />
+                </AbsoluteFill>
+                <AbsoluteFill style={{transform: `translateX(${(1 - p) * 1080}px)`, filter: `blur(${blur}px)`}}>
+                  <TopScene name={nameAt(t)} t={t} frame={frame} />
+                </AbsoluteFill>
+              </>
+            ) : (
+              <TopScene name={nameAt(t)} t={t} frame={frame} />
+            )}
+            <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0) 72%, rgba(10,11,24,0.95) 100%)'}} />
+            {t < HOOK_END + 0.1 && <Hook frame={frame} />}
           </AbsoluteFill>
           <Phone t={t} frame={frame} />
+          <AbsoluteFill style={{boxShadow: `inset 0 0 ${160 * pulse}px ${60 * pulse}px rgba(255,78,114,${0.55 * pulse})`, pointerEvents: 'none'}} />
         </>
       ) : (
         <Sequence from={f(END)}>
@@ -376,7 +418,13 @@ export const Conversa01: React.FC = () => {
         <Audio src={staticFile('sfx/msg_recebida.mp3')} volume={0.7} />
       </Sequence>
       <Audio src={staticFile('sfx/trilha.mp3')} loop volume={(fr) => interpolate(fr / 30, [0, 1, END - 1, END + 3.5, END + 4.2], [0, 0.12, 0.12, 0.2, 0], cl)} />
-      <Audio src={staticFile('sfx/bar.mp3')} loop volume={(fr) => (['rafa', 'outra'].includes(sceneAt(fr / 30)?.scene ?? '') && fr / 30 > 5.2 && fr / 30 < END ? 0.12 : 0)} />
+      <Audio src={staticFile('sfx/bar.mp3')} loop volume={(fr) => (['rafa', 'outra'].includes(nameAt(fr / 30)) && fr / 30 < END ? 0.12 : 0)} />
+      {CHANGES.map((c) => (
+        <Sequence key={`w${c}`} from={f(c)} durationInFrames={20} name="Transição">
+          <Audio src={staticFile('sfx/puxao.mp3')} volume={0.18} />
+        </Sequence>
+      ))}
+      {showSafe && <SafeZoneOverlay />}
     </AbsoluteFill>
   );
 };

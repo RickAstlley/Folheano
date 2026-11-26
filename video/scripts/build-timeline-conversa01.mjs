@@ -8,30 +8,39 @@ const dur = (a) => parseFloat(execFileSync('ffprobe', ['-v', 'error', '-show_ent
 
 let t = 0;
 const out = [];
+let firstMsg = true;
 for (const e of events) {
   const ev = {...e};
   const len = (e.text ?? (e.split ?? []).join(' ')).length;
   if (e.kind === 'hook') {
+    ev.audio = 'hook_fast'; // gancho 20% mais rápido
     ev.start = 0;
-    ev.audioDur = dur(e.audio);
-    t = ev.audioDur + 0.4;
+    ev.audioDur = dur(ev.audio);
+    t = ev.audioDur + 0.15;
   } else if (e.kind === 'msg') {
-    ev.typingStart = t;
-    ev.typingDur = e.from === 'bia' ? Math.min(1.8, 0.5 + len * 0.035) : 1.0;
-    t += ev.typingDur;
+    ev.typingDur = e.from === 'bia' ? Math.min(1.3, 0.4 + len * 0.025) : 0.7;
+    if (firstMsg) {
+      // o "digitando…" do primeiro contato já aparece por baixo do gancho
+      ev.typingDur = 1.0;
+      ev.typingStart = t - 1.0;
+      firstMsg = false;
+    } else {
+      ev.typingStart = t;
+      t += ev.typingDur;
+    }
     ev.start = t;
     ev.audioDur = dur(e.audio);
-    t += ev.audioDur + 0.35;
+    t += ev.audioDur + 0.25;
   } else if (e.kind === 'think') {
     ev.start = t;
     ev.audioDur = dur(e.audio);
-    t += ev.audioDur + 0.3;
+    t += ev.audioDur + 0.2;
   } else if (e.kind === 'notify') {
     ev.start = t;
-    t += 1.6;
+    t += 1.3;
   } else if (e.kind === 'end') {
-    ev.start = t + 0.3;
-    t = ev.start + 4.2;
+    ev.start = t + 0.2;
+    t = ev.start + 3.5;
   }
   out.push(ev);
 }
