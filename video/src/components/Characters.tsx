@@ -35,7 +35,7 @@ export const mixExpr = (a: Expr, b: Expr, t: number): Expr => {
 
 /* ---------- Estilo de cada personagem ---------- */
 
-export type Who = 'narradora' | 'arlindo' | 'cida' | 'leo' | 'nar2' | 'paula' | 'gerente';
+export type Who = 'narradora' | 'arlindo' | 'cida' | 'leo' | 'nar2' | 'paula' | 'gerente' | 'bia' | 'rafa';
 
 const STYLE: Record<Who, {skin: string; shade: string; hair: string; hairHi: string; brow: string; lip: string; iris: string; cloth: string; clothShade: string}> = {
   narradora: {skin: '#A86A47', shade: '#8A5236', hair: '#2A1A14', hairHi: '#4A2E22', brow: '#24150F', lip: '#7A3B33', iris: '#4A2A18', cloth: '#2F6F6A', clothShade: '#22524E'},
@@ -45,6 +45,8 @@ const STYLE: Record<Who, {skin: string; shade: string; hair: string; hairHi: str
   nar2: {skin: '#6E4129', shade: '#55311E', hair: '#1A110D', hairHi: '#3A2A20', brow: '#140C08', lip: '#6B3027', iris: '#2B1A10', cloth: '#8E7CC3', clothShade: '#6F5FA3'},
   paula: {skin: '#D9A47E', shade: '#BF8862', hair: '#141414', hairHi: '#3A3A3A', brow: '#1C1C1C', lip: '#B4584E', iris: '#3B2A1E', cloth: '#7FB3D5', clothShade: '#5E93B8'},
   gerente: {skin: '#C68C66', shade: '#A8714E', hair: '#4A3427', hairHi: '#7A5A44', brow: '#3B281D', lip: '#8E3B3B', iris: '#3A2618', cloth: '#6E2337', clothShade: '#521A29'},
+  bia: {skin: '#C98E6A', shade: '#AD7350', hair: '#5A2E1E', hairHi: '#8A4A30', brow: '#4A2618', lip: '#A0463E', iris: '#4A2C18', cloth: '#E07A5F', clothShade: '#B8604A'},
+  rafa: {skin: '#9A6648', shade: '#7C4F35', hair: '#151110', hairHi: '#2C2420', brow: '#151110', lip: '#6E3A2E', iris: '#2B1A10', cloth: '#3D5A80', clothShade: '#2F4664'},
 };
 
 /* ---------- Cabeça ---------- */
@@ -53,7 +55,8 @@ type HeadProps = {who: Who; expr: Expr; look?: {x: number; y: number}; blink?: n
 
 export const Head: React.FC<HeadProps> = ({who, expr, look = {x: 0, y: 0}, blink = 0, id, light = 0.5}) => {
   const s = STYLE[who];
-  const female = who === 'narradora' || who === 'cida' || who === 'nar2' || who === 'paula' || who === 'gerente';
+  const female = who === 'narradora' || who === 'cida' || who === 'nar2' || who === 'paula' || who === 'gerente' || who === 'bia';
+  const longHair = who === 'narradora' || who === 'bia';
   const open = Math.max(0.04, expr.eyeOpen * (1 - blink));
 
   const eye = (cx: number, side: -1 | 1) => {
@@ -107,7 +110,7 @@ export const Head: React.FC<HeadProps> = ({who, expr, look = {x: 0, y: 0}, blink
   return (
     <g>
       {/* cabelo de trás */}
-      {who === 'narradora' && (
+      {longHair && (
         <path d="M -128 -60 C -150 -170 150 -175 130 -60 C 150 40 160 140 120 215 C 80 240 40 200 20 180 L -20 180 C -40 200 -80 240 -120 215 C -160 140 -150 40 -128 -60 Z" fill={s.hair} />
       )}
       {who === 'cida' && <circle cx={10} cy={-150} r={52} fill={s.hair} />}
@@ -177,10 +180,17 @@ export const Head: React.FC<HeadProps> = ({who, expr, look = {x: 0, y: 0}, blink
       {mouth}
       {who === 'arlindo' && <path d="M -44 70 Q -22 56 0 64 Q 22 56 44 70 Q 30 78 0 72 Q -30 78 -44 70 Z" fill="#6F6A64" />}
       {/* cabelo da frente */}
-      {who === 'narradora' && (
+      {longHair && (
         <path d="M -112 -40 C -120 -150 40 -175 112 -90 C 120 -70 116 -40 110 -20 C 96 -80 40 -110 -10 -96 C -40 -86 -70 -70 -96 -20 C -104 -10 -110 -20 -112 -40 Z" fill={s.hair} />
       )}
-      {who === 'narradora' && <path d="M -20 -120 C 20 -130 60 -118 90 -92" fill="none" stroke={s.hairHi} strokeWidth={6} strokeLinecap="round" opacity={0.7} />}
+      {longHair && <path d="M -20 -120 C 20 -130 60 -118 90 -92" fill="none" stroke={s.hairHi} strokeWidth={6} strokeLinecap="round" opacity={0.7} />}
+      {who === 'rafa' && (
+        <>
+          <path d="M -102 10 C -98 112 -50 150 0 152 C 50 150 98 112 102 10 C 92 66 62 98 0 104 C -62 98 -92 66 -102 10 Z" fill={s.hair} opacity={0.9} />
+          <path d="M -40 68 Q 0 56 40 68 Q 26 76 0 72 Q -26 76 -40 68 Z" fill={s.hair} />
+          <path d="M -108 -34 C -116 -150 116 -150 108 -34 C 100 -84 80 -104 50 -110 C 20 -116 -20 -116 -50 -110 C -80 -104 -100 -84 -108 -34 Z" fill={s.hair} />
+        </>
+      )}
       {who === 'arlindo' && (
         <>
           <path d="M -108 -30 C -116 -140 116 -140 108 -30 C 100 -70 90 -96 60 -104 C 20 -112 -20 -112 -60 -104 C -90 -96 -100 -70 -108 -30 Z" fill={s.hair} />
@@ -237,6 +247,8 @@ const LOWER: Record<Who, {pants: string; pantsShade: string; shoe: 'sneaker' | '
   nar2: {pants: '#22202B', pantsShade: '#16141D', shoe: 'sneaker', shoeColor: '#1C1C22'},
   paula: {pants: '#C9B79C', pantsShade: '#AE9C80', shoe: 'sneaker', shoeColor: '#F2EEE6'},
   gerente: {pants: '#2F2F38', pantsShade: '#22222A', shoe: 'boot', shoeColor: '#141418'},
+  bia: {pants: '#4A4E69', pantsShade: '#3A3D54', shoe: 'flipflop', shoeColor: '#E07A5F'},
+  rafa: {pants: '#2B2D42', pantsShade: '#1F2032', shoe: 'sneaker', shoeColor: '#F2EEE6'},
 };
 
 const Shoe: React.FC<{who: Who; x: number; y: number; side: -1 | 1}> = ({who, x, y, side}) => {
