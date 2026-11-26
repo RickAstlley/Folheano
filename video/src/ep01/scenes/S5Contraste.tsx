@@ -42,18 +42,18 @@ const Cida: React.FC<{fr: number; dur: number}> = ({fr, dur}) => {
       </Layer>
       <Layer cam={cam} depth={0.6}>
         <svg width={1080} height={1920}>
-          <ellipse cx={560} cy={1640} rx={260} ry={40} fill="#000" opacity={0.3} />
-          {/* rodo/esfregão */}
-          <path d="M 330 600 L 250 1640" stroke="#8C6B45" strokeWidth={16} strokeLinecap="round" />
-          <ellipse cx={248} cy={1650} rx={90} ry={26} fill="#D6D2C4" />
-          <g transform="translate(560 860)">
-            <Person who="cida" id="s5c" expr={EXPR.tired} look={{x: -0.2, y: 0.6}} apron arms={{left: {elbow: [-250, 470], hand: [-230, 300]}, right: {elbow: [210, 520], hand: [120, 640]}}} headTilt={5} blinkSeed={4} />
+          <g transform="translate(560 640) scale(0.74)">
+            <ellipse cx={20} cy={1460} rx={360} ry={50} fill="#000" opacity={0.3} />
+            {/* rodo/esfregão */}
+            <path d="M -220 250 L -330 1440" stroke="#8C6B45" strokeWidth={20} strokeLinecap="round" />
+            <ellipse cx={-334} cy={1450} rx={120} ry={34} fill="#D6D2C4" />
+            {/* balde */}
+            <polygon points="250,1230 480,1230 450,1460 280,1460" fill="#2D6CB5" />
+            <ellipse cx={365} cy={1230} rx={115} ry={28} fill="#6FA6D9" />
+            <path d="M 255 1230 Q 365 1090 475 1230" fill="none" stroke="#1E3F66" strokeWidth={10} />
+            <Person who="cida" id="s5c" expr={EXPR.tired} look={{x: -0.2, y: 0.6}} apron pose="stand" arms={{left: {elbow: [-250, 470], hand: [-230, 300]}, right: {elbow: [210, 520], hand: [120, 640]}}} headTilt={5} blinkSeed={4} />
             <path d="M 70 -60 q 10 22 0 30 q -10 -8 0 -30" fill="#BFE3FF" opacity={sweat} />
           </g>
-          {/* balde */}
-          <polygon points="760,1470 930,1470 905,1660 785,1660" fill="#2D6CB5" />
-          <ellipse cx={845} cy={1470} rx={85} ry={20} fill="#6FA6D9" />
-          <path d="M 765 1470 Q 845 1360 925 1470" fill="none" stroke="#1E3F66" strokeWidth={8} />
         </svg>
       </Layer>
       <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(190,220,255,0.12), rgba(0,0,0,0) 40%)'}} />
@@ -83,17 +83,19 @@ const Leo: React.FC<{fr: number; dur: number}> = ({fr, dur}) => {
       </Layer>
       <Layer cam={cam} depth={0.6}>
         <svg width={1080} height={1920}>
-          <rect x={260} y={1380} width={760} height={140} rx={40} fill="#4B3A5E" />
-          <g transform="translate(620 900)">
-            <Person who="leo" id="s5l" expr={EXPR.sad} look={{x: 0.05, y: 0.95}} arms={{left: {elbow: [-200, 520], hand: [-70, 600]}, right: {elbow: [200, 520], hand: [70, 600]}}} headTilt={8} blinkSeed={6} />
+          <rect x={240} y={1250} width={800} height={160} rx={40} fill="#4B3A5E" />
+          <rect x={240} y={1400} width={800} height={120} fill="#3A2C4A" />
+          <g transform="translate(640 700) scale(0.82)">
+            <ellipse cx={0} cy={1240} rx={300} ry={40} fill="#000" opacity={0.3} />
+            <Person who="leo" id="s5l" expr={EXPR.sad} look={{x: 0.05, y: 0.95}} pose="sit" arms={{left: {elbow: [-200, 560], hand: [-80, 700]}, right: {elbow: [200, 560], hand: [80, 700]}}} headTilt={8} blinkSeed={6} />
             {/* caderno fechado no colo */}
-            <g transform="translate(0 560) rotate(-4)">
+            <g transform="translate(0 700) rotate(-4)">
               <rect x={-150} y={-30} width={300} height={200} rx={10} fill="#C9463D" />
               <rect x={-150} y={-30} width={22} height={200} fill="#9C3029" />
               <text x={10} y={70} textAnchor="middle" fontFamily="Poppins" fontWeight={700} fontSize={30} fill="#F3E3D3">CÁLCULO I</text>
             </g>
-            <circle cx={-80} cy={540} r={34} fill={SKIN.leo} />
-            <circle cx={80} cy={540} r={34} fill={SKIN.leo} />
+            <circle cx={-80} cy={690} r={34} fill={SKIN.leo} />
+            <circle cx={80} cy={690} r={34} fill={SKIN.leo} />
           </g>
         </svg>
       </Layer>
@@ -142,8 +144,8 @@ const Onibus: React.FC<{fr: number; dur: number; cardAt: number}> = ({fr, dur, c
         </Layer>
         <Layer cam={cam} depth={0.65}>
           <svg width={1080} height={1920}>
-            <ellipse cx={540} cy={1690} rx={220} ry={30} fill="#000" opacity={0.35} />
-            <g transform="translate(540 950)">
+            <ellipse cx={540} cy={1760} rx={200} ry={28} fill="#000" opacity={0.35} />
+            <g transform="translate(540 700) scale(0.72)">
               <PersonBack who="arlindo" bag />
             </g>
           </svg>

@@ -180,6 +180,68 @@ export const Head: React.FC<HeadProps> = ({who, expr, look = {x: 0, y: 0}, blink
 
 type Pt = [number, number];
 type Arm = {elbow: Pt; hand: Pt; sleeve?: string};
+export type Pose = 'bust' | 'stand' | 'sit';
+
+const LOWER: Record<Who, {pants: string; pantsShade: string; shoe: 'sneaker' | 'boot' | 'flipflop'; shoeColor: string}> = {
+  narradora: {pants: '#2E3E5C', pantsShade: '#232F47', shoe: 'sneaker', shoeColor: '#ECE7DE'},
+  arlindo: {pants: '#3A4250', pantsShade: '#2B313C', shoe: 'boot', shoeColor: '#1A1410'},
+  cida: {pants: '#3D3346', pantsShade: '#2E2635', shoe: 'flipflop', shoeColor: '#2F8F7A'},
+  leo: {pants: '#34486B', pantsShade: '#273752', shoe: 'sneaker', shoeColor: '#C9463D'},
+};
+
+const Shoe: React.FC<{who: Who; x: number; y: number; side: -1 | 1}> = ({who, x, y, side}) => {
+  const l = LOWER[who];
+  if (l.shoe === 'flipflop')
+    return (
+      <g>
+        <ellipse cx={x + side * 14} cy={y + 30} rx={74} ry={20} fill={l.shoeColor} />
+        <ellipse cx={x + side * 10} cy={y + 14} rx={52} ry={26} fill={STYLE[who].skin} />
+        <path d={`M ${x - 20} ${y + 24} L ${x + side * 4} ${y - 4} L ${x + 28} ${y + 24}`} fill="none" stroke={l.shoeColor} strokeWidth={8} />
+      </g>
+    );
+  const h = l.shoe === 'boot' ? 82 : 64;
+  return (
+    <g>
+      <rect x={x - 66 + side * 12} y={y - h + 40} width={132} height={h} rx={30} fill={l.shoeColor} />
+      <rect x={x - 70 + side * 12} y={y + 22} width={140} height={20} rx={10} fill={l.shoe === 'boot' ? '#0C0906' : '#BDB6AA'} />
+    </g>
+  );
+};
+
+/** Quadril, pernas e sapatos. Em pé: pés em y≈1440. Sentado (de frente): joelhos em perspectiva, pés em y≈1220. */
+export const Legs: React.FC<{who: Who; pose: Pose}> = ({who, pose}) => {
+  if (pose === 'bust') return null;
+  const l = LOWER[who];
+  const hips = <path d="M -168 650 L 168 650 L 160 790 L -160 790 Z" fill={l.pants} />;
+  if (pose === 'stand')
+    return (
+      <g>
+        {hips}
+        {([-1, 1] as const).map((sd) => (
+          <g key={sd}>
+            <path d={`M ${sd * 84} 720 L ${sd * 92} 1080 L ${sd * 90} 1410`} fill="none" stroke={l.pants} strokeWidth={124} strokeLinecap="butt" strokeLinejoin="round" />
+            <path d={`M ${sd * 40} 760 L ${sd * 46} 1390`} stroke={l.pantsShade} strokeWidth={6} opacity={0.6} />
+            <Shoe who={who} x={sd * 92} y={1410} side={sd} />
+          </g>
+        ))}
+        <path d="M 0 660 L 0 800" stroke={l.pantsShade} strokeWidth={8} />
+      </g>
+    );
+  return (
+    <g>
+      {hips}
+      {([-1, 1] as const).map((sd) => (
+        <g key={sd}>
+          <path d={`M ${sd * 118} 860 L ${sd * 127} 1215`} fill="none" stroke={l.pants} strokeWidth={112} strokeLinecap="butt" />
+          <Shoe who={who} x={sd * 128} y={1215} side={sd} />
+          <path d={`M ${sd * 82} 720 L ${sd * 116} 850`} fill="none" stroke={l.pants} strokeWidth={146} strokeLinecap="round" />
+          <ellipse cx={sd * 118} cy={858} rx={78} ry={64} fill={l.pants} />
+          <ellipse cx={sd * 112} cy={846} rx={46} ry={30} fill="#FFFFFF" opacity={0.07} />
+        </g>
+      ))}
+    </g>
+  );
+};
 
 export type PersonProps = {
   who: Who;
@@ -196,6 +258,7 @@ export type PersonProps = {
   blinkSeed?: number;
   id: string;
   light?: number;
+  pose?: Pose;
 };
 
 const shoulderL: Pt = [-150, 250];
@@ -216,29 +279,33 @@ export const useBlink = (seed = 0) => {
 
 export const Person: React.FC<PersonProps> = (p) => {
   const s = STYLE[p.who];
+  const pose = p.pose ?? 'bust';
+  const B = pose === 'bust' ? 760 : p.who === 'arlindo' ? 750 : 715; // barra da roupa de cima
   const blink = useBlink(p.blinkSeed ?? 0);
   const expr = {...p.expr, mouthOpen: Math.max(p.expr.mouthOpen, p.mouth ?? 0)};
   const arms = p.arms ?? {};
   return (
     <g>
+      <Legs who={p.who} pose={pose} />
       {/* tronco */}
-      <path d="M -175 300 C -175 230 -120 205 -60 200 L 60 200 C 120 205 175 230 175 300 L 190 760 L -190 760 Z" fill={s.cloth} />
+      <path d={`M -175 300 C -175 230 -120 205 -60 200 L 60 200 C 120 205 175 230 175 300 L ${pose === 'bust' ? 190 : 180} ${B} L ${pose === 'bust' ? -190 : -180} ${B} Z`} fill={s.cloth} />
+      {pose !== 'bust' && <path d={`M -180 ${B - 16} L 180 ${B - 16}`} stroke={s.clothShade} strokeWidth={10} />}
       {p.who === 'arlindo' && (
         <>
           {/* camisa de uniforme por baixo da jaqueta escura */}
-          <path d={p.jacketOpen ? 'M -70 205 L 70 205 L 60 760 L -60 760 Z' : 'M -40 205 L 40 205 L 30 420 L -30 420 Z'} fill="#8FA3B8" />
+          <path d={p.jacketOpen ? `M -70 205 L 70 205 L 60 ${B} L -60 ${B} Z` : 'M -40 205 L 40 205 L 30 420 L -30 420 Z'} fill="#8FA3B8" />
           <path d="M -40 205 L 0 260 L 40 205" fill="#A9BACB" stroke="#6F8296" strokeWidth={3} />
           {p.jacketOpen && (
             <>
-              <path d="M -70 220 L -110 760 L -60 760 L -30 300 Z" fill="#5A2230" />
+              <path d={`M -70 220 L -110 ${B} L -60 ${B} L -30 300 Z`} fill="#5A2230" />
               {p.envelope && (
                 <g transform="rotate(-8 -78 420)">
                   <rect x={-112} y={392} width={62} height={44} rx={4} fill="#E9DFC8" />
                   <path d="M -112 392 L -81 414 L -50 392" fill="none" stroke="#B9AE97" strokeWidth={3} />
                 </g>
               )}
-              <path d="M -70 220 L -60 760 L -30 760 L -36 280 Z" fill={s.clothShade} />
-              <path d="M 70 220 L 60 760 L 30 760 L 36 280 Z" fill={s.clothShade} />
+              <path d={`M -70 220 L -60 ${B} L -30 ${B} L -36 280 Z`} fill={s.clothShade} />
+              <path d={`M 70 220 L 60 ${B} L 30 ${B} L 36 280 Z`} fill={s.clothShade} />
             </>
           )}
           <path d="M -60 200 L -100 300 L -60 300 Z M 60 200 L 100 300 L 60 300 Z" fill={s.clothShade} />
@@ -250,7 +317,7 @@ export const Person: React.FC<PersonProps> = (p) => {
           <path d="M -24 250 L -30 360 M 24 250 L 30 360" stroke="#E8E1D6" strokeWidth={6} strokeLinecap="round" />
         </>
       )}
-      {p.who === 'cida' && p.apron && <path d="M -110 330 L 110 330 L 130 760 L -130 760 Z" fill="#D9CDB8" />}
+      {p.who === 'cida' && p.apron && <path d={pose === 'stand' ? 'M -110 330 L 110 330 L 140 1000 L -140 1000 Z' : 'M -110 330 L 110 330 L 130 760 L -130 760 Z'} fill="#D9CDB8" />}
       {p.who === 'leo' && <path d="M -60 202 Q 0 240 60 202" fill="none" stroke={s.clothShade} strokeWidth={14} />}
       {arms.left && <ArmShape from={shoulderL} arm={arms.left} color={s.cloth} skin={s.skin} />}
       {arms.right && <ArmShape from={shoulderR} arm={arms.right} color={s.cloth} skin={s.skin} />}
@@ -271,13 +338,14 @@ export const Person: React.FC<PersonProps> = (p) => {
   );
 };
 
-/** Pessoa vista de costas (ponto de ônibus). */
+/** Pessoa vista de costas e de corpo inteiro (ponto de ônibus). */
 export const PersonBack: React.FC<{who: Who; bag?: boolean}> = ({who, bag}) => {
   const s = STYLE[who];
   return (
     <g>
-      <path d="M -175 300 C -175 230 -120 205 -60 200 L 60 200 C 120 205 175 230 175 300 L 190 760 L -190 760 Z" fill={s.cloth} />
-      <path d="M 0 210 L 0 760" stroke={s.clothShade} strokeWidth={6} />
+      <Legs who={who} pose="stand" />
+      <path d="M -175 300 C -175 230 -120 205 -60 200 L 60 200 C 120 205 175 230 175 300 L 180 750 L -180 750 Z" fill={s.cloth} />
+      <path d="M 0 210 L 0 750" stroke={s.clothShade} strokeWidth={6} />
       <rect x={-36} y={95} width={72} height={110} rx={20} fill={s.shade} />
       <ellipse cx={-104} cy={10} rx={16} ry={27} fill={s.shade} />
       <ellipse cx={104} cy={10} rx={16} ry={27} fill={s.shade} />

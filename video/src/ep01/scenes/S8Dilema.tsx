@@ -50,8 +50,8 @@ export const S8Dilema: React.FC<{dur: number; start: number}> = ({dur, start}) =
         }}
       />
       <AbsoluteFill style={{alignItems: 'center'}}>
-        <div style={{marginTop: 150, transform: `scale(${0.6 + 0.4 * grow})`}}>
-          <LogoMark size={170} grow={grow} />
+        <div style={{marginTop: 130}}>
+          <LogoMark size={200} grow={grow} />
         </div>
         <div style={{marginTop: 20, fontFamily: sans, fontWeight: 600, fontSize: 34, letterSpacing: 8, color: C.yellow}}>EP. 01 · O SALDO</div>
         <div style={{marginTop: 60, fontFamily: serif, fontWeight: 700, fontSize: 104, color: C.cream}}>O que eu faço?</div>

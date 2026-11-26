@@ -63,26 +63,23 @@ export const S2Descoberta: React.FC<{dur: number; start: number}> = ({dur, start
       </Layer>
       <Layer cam={cam} depth={0.62}>
         <svg width={1080} height={1920}>
-          <defs>
-            <clipPath id="sofaClip2">
-              <rect x={0} y={0} width={1080} height={1430} />
-            </clipPath>
-          </defs>
-          <g clipPath="url(#sofaClip2)">
-            <g transform="translate(330 800) scale(0.92)">
+          <g>
+            <ellipse cx={540} cy={1790} rx={520} ry={40} fill="#000" opacity={0.35} />
+            <g transform="translate(330 690) scale(0.88)">
               <Person
                 who="arlindo"
                 id="s2a"
                 expr={arExpr}
                 look={{x: 0.15, y: 0.75}}
                 arms={{left: {elbow: [-200, 520], hand: [-30, 560]}, right: {elbow: [200, 530], hand: [40, 600]}}}
+                pose="sit"
                 holdPhone="left"
                 phoneGlow={glow}
                 headTilt={4}
                 blinkSeed={2}
               />
             </g>
-            <g transform="translate(770 840) scale(0.88) rotate(-7)">
+            <g transform="translate(770 730) scale(0.84) rotate(-5 0 700)">
               <Person
                 who="narradora"
                 id="s2n"
@@ -91,6 +88,7 @@ export const S2Descoberta: React.FC<{dur: number; start: number}> = ({dur, start
                 arms={{left: {elbow: [-230, 430], hand: [-400, 470]}, right: {elbow: [190, 520], hand: [90, 640]}}}
                 headTilt={-6}
                 blinkSeed={5}
+                pose="sit"
               />
             </g>
           </g>

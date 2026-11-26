@@ -33,12 +33,12 @@ export const serif = '"Crimson Pro", serif';
 export const serifItalic = '"Crimson Pro", serif';
 
 export const C = {
-  navy: '#12122B',
+  navy: '#101630',
   navy2: '#1C1C3D',
   ink: '#0A0A1A',
   cream: '#FFF6EA',
-  teal: '#2EC4B6',
-  pink: '#FF4F8B',
+  teal: '#25B3A7',
+  pink: '#FF4E72',
   yellow: '#FFC93C',
   lamp: '#FFB347',
 };

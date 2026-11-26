@@ -68,12 +68,12 @@ export const S6Portao: React.FC<{dur: number; start: number}> = ({dur, start}) =
         <AbsoluteFill style={{background: 'radial-gradient(ellipse 55% 60% at 80% 32%, rgba(255,200,110,0.32), rgba(0,0,0,0) 70%)', mixBlendMode: 'screen'}} />
         <Layer cam={cam} depth={0.62}>
           <svg width={1080} height={1920}>
-            <ellipse cx={540} cy={1700} rx={420} ry={40} fill="#000" opacity={0.35} />
-            <g transform="translate(720 980) scale(0.8)">
-              <Person who="narradora" id="s6n" expr={EXPR.worried} look={{x: -0.8, y: 0}} arms={{left: {elbow: [-200, 470], hand: [-150, 600]}, right: {elbow: [190, 500], hand: [120, 640]}}} blinkSeed={9} light={0.8} />
+            <ellipse cx={560} cy={1790} rx={380} ry={36} fill="#000" opacity={0.35} />
+            <g transform="translate(730 960) scale(0.58)">
+              <Person who="narradora" id="s6n" pose="stand" expr={EXPR.worried} look={{x: -0.8, y: 0}} arms={{left: {elbow: [-200, 470], hand: [-150, 600]}, right: {elbow: [190, 500], hand: [120, 640]}}} blinkSeed={9} light={0.8} />
             </g>
-            <g transform="translate(380 940) scale(0.86)">
-              <Person who="arlindo" id="s6a" expr={EXPR.serious} look={{x: 0.8, y: 0.05}} jacketOpen envelope arms={{left: {elbow: [-200, 500], hand: [-130, 640]}, right: {elbow: [220, 470], hand: [380, 450], sleeve: '#22232F'}}} headTilt={-4} blinkSeed={2} light={0.85} />
+            <g transform="translate(390 880) scale(0.62)">
+              <Person who="arlindo" id="s6a" pose="stand" expr={EXPR.serious} look={{x: 0.8, y: 0.05}} jacketOpen envelope arms={{left: {elbow: [-200, 500], hand: [-130, 640]}, right: {elbow: [220, 470], hand: [380, 450], sleeve: '#22232F'}}} headTilt={-4} blinkSeed={2} light={0.85} />
             </g>
           </svg>
         </Layer>
