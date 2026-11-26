@@ -1,0 +1,301 @@
+import React from 'react';
+import {useCurrentFrame} from 'remotion';
+
+/* ---------- Expressões ---------- */
+
+export type Expr = {
+  browRaise: number; // -1 (baixa) .. 1 (sobe)
+  browAngle: number; // + ponta interna sobe (triste/preocupado), - desce (bravo/sério)
+  eyeOpen: number; // 0 fechado .. 1.4 arregalado
+  smile: number; // -1 boca pra baixo .. 1 sorriso
+  mouthOpen: number; // 0 .. 1
+  mouthWidth: number; // 0.6 .. 1.2
+};
+
+export const EXPR: Record<string, Expr> = {
+  neutral: {browRaise: 0, browAngle: 0, eyeOpen: 1, smile: 0.05, mouthOpen: 0, mouthWidth: 1},
+  curious: {browRaise: 0.45, browAngle: 0.1, eyeOpen: 1.08, smile: 0.12, mouthOpen: 0, mouthWidth: 0.95},
+  helpful: {browRaise: 0.2, browAngle: 0, eyeOpen: 1, smile: 0.35, mouthOpen: 0.05, mouthWidth: 1},
+  confused: {browRaise: 0.15, browAngle: 0.45, eyeOpen: 0.95, smile: -0.1, mouthOpen: 0, mouthWidth: 0.85},
+  shock: {browRaise: 1, browAngle: 0.35, eyeOpen: 1.4, smile: -0.25, mouthOpen: 0.65, mouthWidth: 0.7},
+  worried: {browRaise: 0.5, browAngle: 0.8, eyeOpen: 1.02, smile: -0.4, mouthOpen: 0.04, mouthWidth: 0.85},
+  sad: {browRaise: 0.25, browAngle: 0.9, eyeOpen: 0.72, smile: -0.55, mouthOpen: 0, mouthWidth: 0.85},
+  serious: {browRaise: -0.4, browAngle: -0.6, eyeOpen: 0.82, smile: -0.2, mouthOpen: 0, mouthWidth: 0.95},
+  tired: {browRaise: 0, browAngle: 0.45, eyeOpen: 0.55, smile: -0.3, mouthOpen: 0.05, mouthWidth: 0.9},
+  tense: {browRaise: -0.25, browAngle: -0.35, eyeOpen: 1.12, smile: -0.35, mouthOpen: 0, mouthWidth: 0.78},
+  whisper: {browRaise: -0.1, browAngle: 0.35, eyeOpen: 0.85, smile: -0.15, mouthOpen: 0.1, mouthWidth: 0.8},
+};
+
+export const mixExpr = (a: Expr, b: Expr, t: number): Expr => {
+  const k = Math.max(0, Math.min(1, t));
+  const o = {} as Expr;
+  (Object.keys(a) as (keyof Expr)[]).forEach((key) => (o[key] = a[key] + (b[key] - a[key]) * k));
+  return o;
+};
+
+/* ---------- Estilo de cada personagem ---------- */
+
+type Who = 'narradora' | 'arlindo' | 'cida' | 'leo';
+
+const STYLE: Record<Who, {skin: string; shade: string; hair: string; hairHi: string; brow: string; lip: string; iris: string; cloth: string; clothShade: string}> = {
+  narradora: {skin: '#A86A47', shade: '#8A5236', hair: '#2A1A14', hairHi: '#4A2E22', brow: '#24150F', lip: '#7A3B33', iris: '#4A2A18', cloth: '#2F6F6A', clothShade: '#22524E'},
+  arlindo: {skin: '#7E4F33', shade: '#633B25', hair: '#9C9A96', hairHi: '#C4C2BD', brow: '#5C5650', lip: '#5E3027', iris: '#2E1C12', cloth: '#22232F', clothShade: '#16161F'},
+  cida: {skin: '#B07750', shade: '#8F5C3A', hair: '#2E211B', hairHi: '#7D7069', brow: '#2A1D16', lip: '#844339', iris: '#3E2516', cloth: '#A9566E', clothShade: '#874257'},
+  leo: {skin: '#8E5A3A', shade: '#72452B', hair: '#17110E', hairHi: '#2D211B', brow: '#17110E', lip: '#673329', iris: '#2B1A10', cloth: '#B88A2F', clothShade: '#946D22'},
+};
+
+/* ---------- Cabeça ---------- */
+
+type HeadProps = {who: Who; expr: Expr; look?: {x: number; y: number}; blink?: number; id: string; light?: number};
+
+export const Head: React.FC<HeadProps> = ({who, expr, look = {x: 0, y: 0}, blink = 0, id, light = 0.5}) => {
+  const s = STYLE[who];
+  const female = who === 'narradora' || who === 'cida';
+  const open = Math.max(0.04, expr.eyeOpen * (1 - blink));
+
+  const eye = (cx: number, side: -1 | 1) => {
+    const ry = 15 * open;
+    const cid = `${id}-eye${side}`;
+    return (
+      <g key={side}>
+        <clipPath id={cid}>
+          <ellipse cx={cx} cy={-4} rx={25} ry={ry} />
+        </clipPath>
+        <ellipse cx={cx} cy={-4} rx={25} ry={ry} fill="#F4EDE4" />
+        <g clipPath={`url(#${cid})`}>
+          <circle cx={cx + look.x * 9} cy={-4 + look.y * 6} r={12.5} fill={s.iris} />
+          <circle cx={cx + look.x * 9} cy={-4 + look.y * 6} r={6.2} fill="#0B0705" />
+          <circle cx={cx + look.x * 9 + 4} cy={-8 + look.y * 6} r={3.2} fill="#FFFFFF" opacity={0.9} />
+          {/* sombra da pálpebra */}
+          <ellipse cx={cx} cy={-4 - ry} rx={27} ry={7} fill={s.shade} opacity={0.35} />
+        </g>
+        <path d={`M ${cx - 27} ${-4} Q ${cx} ${-4 - ry * 2.1} ${cx + 27} ${-4}`} fill="none" stroke="#1A0F0A" strokeWidth={female ? 5.5 : 4} strokeLinecap="round" />
+        {female && <path d={`M ${cx + side * 24} ${-6} l ${side * 9} ${-5}`} stroke="#1A0F0A" strokeWidth={4} strokeLinecap="round" />}
+        <path d={`M ${cx - 20} ${-4 + ry + 3} Q ${cx} ${-4 + ry + 8} ${cx + 20} ${-4 + ry + 3}`} fill="none" stroke={s.shade} strokeWidth={2.5} opacity={0.7} />
+      </g>
+    );
+  };
+
+  const brow = (cx: number, side: -1 | 1) => {
+    const base = -40 - expr.browRaise * 13;
+    const inner = base - expr.browAngle * 11;
+    const outer = base + expr.browAngle * 4;
+    const xi = cx - side * 26; // ponta interna fica perto do nariz
+    const xo = cx + side * 28;
+    const thick = who === 'arlindo' ? 10 : female ? 6.5 : 8.5;
+    return <path key={`b${side}`} d={`M ${xi} ${inner} Q ${cx} ${Math.min(inner, outer) - 7} ${xo} ${outer}`} fill="none" stroke={s.brow} strokeWidth={thick} strokeLinecap="round" />;
+  };
+
+  // Boca
+  const mw = 32 * expr.mouthWidth;
+  const my = 84;
+  const cornerY = my - expr.smile * 11;
+  const o = expr.mouthOpen;
+  const mouth =
+    o < 0.06 ? (
+      <path d={`M ${-mw} ${cornerY} Q 0 ${my + expr.smile * 12} ${mw} ${cornerY}`} fill="none" stroke={s.lip} strokeWidth={6} strokeLinecap="round" />
+    ) : (
+      <g>
+        <path d={`M ${-mw} ${cornerY} Q 0 ${my - 6 + expr.smile * 4} ${mw} ${cornerY} Q 0 ${my + 8 + o * 40 + expr.smile * 6} ${-mw} ${cornerY} Z`} fill="#3A1512" stroke={s.lip} strokeWidth={5} strokeLinejoin="round" />
+        {o > 0.25 && <rect x={-mw * 0.6} y={my - 4} width={mw * 1.2} height={6 + o * 4} rx={3} fill="#EFE6DA" opacity={0.9} />}
+      </g>
+    );
+
+  return (
+    <g>
+      {/* cabelo de trás */}
+      {who === 'narradora' && (
+        <path d="M -128 -60 C -150 -170 150 -175 130 -60 C 150 40 160 140 120 215 C 80 240 40 200 20 180 L -20 180 C -40 200 -80 240 -120 215 C -160 140 -150 40 -128 -60 Z" fill={s.hair} />
+      )}
+      {who === 'cida' && <circle cx={10} cy={-150} r={52} fill={s.hair} />}
+      {/* pescoço */}
+      <rect x={-36} y={95} width={72} height={110} rx={20} fill={s.shade} />
+      {/* orelhas */}
+      <ellipse cx={-106} cy={8} rx={17} ry={28} fill={s.shade} />
+      <ellipse cx={106} cy={8} rx={17} ry={28} fill={s.shade} />
+      {(who === 'cida' || who === 'narradora') && (
+        <>
+          <circle cx={-108} cy={44} r={who === 'cida' ? 13 : 5} fill="none" stroke="#D9B45A" strokeWidth={who === 'cida' ? 4 : 5} />
+          <circle cx={108} cy={44} r={who === 'cida' ? 13 : 5} fill="none" stroke="#D9B45A" strokeWidth={who === 'cida' ? 4 : 5} />
+        </>
+      )}
+      {/* rosto */}
+      <defs>
+        <radialGradient id={`${id}-face`} cx={0.35 + light * 0.3} cy="0.35" r="0.85">
+          <stop offset="0.55" stopColor={s.skin} />
+          <stop offset="1" stopColor={s.shade} />
+        </radialGradient>
+      </defs>
+      <path d="M -104 -40 C -106 -150 106 -150 104 -40 C 104 58 62 136 0 140 C -62 136 -104 58 -104 -40 Z" fill={`url(#${id}-face)`} />
+      {/* bochechas */}
+      <ellipse cx={-60} cy={44} rx={22} ry={12} fill="#C0504A" opacity={0.16} />
+      <ellipse cx={60} cy={44} rx={22} ry={12} fill="#C0504A" opacity={0.16} />
+      {/* rugas do Arlindo */}
+      {who === 'arlindo' && (
+        <g stroke={s.shade} strokeWidth={3.5} fill="none" strokeLinecap="round" opacity={0.85}>
+          <path d="M -46 -78 Q 0 -86 46 -78" />
+          <path d="M -36 -64 Q 0 -70 36 -64" />
+          <path d="M -34 40 Q -46 64 -40 92" />
+          <path d="M 34 40 Q 46 64 40 92" />
+          <path d="M -80 0 l -10 -4 M -80 8 l -10 2" />
+          <path d="M 80 0 l 10 -4 M 80 8 l 10 2" />
+        </g>
+      )}
+      {eye(-44, -1)}
+      {eye(44, 1)}
+      {brow(-44, -1)}
+      {brow(44, 1)}
+      {/* nariz */}
+      <path d="M -4 6 Q -14 42 -2 50 Q 10 54 16 46" fill="none" stroke={s.shade} strokeWidth={5} strokeLinecap="round" />
+      {mouth}
+      {who === 'arlindo' && <path d="M -44 70 Q -22 56 0 64 Q 22 56 44 70 Q 30 78 0 72 Q -30 78 -44 70 Z" fill="#6F6A64" />}
+      {/* cabelo da frente */}
+      {who === 'narradora' && (
+        <path d="M -112 -40 C -120 -150 40 -175 112 -90 C 120 -70 116 -40 110 -20 C 96 -80 40 -110 -10 -96 C -40 -86 -70 -70 -96 -20 C -104 -10 -110 -20 -112 -40 Z" fill={s.hair} />
+      )}
+      {who === 'narradora' && <path d="M -20 -120 C 20 -130 60 -118 90 -92" fill="none" stroke={s.hairHi} strokeWidth={6} strokeLinecap="round" opacity={0.7} />}
+      {who === 'arlindo' && (
+        <>
+          <path d="M -108 -30 C -116 -140 116 -140 108 -30 C 100 -70 90 -96 60 -104 C 20 -112 -20 -112 -60 -104 C -90 -96 -100 -70 -108 -30 Z" fill={s.hair} />
+          <path d="M -70 -112 Q 0 -126 70 -112" stroke={s.hairHi} strokeWidth={5} fill="none" opacity={0.6} />
+        </>
+      )}
+      {who === 'cida' && (
+        <>
+          <path d="M -110 -20 C -118 -150 118 -150 110 -20 C 100 -80 60 -110 0 -108 C -60 -110 -100 -80 -110 -20 Z" fill={s.hair} />
+          <path d="M 20 -130 Q 60 -122 90 -80" stroke={s.hairHi} strokeWidth={9} fill="none" strokeLinecap="round" />
+        </>
+      )}
+      {who === 'leo' &&
+        Array.from({length: 26}).map((_, i) => {
+          const a = Math.PI * (0.95 + (i / 25) * 1.1);
+          const r = 100 + (i % 3) * 8;
+          return <circle key={i} cx={Math.cos(a) * r * 1.02} cy={-50 + Math.sin(a) * r * 0.82} r={26} fill={i % 4 === 0 ? s.hairHi : s.hair} />;
+        })}
+    </g>
+  );
+};
+
+/* ---------- Corpo ---------- */
+
+type Pt = [number, number];
+type Arm = {elbow: Pt; hand: Pt; sleeve?: string};
+
+export type PersonProps = {
+  who: Who;
+  expr: Expr;
+  look?: {x: number; y: number};
+  mouth?: number; // abertura extra vinda do áudio
+  arms?: {left?: Arm; right?: Arm};
+  holdPhone?: 'left' | 'right';
+  phoneGlow?: number;
+  jacketOpen?: boolean;
+  envelope?: boolean;
+  apron?: boolean;
+  headTilt?: number;
+  blinkSeed?: number;
+  id: string;
+  light?: number;
+};
+
+const shoulderL: Pt = [-150, 250];
+const shoulderR: Pt = [150, 250];
+
+const ArmShape: React.FC<{from: Pt; arm: Arm; color: string; skin: string}> = ({from, arm, color, skin}) => (
+  <g>
+    <path d={`M ${from[0]} ${from[1]} L ${arm.elbow[0]} ${arm.elbow[1]} L ${arm.hand[0]} ${arm.hand[1]}`} fill="none" stroke={arm.sleeve ?? color} strokeWidth={74} strokeLinecap="round" strokeLinejoin="round" />
+    <circle cx={arm.hand[0]} cy={arm.hand[1]} r={34} fill={skin} />
+  </g>
+);
+
+export const useBlink = (seed = 0) => {
+  const frame = useCurrentFrame();
+  const p = (frame + seed * 37) % 104;
+  return p >= 102 ? 1 : p >= 100 ? 0.6 : 0;
+};
+
+export const Person: React.FC<PersonProps> = (p) => {
+  const s = STYLE[p.who];
+  const blink = useBlink(p.blinkSeed ?? 0);
+  const expr = {...p.expr, mouthOpen: Math.max(p.expr.mouthOpen, p.mouth ?? 0)};
+  const arms = p.arms ?? {};
+  return (
+    <g>
+      {/* tronco */}
+      <path d="M -175 300 C -175 230 -120 205 -60 200 L 60 200 C 120 205 175 230 175 300 L 190 760 L -190 760 Z" fill={s.cloth} />
+      {p.who === 'arlindo' && (
+        <>
+          {/* camisa de uniforme por baixo da jaqueta escura */}
+          <path d={p.jacketOpen ? 'M -70 205 L 70 205 L 60 760 L -60 760 Z' : 'M -40 205 L 40 205 L 30 420 L -30 420 Z'} fill="#8FA3B8" />
+          <path d="M -40 205 L 0 260 L 40 205" fill="#A9BACB" stroke="#6F8296" strokeWidth={3} />
+          {p.jacketOpen && (
+            <>
+              <path d="M -70 220 L -110 760 L -60 760 L -30 300 Z" fill="#5A2230" />
+              {p.envelope && (
+                <g transform="rotate(-8 -78 420)">
+                  <rect x={-112} y={392} width={62} height={44} rx={4} fill="#E9DFC8" />
+                  <path d="M -112 392 L -81 414 L -50 392" fill="none" stroke="#B9AE97" strokeWidth={3} />
+                </g>
+              )}
+              <path d="M -70 220 L -60 760 L -30 760 L -36 280 Z" fill={s.clothShade} />
+              <path d="M 70 220 L 60 760 L 30 760 L 36 280 Z" fill={s.clothShade} />
+            </>
+          )}
+          <path d="M -60 200 L -100 300 L -60 300 Z M 60 200 L 100 300 L 60 300 Z" fill={s.clothShade} />
+        </>
+      )}
+      {p.who === 'narradora' && (
+        <>
+          <path d="M -90 205 C -60 260 60 260 90 205" fill="none" stroke={s.clothShade} strokeWidth={22} />
+          <path d="M -24 250 L -30 360 M 24 250 L 30 360" stroke="#E8E1D6" strokeWidth={6} strokeLinecap="round" />
+        </>
+      )}
+      {p.who === 'cida' && p.apron && <path d="M -110 330 L 110 330 L 130 760 L -130 760 Z" fill="#D9CDB8" />}
+      {p.who === 'leo' && <path d="M -60 202 Q 0 240 60 202" fill="none" stroke={s.clothShade} strokeWidth={14} />}
+      {arms.left && <ArmShape from={shoulderL} arm={arms.left} color={s.cloth} skin={s.skin} />}
+      {arms.right && <ArmShape from={shoulderR} arm={arms.right} color={s.cloth} skin={s.skin} />}
+      {p.holdPhone && (() => {
+        const h = (p.holdPhone === 'left' ? arms.left : arms.right)?.hand ?? [0, 400];
+        return (
+          <g transform={`translate(${h[0]} ${h[1] - 60}) rotate(${p.holdPhone === 'left' ? 12 : -12})`}>
+            <rect x={-40} y={-75} width={80} height={150} rx={14} fill="#111" />
+            <rect x={-34} y={-66} width={68} height={130} rx={9} fill="#3D7BFF" opacity={0.25 + 0.75 * (p.phoneGlow ?? 0)} />
+            <circle cx={0} cy={60} r={34} fill={s.skin} />
+          </g>
+        );
+      })()}
+      <g transform={`rotate(${p.headTilt ?? 0} 0 120)`}>
+        <Head who={p.who} expr={expr} look={p.look} blink={blink} id={p.id} light={p.light} />
+      </g>
+    </g>
+  );
+};
+
+/** Pessoa vista de costas (ponto de ônibus). */
+export const PersonBack: React.FC<{who: Who; bag?: boolean}> = ({who, bag}) => {
+  const s = STYLE[who];
+  return (
+    <g>
+      <path d="M -175 300 C -175 230 -120 205 -60 200 L 60 200 C 120 205 175 230 175 300 L 190 760 L -190 760 Z" fill={s.cloth} />
+      <path d="M 0 210 L 0 760" stroke={s.clothShade} strokeWidth={6} />
+      <rect x={-36} y={95} width={72} height={110} rx={20} fill={s.shade} />
+      <ellipse cx={-104} cy={10} rx={16} ry={27} fill={s.shade} />
+      <ellipse cx={104} cy={10} rx={16} ry={27} fill={s.shade} />
+      <path d="M -104 -40 C -106 -150 106 -150 104 -40 C 104 40 70 100 0 104 C -70 100 -104 40 -104 -40 Z" fill={s.hair} />
+      <path d="M -80 -60 Q 0 -110 80 -60" stroke={s.hairHi} strokeWidth={6} fill="none" opacity={0.5} />
+      <path d="M 150 250 L 175 520 L 180 640" fill="none" stroke={s.cloth} strokeWidth={74} strokeLinecap="round" />
+      <circle cx={180} cy={650} r={34} fill={s.skin} />
+      {bag && (
+        <g>
+          <path d="M 155 640 Q 180 600 205 640" fill="none" stroke="#3B3B3B" strokeWidth={8} />
+          <rect x={135} y={640} width={92} height={90} rx={14} fill="#4C6A5C" />
+          <rect x={135} y={640} width={92} height={22} rx={10} fill="#3C5649" />
+        </g>
+      )}
+      <path d="M -150 250 L -170 520 L -175 640" fill="none" stroke={s.cloth} strokeWidth={74} strokeLinecap="round" />
+      <circle cx={-175} cy={650} r={34} fill={s.skin} />
+    </g>
+  );
+};
+
+export const SKIN = Object.fromEntries(Object.entries(STYLE).map(([k, v]) => [k, v.skin])) as Record<Who, string>;
