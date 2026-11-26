@@ -1,6 +1,6 @@
 # Conversas · Folheando — 01 · Mensagem errada (Parte 1)
 
-Quadro para atrair público, separado das novelas. Formato: personagem em cima (com expressões e pensamentos) e celular embaixo. Sem votação; termina em gancho para a Parte 2. Duração: **~69 s**.
+Quadro para atrair público, separado das novelas. Formato: personagem em cima (com expressões e pensamentos) e celular embaixo. Sem votação; termina em gancho para a Parte 2. Duração: **~86 s**. Todo o conteúdo fica centralizado na zona segura de TikTok e Reels (x 180 a 900, y 230 a 1440).
 
 **Vozes ElevenLabs:** Bia "Vitoria – Brazilian Female", Rafa "Will Brian", a outra "Mayla". Os pensamentos da Bia são na voz dela, sussurrados.
 
@@ -15,10 +15,16 @@ Quadro para atrair público, separado das novelas. Formato: personagem em cima (
 | *Pensamento* | *Ele apagou.* (a mensagem vira "Mensagem apagada") | Bia tensa |
 | Rafa | Ops, mandei errado kkkk era pro grupo do futebol ⚽ | Rafa nervoso |
 | *Pensamento* | *Futebol… às dez da noite?* | Bia séria |
+| *Pensamento* | *Ele não joga futebol há dois anos.* | Bia séria |
 | Bia | Ah, tudo bem kkk. Bom trabalho, amor 😊 | Sorriso forçado |
-| *Pensamento* | *Mentiroso.* | Bia com raiva |
+| *Pensamento* | *Mentiroso.* (clarão vermelho) | Bia com raiva |
+| Bia | Amor, me manda uma foto do escritório? Tô com saudade 🥺 | Sorriso forçado |
+| Rafa | (digita, para, volta a digitar) Tô sem bateria, amor. Depois te ligo ❤️ | Rafa nervoso |
+| *Pensamento* | *Ele tá fugindo.* | Bia tensa |
 | Notificação | Número desconhecido: "Oi. Você é a namorada do Rafa?" | — |
 | A outra | Oi. Você é a namorada do Rafa? / Acho que a gente namora o mesmo cara. | Silhueta no bar, Rafa desfocado ao fundo |
+| A outra | (foto do Rafa de costas no bar, de camisa vermelha) Você conhece essa camisa? | Silhueta no bar |
+| *Pensamento* | *Fui eu que dei essa camisa pra ele.* | Bia triste |
 | Bia | Onde você tá? | Bia em choque |
 | A outra (**bomba**) | No bar da esquina da sua casa. / Ele tá aqui comigo. Agora. | Silhueta no bar |
 | *Pensamento* | *Eu vou até lá.* | Bia se levanta |

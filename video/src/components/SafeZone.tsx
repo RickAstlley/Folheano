@@ -1,7 +1,8 @@
 import {AbsoluteFill} from 'remotion';
 
 /** Zona segura combinada de TikTok e Reels (1080 × 1920), medida nos prints do app. */
-export const SAFE = {left: 60, right: 890, top: 230, bottom: 1440};
+/** Margens simétricas: os números da coluna de ícones começam em x ≈ 900, então 180 px de cada lado mantêm o centro em 540. */
+export const SAFE = {left: 180, right: 900, top: 230, bottom: 1440};
 
 /** Camada de conferência: pinta de vermelho o que fica coberto pela interface dos apps. */
 export const SafeZoneOverlay: React.FC = () => (

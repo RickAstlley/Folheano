@@ -46,7 +46,7 @@ const STYLE: Record<Who, {skin: string; shade: string; hair: string; hairHi: str
   paula: {skin: '#D9A47E', shade: '#BF8862', hair: '#141414', hairHi: '#3A3A3A', brow: '#1C1C1C', lip: '#B4584E', iris: '#3B2A1E', cloth: '#7FB3D5', clothShade: '#5E93B8'},
   gerente: {skin: '#C68C66', shade: '#A8714E', hair: '#4A3427', hairHi: '#7A5A44', brow: '#3B281D', lip: '#8E3B3B', iris: '#3A2618', cloth: '#6E2337', clothShade: '#521A29'},
   bia: {skin: '#C98E6A', shade: '#AD7350', hair: '#5A2E1E', hairHi: '#8A4A30', brow: '#4A2618', lip: '#A0463E', iris: '#4A2C18', cloth: '#E07A5F', clothShade: '#B8604A'},
-  rafa: {skin: '#9A6648', shade: '#7C4F35', hair: '#151110', hairHi: '#2C2420', brow: '#151110', lip: '#6E3A2E', iris: '#2B1A10', cloth: '#3D5A80', clothShade: '#2F4664'},
+  rafa: {skin: '#9A6648', shade: '#7C4F35', hair: '#151110', hairHi: '#2C2420', brow: '#151110', lip: '#6E3A2E', iris: '#2B1A10', cloth: '#B23A48', clothShade: '#8E2D39'},
 };
 
 /* ---------- Cabeça ---------- */

@@ -19,6 +19,8 @@ for (const e of events) {
     t = ev.audioDur + 0.15;
   } else if (e.kind === 'msg') {
     ev.typingDur = e.from === 'bia' ? Math.min(1.3, 0.4 + len * 0.025) : 0.7;
+    if (e.hesitate) ev.typingDur = 2.8; // digita, para, volta a digitar
+    if (e.photo) ev.typingDur = 1.2;
     if (firstMsg) {
       // o "digitando…" do primeiro contato já aparece por baixo do gancho
       ev.typingDur = 1.0;
