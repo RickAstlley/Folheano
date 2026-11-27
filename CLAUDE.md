@@ -33,6 +33,10 @@ Roteiros completos dos 7 episódios estão no PDF (páginas 8 a 14).
 A narradora (~27, sem nome) descobre na impressora que a melhor amiga Paula, contratada no mesmo dia e no mesmo cargo, ganha o dobro (R$ 7.800 contra R$ 3.900). O aumento foi aprovado pela gerente (R. Moura) três dias depois de negar aumento à narradora. Roteiro do EP01 em `roteiros/O_holerite_EP01.md`; código em `video/src/holerite01`. Vozes: narradora "Bruna da Costa", Paula "Bea".
 Arquivos desta série: `O_holerite_EP01.mp4`, `O_holerite_EP02-A.mp4`…
 
+## Série 3 — "Faltam 9 dias" (tema casamento)
+A narradora (~28, sem nome, noiva) acha mensagens de "Oficina do Beto 🔧" no celular do noivo Caio a 9 dias do casamento; uma foto anônima mostra um brinco de pérola igual ao da irmã Carol (madrinha, ruiva). Roteiro em `roteiros/Faltam9dias_EP01.md`; código em `video/src/faltam01`. EP01 feito sem voz (legenda = narração).
+Arquivos desta série: `Faltam9dias_EP01.mp4`, `Faltam9dias_EP02-A.mp4`…
+
 ## Validação (dia 8)
 Retenção > 40% (ótimo > 60%), taxa de voto > 0,5% (ótimo > 1%), retorno estável ou crescendo. Regras de decisão na seção 5 do PDF.
 
