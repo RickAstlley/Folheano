@@ -6,13 +6,16 @@ import {Dilema} from '../../components/Dilema';
 import {SAFE} from '../../components/SafeZone';
 import {C, sans, serif} from '../../theme';
 import {ease, f, lin, rand, shake} from '../../lib/anim';
+import {useMouth} from '../../components/LipSync';
 import {M} from '../marks';
 
 type P = {dur: number; start: number};
 
-/** Boca falando sem áudio (série sem voz): abre e fecha enquanto a fala está na tela. */
-const talk = (frame: number, from: number, to: number) =>
-  frame >= from && frame < to ? 0.1 + 0.32 * Math.abs(Math.sin(frame * 0.85)) * (0.6 + 0.4 * Math.sin(frame * 0.23)) : 0;
+/** Boca seguindo o volume da fala gravada (public/faltam01/<id>.mp3). `start` = início da cena em segundos. */
+const useVoiceMouth = (id: keyof typeof M, start: number) => {
+  const frame = useCurrentFrame();
+  return useMouth(`faltam01/${id}.mp3`, frame, f(M[id] - start), f(M[`${id}End` as keyof typeof M] - start));
+};
 
 /** Corte seco com "punch-in": a escala pula (sem transição) nos frames dados. */
 const punch = (frame: number, cuts: number[], step = 0.12) => 1 + cuts.filter((c) => frame >= c).length * step;
@@ -340,21 +343,68 @@ export const F7Conversa: React.FC<P> = ({start}) => {
 };
 
 /* ---------- 11 a 13. O Caio acorda ---------- */
+/** Porta do quarto com a luz do corredor e o Caio entrando de corpo inteiro. */
+const Doorway: React.FC<{t: number; mouth: number}> = ({t, mouth}) => {
+  const x = ease(t, [0, 26], [980, 620]);
+  const walking = t < 26;
+  return (
+    <AbsoluteFill style={{background: '#0B0D18'}}>
+      <svg width={1080} height={1920}>
+        <rect x={430} y={330} width={420} height={1020} fill="#E0A85A" opacity={0.85} />
+        <path d="M 430 1350 L 850 1350 L 1080 1920 L 180 1920 Z" fill="#E0A85A" opacity={0.22} />
+        <rect x={410} y={310} width={460} height={1040} fill="none" stroke="#1A1D2C" strokeWidth={36} />
+        <rect y={1350} width={1080} height={570} fill="#141826" />
+        <g transform={`translate(${x} 560) scale(0.52)`}>
+          <Person
+            who="caio"
+            id="f11w"
+            pose="stand"
+            walk={walking ? t * 0.42 : undefined}
+            expr={mixExpr({...EXPR.tired, eyeOpen: 0.45}, EXPR.confused, lin(t, [20, 30], [0, 1]))}
+            look={{x: -0.5, y: 0}}
+            mouth={mouth}
+            headTilt={walking ? -4 : 6}
+            blinkSeed={2}
+            light={0.8}
+            arms={{
+              left: {elbow: [-200, 470 + Math.sin(t * 0.42) * 40], hand: [-190 + Math.sin(t * 0.42) * 60, 680]},
+              right: walking ? {elbow: [200, 470 - Math.sin(t * 0.42) * 40], hand: [190 - Math.sin(t * 0.42) * 60, 680]} : {elbow: [230, 380], hand: [120, 160]},
+            }}
+          />
+        </g>
+      </svg>
+      <AbsoluteFill style={{background: 'linear-gradient(90deg, rgba(5,6,12,0.85) 0%, rgba(5,6,12,0) 40%)'}} />
+    </AbsoluteFill>
+  );
+};
+
 export const F11Caio: React.FC<P> = ({start}) => {
   const frame = useCurrentFrame();
   const r = (s: number) => f(s - start);
+  const m1 = useVoiceMouth('caio1', start);
+  const m2 = useVoiceMouth('caio2', start);
   if (frame < r(M.caio1)) return <AbsoluteFill style={{background: '#000'}} />;
+  const wide = r(M.caio1 + 1.4);
+  if (frame < wide) {
+    const sh = shake(frame, r(M.caio1), 10, 16);
+    return (
+      <AbsoluteFill style={{transform: `translate(${sh.x}px, ${sh.y}px)`}}>
+        <Doorway t={frame - r(M.caio1)} mouth={m1} />
+      </AbsoluteFill>
+    );
+  }
   if (frame >= r(M.pergunta) && frame < r(M.caio2)) {
     return <CloseUp who="noiva" id="f11n" expr={EXPR.tense} look={{x: -0.4, y: 0}} light="#6A5634" zoom={1.08} />;
   }
   if (frame >= r(M.caio2)) {
     const laugh = r(M.caio2 + 0.6);
-    return <CloseUp who="caio" id="f13" expr={mixExpr(EXPR.confused, {...EXPR.helpful, smile: 0.6}, lin(frame, [laugh, laugh + 8], [0, 1]))} look={{x: 0.3, y: 0}} mouth={talk(frame, r(M.caio2), r(M.caio2End))} light="#9A7A46" zoom={1.02 + (frame - r(M.caio2)) * 0.001} />;
+    return <CloseUp who="caio" id="f13" expr={mixExpr(EXPR.confused, {...EXPR.helpful, smile: 0.6}, lin(frame, [laugh, laugh + 8], [0, 1]))} look={{x: 0.3, y: 0}} mouth={m2} light="#9A7A46" zoom={1.02 + (frame - r(M.caio2)) * 0.001} />;
   }
-  const sh = shake(frame, r(M.caio1), 10, 16);
+  // corte seco do plano aberto pro close
+  const sh = shake(frame, wide, 8, 12);
   return (
     <AbsoluteFill style={{transform: `translate(${sh.x}px, ${sh.y}px)`}}>
-      <CloseUp who="caio" id="f11" expr={mixExpr({...EXPR.tired, eyeOpen: 0.4}, EXPR.serious, lin(frame, [r(M.caio1 + 1.2), r(M.caio1 + 1.6)], [0, 1]))} look={{x: 0.4, y: 0}} mouth={talk(frame, r(M.caio1), r(M.caio1End))} light="#8A6A3A" zoom={punch(frame, [r(M.caio1 + 1.4)], 0.15)} />
+      <CloseUp who="caio" id="f11" expr={EXPR.serious} look={{x: 0.4, y: 0}} mouth={m1} light="#8A6A3A" zoom={1.15} />
     </AbsoluteFill>
   );
 };
@@ -371,11 +421,14 @@ export const F14Abraco: React.FC<P> = ({dur}) => {
       ))}
       <Layer cam={cam} depth={0.6}>
         <svg width={1080} height={1920}>
-          <g transform="translate(400 620) scale(0.95)">
-            <Person who="caio" id="f14c" expr={{...EXPR.helpful, eyeOpen: 0.5}} look={{x: 0.6, y: 0.2}} headTilt={8} arms={{right: {elbow: [260, 520], hand: [380, 420]}}} blinkSeed={2} light={0.7} />
-          </g>
-          <g transform="translate(700 700) scale(0.9)">
-            <Person who="noiva" id="f14n" expr={{...EXPR.helpful, eyeOpen: 0.35, smile: 0.45}} look={{x: -0.6, y: 0.2}} headTilt={-10} arms={{left: {elbow: [-250, 520], hand: [-380, 440]}}} blinkSeed={6} light={0.3} />
+          <rect y={1460} width={1080} height={460} fill="#3A2418" />
+          <g transform={`rotate(${Math.sin(frame / 18) * 1.6} 540 1460)`}>
+            <g transform="translate(430 640) scale(0.56)">
+              <Person who="caio" id="f14c" pose="stand" expr={{...EXPR.helpful, eyeOpen: 0.5}} look={{x: 0.6, y: 0.2}} headTilt={8} arms={{left: {elbow: [-210, 500], hand: [-170, 700]}, right: {elbow: [300, 420], hand: [520, 300 + Math.sin(frame / 9) * 14]}}} blinkSeed={2} light={0.7} />
+            </g>
+            <g transform="translate(660 700) scale(0.52)">
+              <Person who="noiva" id="f14n" pose="stand" expr={{...EXPR.helpful, eyeOpen: 0.35, smile: 0.45}} look={{x: -0.6, y: 0.2}} headTilt={-12} arms={{left: {elbow: [-260, 420], hand: [-420, 300]}, right: {elbow: [220, 500], hand: [160, 700]}}} blinkSeed={6} light={0.3} />
+            </g>
           </g>
         </svg>
       </Layer>
@@ -431,14 +484,33 @@ export const F16Prova: React.FC<P> = ({start}) => {
       </Layer>
       <Layer cam={cam} depth={0.6}>
         <svg width={1080} height={1920}>
-          <g transform="translate(500 330) scale(0.82)">
+          <g transform={`translate(500 330) scale(0.82) rotate(${Math.sin(frame / 12) * 2.5} 0 1400)`}>
             <path d="M 0 -140 C -240 -60 -300 500 -330 1100 L 330 1100 C 300 500 240 -60 0 -140 Z" fill="#FFFFFF" opacity={0.22} />
             <Person who="noiva" id="f16n" pose="stand" expr={{...EXPR.helpful, smile: 0.5}} look={{x: 0.4, y: 0}} blinkSeed={4} arms={{left: {elbow: [-200, 520], hand: [-120, 640], sleeve: '#F7F3EC'}, right: {elbow: [200, 520], hand: [120, 640], sleeve: '#F7F3EC'}}} />
             <Gown />
           </g>
-          <g transform="translate(850 520) scale(0.7)">
-            <Person who="carol" id="f16k" pose="stand" expr={{...EXPR.helpful, smile: 0.5, eyeOpen: 0.75}} look={{x: -0.8, y: 0}} blinkSeed={9} arms={{left: {elbow: [-240, 300], hand: [-330, 120]}}} />
-          </g>
+          {(() => {
+            const walking = frame < 30;
+            const clap = Math.abs(Math.sin(frame * 0.5)) * 40;
+            return (
+              <g transform={`translate(${ease(frame, [0, 30], [1250, 860])} 520) scale(0.7)`}>
+                <Person
+                  who="carol"
+                  id="f16k"
+                  pose="stand"
+                  walk={walking ? frame * 0.45 : undefined}
+                  expr={{...EXPR.helpful, smile: 0.55, eyeOpen: 0.75}}
+                  look={{x: -0.8, y: 0}}
+                  blinkSeed={9}
+                  arms={
+                    walking
+                      ? {left: {elbow: [-200, 470 + Math.sin(frame * 0.45) * 40], hand: [-190 - Math.sin(frame * 0.45) * 60, 680]}, right: {elbow: [200, 470], hand: [190 + Math.sin(frame * 0.45) * 60, 680]}}
+                      : {left: {elbow: [-220, 380], hand: [-30 - clap, 300]}, right: {elbow: [220, 380], hand: [30 + clap, 300]}}
+                  }
+                />
+              </g>
+            );
+          })()}
         </svg>
       </Layer>
     </AbsoluteFill>
@@ -494,11 +566,12 @@ export const F17Foto: React.FC<P> = ({start}) => {
 export const F20Irma: React.FC<P> = ({start}) => {
   const frame = useCurrentFrame();
   const r = (s: number) => f(s - start);
+  const mC = useVoiceMouth('carol', start);
   if (frame < r(M.irma)) return <AbsoluteFill style={{background: '#000'}} />;
   const ear = r(M.irma + 1.0);
   if (frame >= r(M.carol)) {
     const c = frame - r(M.carol);
-    return <CloseUp who="carol" id="f21" expr={{...EXPR.helpful, smile: 0.4, eyeOpen: 0.85, browRaise: 0.2}} mouth={talk(frame, r(M.carol), r(M.carolEnd))} light="#6A4A40" zoom={1.0 + c * 0.004} />;
+    return <CloseUp who="carol" id="f21" expr={{...EXPR.helpful, smile: 0.4, eyeOpen: 0.85, browRaise: 0.2}} mouth={mC} light="#6A4A40" zoom={1.0 + c * 0.004} />;
   }
   if (frame >= ear) {
     // corte seco no brinco da Carol: igual ao da foto
@@ -517,7 +590,8 @@ export const F20Irma: React.FC<P> = ({start}) => {
 export const F22Mentindo: React.FC<P> = ({start}) => {
   const frame = useCurrentFrame();
   const q = f(M.mentindo + 1.5 - start);
-  return <CloseUp who="noiva" id="f22" expr={mixExpr(EXPR.tense, EXPR.serious, lin(frame, [q, q + 6], [0, 1]))} look={{x: frame >= q ? 0 : -0.5, y: 0}} light="#3A2A3A" zoom={punch(frame, [q], 0.2)} veil />;
+  const m = useVoiceMouth('mentindo', start);
+  return <CloseUp who="noiva" id="f22" mouth={m} expr={mixExpr(EXPR.tense, EXPR.serious, lin(frame, [q, q + 6], [0, 1]))} look={{x: frame >= q ? 0 : -0.5, y: 0}} light="#3A2A3A" zoom={punch(frame, [q], 0.2)} veil />;
 };
 
 /* ---------- 23. Dilema ---------- */

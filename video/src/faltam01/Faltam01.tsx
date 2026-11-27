@@ -5,7 +5,7 @@ import {f, lin} from '../lib/anim';
 import {M, T} from './marks';
 import * as S from './scenes/Scenes';
 
-// Série sem voz: a narração é a legenda. Cortes secos (sem fade) entre todas as cenas.
+// Vozes do ElevenLabs (timeline.audio). Cortes secos (sem fade) entre todas as cenas.
 const SCENES = [
   {C: S.F1Hook, start: 0, end: M.acendeu},
   {C: S.F2Acendeu, start: M.acendeu, end: M.betoPre},
@@ -64,9 +64,14 @@ export const Faltam01: React.FC = () => {
       <Captions words={T.words} hidden={[[0, M.acendeu], [M.dilema, M.end + 1]]} />
       <S.Hits glitch={GLITCH} flash={FLASH} />
 
+      {T.audio.map((a) => (
+        <Sequence key={a.id} from={f(a.from)} durationInFrames={Math.ceil(a.duration * 30) + 2} name={`voz ${a.id}`}>
+          <Audio src={staticFile(a.src)} volume={a.speaker === 'narradora' ? 1 : 1.1} />
+        </Sequence>
+      ))}
       <Audio src={staticFile('sfx/trilha.mp3')} volume={tense} loop />
       <Sequence from={f(M.caio2 + 1.2)} durationInFrames={f(M.vibrouPre - M.caio2 - 1.2)} name="Trilha quente">
-        <Audio src={staticFile('sfx/trilha_quente.mp3')} volume={(fr) => 0.45 * lin(fr, [0, 15], [0, 1])} />
+        <Audio src={staticFile('sfx/trilha_quente.mp3')} volume={(fr) => 0.3 * lin(fr, [0, 15], [0, 1])} />
       </Sequence>
       <Sfx at={0} src="msg_recebida" vol={0.4} />
       <Sfx at={M.acendeu + 1.25} src="msg_recebida" vol={0.6} />

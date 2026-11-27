@@ -128,7 +128,16 @@ export const Head: React.FC<HeadProps> = ({who, expr, look = {x: 0, y: 0}, blink
         </g>
       )}
       {who === 'paula' && <path d="M 60 -120 C 150 -150 190 -60 150 60 C 140 100 120 150 96 180 C 120 90 120 0 70 -80 Z" fill={s.hair} />}
-      {who === 'carol' && <path d="M -124 -60 C -146 -170 146 -170 124 -60 C 136 10 132 70 112 100 L -112 100 C -132 70 -136 10 -124 -60 Z" fill={s.hair} />}
+      {who === 'carol' && (
+        <g>
+          <path d="M -134 -60 C -160 -190 160 -190 134 -60 C 150 20 150 110 120 150 L -120 150 C -150 110 -150 20 -134 -60 Z" fill={s.hair} />
+          {Array.from({length: 18}).map((_, i) => {
+            const a = Math.PI * (0.9 + (i / 17) * 1.2);
+            return <circle key={i} cx={Math.cos(a) * 128} cy={-40 + Math.sin(a) * 120} r={30} fill={i % 3 ? s.hair : s.hairHi} />;
+          })}
+          {[-1, 1].map((sd) => [0, 1, 2].map((k) => <circle key={`${sd}${k}`} cx={sd * (128 - k * 4)} cy={30 + k * 48} r={30 - k * 3} fill={k % 2 ? s.hairHi : s.hair} />))}
+        </g>
+      )}
       {who === 'gerente' && <path d="M -124 -60 C -146 -170 146 -170 124 -60 C 136 10 132 70 112 100 L -112 100 C -132 70 -136 10 -124 -60 Z" fill={s.hair} />}
       {/* pescoço */}
       <rect x={-36} y={95} width={72} height={110} rx={20} fill={s.shade} />
@@ -175,6 +184,11 @@ export const Head: React.FC<HeadProps> = ({who, expr, look = {x: 0, y: 0}, blink
       {/* bochechas */}
       <ellipse cx={-60} cy={44} rx={22} ry={12} fill="#C0504A" opacity={0.16} />
       <ellipse cx={60} cy={44} rx={22} ry={12} fill="#C0504A" opacity={0.16} />
+      {who === 'carol' &&
+        [[-62, 30], [-48, 40], [-72, 44], [-56, 54], [62, 30], [48, 40], [72, 44], [56, 54], [-6, 34], [8, 30]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r={3.2} fill="#8A4E2E" opacity={0.55} />)}
+      {who === 'caio' && (
+        <path d="M -100 10 C -96 100 -50 142 0 144 C 50 142 96 100 100 10 C 90 60 60 92 26 96 Q 0 82 -26 96 C -60 92 -90 60 -100 10 Z" fill={s.hair} opacity={0.42} />
+      )}
       {/* rugas do Arlindo */}
       {who === 'arlindo' && (
         <g stroke={s.shade} strokeWidth={3.5} fill="none" strokeLinecap="round" opacity={0.85}>
@@ -193,12 +207,14 @@ export const Head: React.FC<HeadProps> = ({who, expr, look = {x: 0, y: 0}, blink
       {/* nariz */}
       <path d="M -4 6 Q -14 42 -2 50 Q 10 54 16 46" fill="none" stroke={s.shade} strokeWidth={5} strokeLinecap="round" />
       {mouth}
+      {who === 'caio' && <path d="M -40 70 Q -20 60 0 66 Q 20 60 40 70 Q 24 74 0 71 Q -24 74 -40 70 Z" fill={s.hair} opacity={0.6} />}
       {who === 'arlindo' && <path d="M -44 70 Q -22 56 0 64 Q 22 56 44 70 Q 30 78 0 72 Q -30 78 -44 70 Z" fill="#6F6A64" />}
       {/* cabelo da frente */}
       {longHair && (
         <path d="M -112 -40 C -120 -150 40 -175 112 -90 C 120 -70 116 -40 110 -20 C 96 -80 40 -110 -10 -96 C -40 -86 -70 -70 -96 -20 C -104 -10 -110 -20 -112 -40 Z" fill={s.hair} />
       )}
       {longHair && <path d="M -20 -120 C 20 -130 60 -118 90 -92" fill="none" stroke={s.hairHi} strokeWidth={6} strokeLinecap="round" opacity={0.7} />}
+      {who === 'noiva' && <rect x={66} y={-112} width={44} height={14} rx={7} transform="rotate(32 88 -105)" fill="#E0C98A" />}
       {who === 'rafa' && (
         <>
           <path d="M -102 10 C -98 112 -50 150 0 152 C 50 150 98 112 102 10 C 92 66 62 98 0 104 C -62 98 -92 66 -102 10 Z" fill={s.hair} opacity={0.9} />
@@ -238,7 +254,13 @@ export const Head: React.FC<HeadProps> = ({who, expr, look = {x: 0, y: 0}, blink
           <path d="M -40 -150 Q 20 -158 80 -122" stroke={s.hairHi} strokeWidth={7} fill="none" opacity={0.7} />
         </>
       )}
-      {who === 'carol' && <path d="M -114 0 C -126 -150 126 -150 114 0 C 100 -60 70 -96 -10 -100 C -50 -80 -86 -50 -114 0 Z" fill={s.hair} />}
+      {who === 'carol' && (
+        <g>
+          <path d="M -114 0 C -126 -150 126 -150 114 0 C 100 -60 70 -96 -10 -100 C -50 -80 -86 -50 -114 0 Z" fill={s.hair} />
+          {[-80, -40, 0, 40, 80].map((x, i) => <circle key={x} cx={x} cy={-104 + Math.abs(x) * 0.35} r={26} fill={i % 2 ? s.hairHi : s.hair} />)}
+        </g>
+      )}
+      {who === 'noiva' && <path d="M -100 -60 C -80 -120 60 -130 104 -70 C 70 -86 40 -60 10 -78 C -20 -60 -60 -80 -100 -60 Z" fill={s.hair} />}
       {who === 'gerente' && (
         <>
           <path d="M -114 0 C -126 -150 126 -150 114 0 C 100 -60 70 -96 -10 -100 C -50 -80 -86 -50 -114 0 Z" fill={s.hair} />
@@ -272,8 +294,15 @@ const LOWER: Record<Who, {pants: string; pantsShade: string; shoe: 'sneaker' | '
   bia: {pants: '#4A4E69', pantsShade: '#3A3D54', shoe: 'flipflop', shoeColor: '#E07A5F'},
   noiva: {pants: '#3A3F55', pantsShade: '#2C3042', shoe: 'sneaker', shoeColor: '#ECE7DE'},
   caio: {pants: '#2B2D42', pantsShade: '#1F2032', shoe: 'sneaker', shoeColor: '#F2EEE6'},
-  carol: {pants: '#2F2F38', pantsShade: '#22222A', shoe: 'boot', shoeColor: '#141418'},
+  carol: {pants: '#3A2A33', pantsShade: '#2A1E25', shoe: 'boot', shoeColor: '#5A1E2E'},
   rafa: {pants: '#2B2D42', pantsShade: '#1F2032', shoe: 'sneaker', shoeColor: '#F2EEE6'},
+};
+
+/** Tipo de corpo: largura (x) do tronco/pernas e tamanho da cabeça. */
+const BODY: Partial<Record<Who, {w: number; head: number}>> = {
+  caio: {w: 1.14, head: 1.0},
+  carol: {w: 0.86, head: 1.04},
+  noiva: {w: 0.96, head: 1.0},
 };
 
 const Shoe: React.FC<{who: Who; x: number; y: number; side: -1 | 1}> = ({who, x, y, side}) => {
@@ -296,22 +325,28 @@ const Shoe: React.FC<{who: Who; x: number; y: number; side: -1 | 1}> = ({who, x,
 };
 
 /** Quadril, pernas e sapatos. Em pé: pés em y≈1440. Sentado (de frente): joelhos em perspectiva, pés em y≈1220. */
-export const Legs: React.FC<{who: Who; pose: Pose}> = ({who, pose}) => {
+export const Legs: React.FC<{who: Who; pose: Pose; walk?: number}> = ({who, pose, walk}) => {
   if (pose === 'bust') return null;
   const l = LOWER[who];
   const hips = <path d="M -168 650 L 168 650 L 160 790 L -160 790 Z" fill={l.pants} />;
+  // walk = fase do passo (radianos); cada perna gira no quadril, em oposição
+  const swing = (sd: number) => (walk === undefined ? 0 : Math.sin(walk + (sd > 0 ? Math.PI : 0)) * 16);
   if (pose === 'stand')
     return (
       <g>
         {hips}
         {([-1, 1] as const).map((sd) => (
-          <g key={sd}>
+          <g key={sd} transform={`rotate(${swing(sd)} ${sd * 84} 720)`}>
             <path d={`M ${sd * 84} 720 L ${sd * 92} 1080 L ${sd * 90} 1410`} fill="none" stroke={l.pants} strokeWidth={124} strokeLinecap="butt" strokeLinejoin="round" />
             <path d={`M ${sd * 40} 760 L ${sd * 46} 1390`} stroke={l.pantsShade} strokeWidth={6} opacity={0.6} />
             <Shoe who={who} x={sd * 92} y={1410} side={sd} />
           </g>
         ))}
-        <path d="M 0 660 L 0 800" stroke={l.pantsShade} strokeWidth={8} />
+        {who === 'carol' ? (
+          <path d="M -176 640 L 176 640 L 250 1010 Q 0 1050 -250 1010 Z" fill={STYLE.carol.cloth} stroke={STYLE.carol.clothShade} strokeWidth={10} />
+        ) : (
+          <path d="M 0 660 L 0 800" stroke={l.pantsShade} strokeWidth={8} />
+        )}
       </g>
     );
   return (
@@ -346,6 +381,10 @@ export type PersonProps = {
   id: string;
   light?: number;
   pose?: Pose;
+  /** fase do passo (radianos) para andar; o corpo sobe e desce junto */
+  walk?: number;
+  /** semente do balanço parado (respiração e peso), para cada um não mexer igual */
+  idleSeed?: number;
 };
 
 const shoulderL: Pt = [-150, 250];
@@ -371,9 +410,19 @@ export const Person: React.FC<PersonProps> = (p) => {
   const blink = useBlink(p.blinkSeed ?? 0);
   const expr = {...p.expr, mouthOpen: Math.max(p.expr.mouthOpen, p.mouth ?? 0)};
   const arms = p.arms ?? {};
+  const frame = useCurrentFrame();
+  const bw = BODY[p.who]?.w ?? 1;
+  const seed = p.idleSeed ?? p.blinkSeed ?? 0;
+  // respiração e troca de peso: o tronco sobe/desce e a cabeça balança um pouco
+  const breathe = Math.sin(frame / 22 + seed) * 4;
+  const sway = Math.sin(frame / 41 + seed * 2) * 2.2;
+  const bob = p.walk === undefined ? 0 : -Math.abs(Math.sin(p.walk)) * 14;
+  const lean = p.walk === undefined ? 0 : Math.sin(p.walk) * 1.5;
   return (
-    <g>
-      <Legs who={p.who} pose={pose} />
+    <g transform={`translate(0 ${bob}) rotate(${lean} 0 1400)`}>
+      <g transform={`scale(${bw} 1)`}>
+      <Legs who={p.who} pose={pose} walk={p.walk} />
+      <g transform={`translate(0 ${breathe * 0.5}) rotate(${sway * 0.3} 0 700)`}>
       {/* tronco */}
       <path d={`M -175 300 C -175 230 -120 205 -60 200 L 60 200 C 120 205 175 230 175 300 L ${pose === 'bust' ? 190 : 180} ${B} L ${pose === 'bust' ? -190 : -180} ${B} Z`} fill={s.cloth} />
       {pose !== 'bust' && <path d={`M -180 ${B - 16} L 180 ${B - 16}`} stroke={s.clothShade} strokeWidth={10} />}
@@ -406,6 +455,17 @@ export const Person: React.FC<PersonProps> = (p) => {
       )}
       {p.who === 'cida' && p.apron && <path d={pose === 'stand' ? 'M -110 330 L 110 330 L 140 1000 L -140 1000 Z' : 'M -110 330 L 110 330 L 130 760 L -130 760 Z'} fill="#D9CDB8" />}
       {p.who === 'leo' && <path d="M -60 202 Q 0 240 60 202" fill="none" stroke={s.clothShade} strokeWidth={14} />}
+      {p.who === 'caio' && (
+        <g>
+          <path d={`M -70 205 L 70 205 L 64 ${B} L -64 ${B} Z`} fill="#EEEAE2" />
+          <path d="M -60 204 Q 0 244 60 204" fill="none" stroke="#CFC9BE" strokeWidth={10} />
+          <path d={`M -70 210 L -110 290 L -76 330 L -64 ${B} M 70 210 L 110 290 L 76 330 L 64 ${B}`} fill="none" stroke={s.clothShade} strokeWidth={16} strokeLinejoin="round" />
+          <rect x={-150} y={430} width={70} height={56} rx={8} fill="none" stroke={s.clothShade} strokeWidth={6} />
+          <rect x={80} y={430} width={70} height={56} rx={8} fill="none" stroke={s.clothShade} strokeWidth={6} />
+        </g>
+      )}
+      {p.who === 'carol' && <path d="M -70 205 Q 0 290 70 205" fill={s.skin} stroke={s.clothShade} strokeWidth={8} />}
+      {p.who === 'noiva' && <path d="M -90 205 Q 0 270 90 205" fill={s.skin} stroke={s.clothShade} strokeWidth={8} />}
       {p.who === 'nar2' && <path d="M -60 202 L 0 290 L 60 202" fill={s.shade} stroke={s.clothShade} strokeWidth={8} />}
       {p.who === 'paula' && (
         <g>
@@ -432,7 +492,9 @@ export const Person: React.FC<PersonProps> = (p) => {
           </g>
         );
       })()}
-      <g transform={`rotate(${p.headTilt ?? 0} 0 120)`}>
+      </g>
+      </g>
+      <g transform={`translate(0 ${breathe * 0.7}) rotate(${(p.headTilt ?? 0) + sway} 0 120) scale(${BODY[p.who]?.head ?? 1})`}>
         <Head who={p.who} expr={expr} look={p.look} blink={blink} id={p.id} light={p.light} />
       </g>
     </g>

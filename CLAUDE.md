@@ -34,7 +34,7 @@ A narradora (~27, sem nome) descobre na impressora que a melhor amiga Paula, con
 Arquivos desta série: `O_holerite_EP01.mp4`, `O_holerite_EP02-A.mp4`…
 
 ## Série 3 — "Faltam 9 dias" (tema casamento)
-A narradora (~28, sem nome, noiva) acha mensagens de "Oficina do Beto 🔧" no celular do noivo Caio a 9 dias do casamento; uma foto anônima mostra um brinco de pérola igual ao da irmã Carol (madrinha, ruiva). Roteiro em `roteiros/Faltam9dias_EP01.md`; código em `video/src/faltam01`. EP01 feito sem voz (legenda = narração).
+A narradora (~28, sem nome, noiva) acha mensagens de "Oficina do Beto 🔧" no celular do noivo Caio a 9 dias do casamento; uma foto anônima mostra um brinco de pérola igual ao da irmã Carol (madrinha, ruiva). Roteiro em `roteiros/Faltam9dias_EP01.md`; código em `video/src/faltam01`. EP01 com voz ElevenLabs (narradora "Bruna da Costa", Caio "Yuri", Carol "Rayane"), falas em `video/public/faltam01/`.
 Arquivos desta série: `Faltam9dias_EP01.mp4`, `Faltam9dias_EP02-A.mp4`…
 
 ## Validação (dia 8)
