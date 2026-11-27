@@ -123,7 +123,7 @@ const Phone: React.FC<{name: string; sub?: string; msgs?: Msg[]; typing?: [numbe
         <div style={{position: 'absolute', inset: 0, background: '#11151E'}} />
         <div style={{position: 'absolute', top: 26, left: 50, right: 50, display: 'flex', justifyContent: 'space-between', fontFamily: sans, fontWeight: 600, fontSize: 30, color: '#E8E4DC'}}>
           <span>{clock}</span>
-          <span style={{color: battery !== undefined && battery <= 1 ? '#FF4E4E' : '#E8E4DC'}}>{battery ?? 34}% ▮</span>
+          <span style={{color: battery !== undefined && battery <= 5 ? '#FF4E4E' : '#E8E4DC'}}>{battery ?? 34}% ▮</span>
         </div>
         <div style={{position: 'absolute', top: 90, left: 0, right: 0, height: 130, background: '#1A1F2A', display: 'flex', alignItems: 'center', gap: 22, padding: '0 34px'}}>
           <span style={{fontFamily: sans, fontSize: 44, color: '#9AA3B2'}}>‹</span>
@@ -204,7 +204,7 @@ export const F1Hook: React.FC<P> = ({dur}) => {
 /* ---------- 2. O celular acende ---------- */
 export const F2Acendeu: React.FC<P> = ({start}) => {
   const frame = useCurrentFrame();
-  const cut = f(M.acendeu + 1.3 - start);
+  const cut = f(M.acendeu + 0.9 - start);
   const glow = frame >= cut - 10 ? 0.6 + 0.4 * Math.sin(frame / 2.5) : 0;
   if (frame < cut) return <Bedroom cam={{zoom: 1.0 + frame * 0.002, x: 0, y: 0}} glow={glow} />;
   // corte seco: close no criado-mudo, celular vibrando
@@ -327,7 +327,7 @@ export const F7Conversa: React.FC<P> = ({start}) => {
         {text: 'Apaga tudo. No sábado ela não pode saber de nada.', at: msg2},
       ]}
       typing={[typingFrom, msg2]}
-      battery={frame >= bat ? 1 : 34}
+      battery={frame >= bat ? 1 : frame >= msg2 ? 2 : 4} // já começa quase sem bateria e cai até 1%
       off={off}
       buzz={msg2}
       zoom={zoom}
