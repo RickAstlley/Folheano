@@ -8,6 +8,8 @@ import {EP02B} from './ep02b/EP02B';
 import ep02bTl from './ep02b/timeline.json';
 import {Conversa01} from './conversa01/Conversa01';
 import conversa01Tl from './conversa01/timeline.json';
+import {Conversa02} from './conversa02/Conversa02';
+import conversa02Tl from './conversa02/timeline.json';
 import {Holerite02A} from './holerite02a/Holerite02A';
 import holerite02aTl from './holerite02a/timeline.json';
 
@@ -25,6 +27,7 @@ export const RemotionRoot: React.FC = () => (
   <Composition id="HOLERITE-EP01" component={Holerite01} durationInFrames={holeriteTl.durationInFrames} fps={30} width={1080} height={1920} />
   <Composition id="EP02-B" component={EP02B} durationInFrames={ep02bTl.durationInFrames} fps={30} width={1080} height={1920} />
   <Composition id="CONVERSA-01" component={Conversa01} durationInFrames={conversa01Tl.durationInFrames} fps={30} width={1080} height={1920} />
+  <Composition id="CONVERSA-02" component={Conversa02} durationInFrames={conversa02Tl.durationInFrames} fps={30} width={1080} height={1920} />
   <Composition id="HOLERITE-EP02-A" component={Holerite02A} durationInFrames={holerite02aTl.durationInFrames} fps={30} width={1080} height={1920} />
   </>
 );
