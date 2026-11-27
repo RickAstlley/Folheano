@@ -279,7 +279,7 @@ export const G5Projeto: React.FC<P> = ({dur, start}) => {
   return (
     <AbsoluteFill style={{background: '#14172A'}}>
       <AbsoluteFill style={{transform: `translate(${sh.x}px, ${sh.y}px) scale(${1.05 + frame * 0.002})`}}>
-        <div style={{position: 'absolute', left: 540 - 360, top: 560, width: 720, height: 820, background: '#F7F3EA', borderRadius: 14, padding: 50, fontFamily: sans, transform: 'rotate(-2deg)'}}>
+        <div style={{position: 'absolute', left: 540 - 360, top: 250, width: 720, height: 820, background: '#F7F3EA', borderRadius: 14, padding: 50, fontFamily: sans, transform: 'rotate(-2deg)'}}>
           <div style={{fontWeight: 800, fontSize: 34, color: '#1E3A5F', letterSpacing: 3}}>RELATÓRIO DE PROJETO</div>
           <div style={{fontWeight: 800, fontSize: 60, color: '#111', marginTop: 20}}>Atendimento Novo</div>
           {Array.from({length: 5}).map((_, i) => (
