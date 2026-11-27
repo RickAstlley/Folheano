@@ -70,10 +70,10 @@ export const Captions: React.FC<{words: Word[]; hidden: [number, number][]; y?: 
           return (
             <span key={i} style={{color: active ? C.yellow : C.cream, display: 'inline-block', whiteSpace: 'pre', transform: active ? 'translateY(-4px)' : undefined}}>
               {tk.text}
+              {isPai && i === page.tokens.length - 1 ? '”' : ''}
             </span>
           );
         })}
-        {isPai ? '”' : ''}
       </div>
     </AbsoluteFill>
   );
