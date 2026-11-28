@@ -5,7 +5,7 @@ import {Dilema} from '../components/Dilema';
 import {Grain, Vignette} from '../components/Overlays';
 import {SAFE, SafeZoneOverlay} from '../components/SafeZone';
 import {C, sans, serifItalic} from '../theme';
-import {f, lin, rand, shake} from '../lib/anim';
+import {ease, f, lin, rand, shake} from '../lib/anim';
 import timeline from './timeline.json';
 
 /* Conversas 03 · O número da minha mãe. Mesmo formato das Conversas (personagem em cima, celular embaixo),
@@ -72,11 +72,12 @@ const CHATS: Record<string, {name: string; avatar: string; color: string}> = {
 };
 
 /* ---------- Cenas de cima ---------- */
+/** Balão de pensamento à esquerda da cabeça (nunca cobre o rosto); as bolinhas saem do lado direito, em direção a ela. */
 const ThoughtBubble: React.FC<{text: string; p: number; x: number; y: number; frame: number}> = ({text, p, x, y, frame}) => (
-  <div style={{position: 'absolute', left: x, top: y + Math.sin(frame / 12) * 5, transform: `scale(${p})`, transformOrigin: '10% 100%'}}>
-    <div style={{background: '#FFF6EA', borderRadius: 56, padding: '20px 34px', fontFamily: serifItalic, fontStyle: 'italic', fontWeight: 600, fontSize: 46, lineHeight: 1.1, color: C.navy, boxShadow: '0 12px 40px rgba(0,0,0,0.5)', maxWidth: 420}}>{text}</div>
-    <div style={{position: 'absolute', left: 30, bottom: -32, width: 28, height: 28, borderRadius: 14, background: '#FFF6EA'}} />
-    <div style={{position: 'absolute', left: 10, bottom: -58, width: 16, height: 16, borderRadius: 8, background: '#FFF6EA'}} />
+  <div style={{position: 'absolute', left: x, top: y + Math.sin(frame / 12) * 4, width: 430, transform: `scale(${p})`, transformOrigin: '100% 40%', opacity: Math.min(1, p * 2)}}>
+    <div style={{background: '#FFF6EA', borderRadius: 48, padding: '22px 32px', fontFamily: serifItalic, fontStyle: 'italic', fontWeight: 600, fontSize: 44, lineHeight: 1.12, color: C.navy, boxShadow: '0 12px 40px rgba(0,0,0,0.55)', textAlign: 'center'}}>{text}</div>
+    <div style={{position: 'absolute', right: -30, top: 34, width: 26, height: 26, borderRadius: 13, background: '#FFF6EA', boxShadow: '0 6px 16px rgba(0,0,0,0.4)'}} />
+    <div style={{position: 'absolute', right: -58, top: 18, width: 15, height: 15, borderRadius: 8, background: '#FFF6EA', boxShadow: '0 6px 16px rgba(0,0,0,0.4)'}} />
   </div>
 );
 
@@ -127,7 +128,7 @@ const JuRoom: React.FC<{t: number; ev?: Ev; frame: number}> = ({t, ev, frame}) =
         <rect x={860} y={420} width={170} height={110} rx={30} fill="#EDE6F4" opacity={0.85} />
       </svg>
       <svg width={1080} height={TOP_H} style={{position: 'absolute', left: 0, top: 0}}>
-        <g transform={`translate(600 ${330 - startle * 18}) scale(0.5)`}>
+        <g transform={`translate(770 ${330 - startle * 18}) scale(0.5)`}>
           <Person
             who="narradora"
             id="ju"
@@ -141,13 +142,13 @@ const JuRoom: React.FC<{t: number; ev?: Ev; frame: number}> = ({t, ev, frame}) =
           />
         </g>
       </svg>
-      <AbsoluteFill style={{background: `radial-gradient(circle at 55% 58%, rgba(${warm ? '255,190,120' : '90,150,255'},0.22), rgba(0,0,0,0) 32%)`, mixBlendMode: 'screen'}} />
+      <AbsoluteFill style={{background: `radial-gradient(circle at 71% 58%, rgba(${warm ? '255,190,120' : '90,150,255'},0.22), rgba(0,0,0,0) 32%)`, mixBlendMode: 'screen'}} />
       {think && (
         <ThoughtBubble
           text={think.text!}
           p={spring({frame: frame - f(think.start), fps, config: {damping: 11, stiffness: 220}}) * lin(t, [think.start + think.audioDur! + 0.05, think.start + think.audioDur! + 0.2], [1, 0])}
-          x={360}
-          y={300}
+          x={SAFE.left}
+          y={250}
           frame={frame}
         />
       )}
@@ -255,18 +256,18 @@ const Liar: React.FC<{frame: number}> = ({frame}) => {
   const pb = spring({frame: lf - 4, fps, config: {damping: 14, stiffness: 200}});
   const q = spring({frame: lf - f(2.2), fps, config: {damping: 10, stiffness: 220}});
   const side = (label: string, sub: string, color: string, p: number, left: boolean) => (
-    <div style={{width: 320, height: 300, borderRadius: 40, border: `5px solid ${color}`, background: 'rgba(255,246,234,0.05)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', transform: `translateX(${(1 - p) * (left ? -600 : 600)}px)`}}>
-      <div style={{fontSize: 120}}>{label}</div>
+    <div style={{width: 300, height: 250, borderRadius: 40, border: `5px solid ${color}`, background: 'rgba(255,246,234,0.05)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', transform: `translateX(${(1 - p) * (left ? -600 : 600)}px)`}}>
+      <div style={{fontSize: 100}}>{label}</div>
       <div style={{fontFamily: sans, fontWeight: 800, fontSize: 40, color: C.cream}}>{sub}</div>
     </div>
   );
   return (
     <AbsoluteFill style={{height: TOP_H, background: C.navy}}>
-      <div style={{position: 'absolute', left: SAFE.left, width: SAFE.right - SAFE.left, top: 270, display: 'flex', justifyContent: 'space-between'}}>
+      <div style={{position: 'absolute', left: SAFE.left, width: SAFE.right - SAFE.left, top: 250, display: 'flex', justifyContent: 'space-between'}}>
         {side('👨', 'PAI', C.teal, pa, true)}
         {side('🌷', 'MÃE', C.pink, pb, false)}
       </div>
-      <div style={{position: 'absolute', left: 540, top: 640, transform: `translate(-50%, -50%) scale(${q}) rotate(-3deg)`, padding: '14px 30px', borderRadius: 20, background: C.yellow, color: C.navy, fontFamily: sans, fontWeight: 800, fontSize: 52, whiteSpace: 'nowrap', boxShadow: '0 10px 40px rgba(0,0,0,0.6)'}}>QUEM TÁ MENTINDO?</div>
+      <div style={{position: 'absolute', left: 540, top: 585, transform: `translate(-50%, -50%) scale(${q}) rotate(-3deg)`, padding: '14px 30px', borderRadius: 20, background: C.yellow, color: C.navy, fontFamily: sans, fontWeight: 800, fontSize: 48, whiteSpace: 'nowrap', boxShadow: '0 10px 40px rgba(0,0,0,0.6)'}}>QUEM TÁ MENTINDO?</div>
     </AbsoluteFill>
   );
 };
@@ -379,6 +380,9 @@ const ChatBubble: React.FC<{b: Bubble; t: number; time: string; frame: number; h
 
 const Phone: React.FC<{t: number; frame: number}> = ({t, frame}) => {
   const chat = chatAt(t);
+  // troca de conversa: a nova entra deslizando da direita, como no WhatsApp
+  const lastSwitch = [...CHAT_CHANGES].reverse().find((c) => t >= c.at);
+  const slideX = lastSwitch ? (1 - ease(t, [lastSwitch.at, lastSwitch.at + 0.22], [0, 1])) * 700 : 0;
   // "Juju": o celular volta para a conversa antiga e acende a mensagem de agosto
   const jujuOn = t >= JUJU.start && t < JUJU.start + JUJU.audioDur! + 0.2;
   const all = bubblesFor(chat, t);
@@ -432,7 +436,7 @@ const Phone: React.FC<{t: number; frame: number}> = ({t, frame}) => {
         </div>
       </div>
       </div>
-      <div style={{position: 'absolute', left: 0, right: 0, top: 150, bottom: 112, display: 'flex', flexDirection: 'column', justifyContent: jujuOn ? 'flex-start' : 'flex-end', paddingTop: jujuOn ? 30 : 0, overflow: 'hidden', backgroundImage: 'radial-gradient(rgba(249,237,206,0.05) 2px, transparent 2px)', backgroundSize: '40px 40px'}}>
+      <div style={{position: 'absolute', left: 0, right: 0, top: 150, bottom: 112, display: 'flex', flexDirection: 'column', justifyContent: jujuOn ? 'flex-start' : 'flex-end', paddingTop: jujuOn ? 30 : 0, overflow: 'hidden', WebkitMaskImage: 'linear-gradient(180deg, transparent 0px, black 70px)', maskImage: 'linear-gradient(180deg, transparent 0px, black 70px)', transform: `translateX(${slideX}px)`, backgroundImage: 'radial-gradient(rgba(249,237,206,0.05) 2px, transparent 2px)', backgroundSize: '40px 40px'}}>
         {bubbles.map((b) => (
           <ChatBubble key={b.key} b={b} t={t} time={clockAt(b.at)} frame={frame} hi={jujuOn && b.key === 'o1'} />
         ))}
@@ -523,12 +527,27 @@ const glitchShift = (frame: number) =>
   GLITCH.some((s) => frame >= f(s) && frame < f(s) + 6) ? {x: (rand(frame) - 0.5) * 50, filter: `hue-rotate(${rand(frame + 1) * 90}deg) contrast(1.3)`} : {x: 0, filter: undefined};
 
 /* ---------- Composição ---------- */
+const rawName = (t: number) => (t < HOOK.audioDur! - 0.5 ? 'mae' : t >= LIAR.start ? 'liar' : sceneAt(t)?.scene ?? 'ju');
+// Cortes: lista de trocas de cena; uma cena que duraria menos de 1,1 s não entra (evita o pisca-pisca entre cenas)
+const CUTS: {at: number; name: string}[] = (() => {
+  const raw: {at: number; name: string}[] = [{at: 0, name: rawName(0)}];
+  for (let fr = 1; fr < f(END.start); fr++) if (rawName(fr / 30) !== raw[raw.length - 1].name) raw.push({at: fr / 30, name: rawName(fr / 30)});
+  const out: {at: number; name: string}[] = [];
+  raw.forEach((c, i) => {
+    const next = raw[i + 1]?.at ?? END.start;
+    if (next - c.at < 1.1 && c.name !== 'liar' && c.name !== 'porta') return;
+    if (out[out.length - 1]?.name !== c.name) out.push(c);
+  });
+  return out;
+})();
+const cutAt = (t: number) => [...CUTS].reverse().find((c) => t >= c.at)!;
+// cortes que já têm pancada própria (depois do preto) não ganham o "soco"
+const PUNCH = CUTS.filter((c) => c.at > 0 && !AFTER_BLACK.some((b) => Math.abs(b - c.at) < 0.4)).map((c) => c.at);
+
 const TopScene: React.FC<{t: number; frame: number}> = ({t, frame}) => {
-  if (t < HOOK.audioDur! - 0.5) return <MaeAltar t={t} frame={frame} />; // in medias res: já abre no número da mãe
-  if (t >= LIAR.start) return <Liar frame={frame} />;
+  const name = cutAt(t).name;
   const ev = sceneAt(t);
-  const name = ev?.scene ?? 'ju';
-  // cortes secos: troca de cena sem transição
+  if (name === 'liar') return <Liar frame={frame} />;
   if (name === 'mae') return <MaeAltar t={t} frame={frame} />;
   if (name === 'pai') return <PaiSala ev={ev} frame={frame} />;
   if (name === 'porta') return <PortaClose t={t} frame={frame} />;
@@ -560,7 +579,15 @@ export const Conversa03: React.FC<{showSafe?: boolean}> = ({showSafe = false}) =
       {t < END.start ? (
         <AbsoluteFill style={{transform: `translateX(${g.x}px)`, filter: g.filter}}>
           <AbsoluteFill style={{height: TOP_H, overflow: 'hidden'}}>
-            <TopScene t={t} frame={frame} />
+            {(() => {
+              const c = PUNCH.find((x) => t >= x && t < x + 0.3);
+              const k = c === undefined ? 0 : 1 - ease(t, [c, c + 0.3], [0, 1]);
+              return (
+                <AbsoluteFill style={{transform: `scale(${1 + 0.09 * k})`, filter: k ? `brightness(${1 + 0.9 * k}) blur(${4 * k}px)` : undefined}}>
+                  <TopScene t={t} frame={frame} />
+                </AbsoluteFill>
+              );
+            })()}
             <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0) 72%, rgba(8,8,15,0.95) 100%)'}} />
             {t < HOOK.audioDur! - 0.5 ? <Hook frame={frame} /> : t < LIAR.start && <Countdown t={t} frame={frame} />}
           </AbsoluteFill>
@@ -607,6 +634,9 @@ export const Conversa03: React.FC<{showSafe?: boolean}> = ({showSafe = false}) =
       ))}
       {EVENTS.filter((e) => e.kind === 'deleted').map((e) => (
         <Sfx key={`a${e.start}`} at={e.deleteAt!} src="puxao" vol={0.5} />
+      ))}
+      {PUNCH.map((c) => (
+        <Sfx key={`w${c}`} at={c} src="puxao" vol={0.22} />
       ))}
       <Sfx at={DOOR.start} src="batida" vol={1} />
       <Sfx at={DOOR.audioStart!} src="coracao" vol={0.85} dur={END.start - DOOR.audioStart!} loop />

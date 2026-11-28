@@ -16,7 +16,7 @@
   {"kind": "think", "audio": "t5", "text": "Ufa. Era só uma piada deles.", "scene": "ju", "expr": "helpful", "relief": true},
   {"kind": "msg", "from": "pai", "chat": "pai", "audio": "p2", "text": "Vai dormir. E não responde esse número.", "scene": "pai", "expr": "serious"},
   {"kind": "black"},
-  {"kind": "notify", "chat": "mae", "name": "Mãe 🌷", "text": "📷 Foto", "switch": true},
+  {"kind": "notify", "chat": "mae", "name": "Mãe 🌷", "text": "📷 Foto", "switch": true, "scene": "mae"},
   {"kind": "msg", "from": "mae", "chat": "mae", "text": "Tô vendo sua porta.", "photo": "porta", "scene": "mae", "bomb": true},
   {"kind": "think", "audio": "t6", "text": "É a porta do meu quarto. Tirada de dentro de casa.", "scene": "ju", "expr": "shock"},
   {"kind": "think", "audio": "t7", "text": "Minha mãe nunca me chamou de filha. Era sempre Juju.", "scene": "ju", "expr": "serious", "juju": true, "glitch": true},
