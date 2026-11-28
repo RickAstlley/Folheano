@@ -35,7 +35,7 @@ export const mixExpr = (a: Expr, b: Expr, t: number): Expr => {
 
 /* ---------- Estilo de cada personagem ---------- */
 
-export type Who = 'narradora' | 'arlindo' | 'cida' | 'leo' | 'nar2' | 'paula' | 'gerente' | 'bia' | 'rafa' | 'noiva' | 'caio' | 'carol';
+export type Who = 'narradora' | 'arlindo' | 'cida' | 'leo' | 'nar2' | 'paula' | 'gerente' | 'bia' | 'rafa' | 'noiva' | 'caio' | 'carol' | 'marcelo';
 
 const STYLE: Record<Who, {skin: string; shade: string; hair: string; hairHi: string; brow: string; lip: string; iris: string; cloth: string; clothShade: string}> = {
   narradora: {skin: '#A86A47', shade: '#8A5236', hair: '#2A1A14', hairHi: '#4A2E22', brow: '#24150F', lip: '#7A3B33', iris: '#4A2A18', cloth: '#2F6F6A', clothShade: '#22524E'},
@@ -50,6 +50,7 @@ const STYLE: Record<Who, {skin: string; shade: string; hair: string; hairHi: str
   caio: {skin: '#C48A62', shade: '#A46F4A', hair: '#2A1C14', hairHi: '#4A3426', brow: '#23170F', lip: '#7E4236', iris: '#2E1C12', cloth: '#3D5A80', clothShade: '#2E4562'},
   carol: {skin: '#B9805C', shade: '#9A6444', hair: '#8C4A2A', hairHi: '#B8683E', brow: '#4A2A18', lip: '#B0484A', iris: '#3E2516', cloth: '#C46B8A', clothShade: '#A0536F'},
   rafa: {skin: '#9A6648', shade: '#7C4F35', hair: '#151110', hairHi: '#2C2420', brow: '#151110', lip: '#6E3A2E', iris: '#2B1A10', cloth: '#B23A48', clothShade: '#8E2D39'},
+  marcelo: {skin: '#E0B08C', shade: '#C4916C', hair: '#6A5A4C', hairHi: '#9A8A7A', brow: '#5A4A3C', lip: '#9A5A4E', iris: '#3A5A7A', cloth: '#A9C8E8', clothShade: '#86A8CC'},
 };
 
 /* ---------- Cabeça ---------- */
@@ -296,6 +297,7 @@ const LOWER: Record<Who, {pants: string; pantsShade: string; shoe: 'sneaker' | '
   caio: {pants: '#2B2D42', pantsShade: '#1F2032', shoe: 'sneaker', shoeColor: '#F2EEE6'},
   carol: {pants: '#3A2A33', pantsShade: '#2A1E25', shoe: 'boot', shoeColor: '#5A1E2E'},
   rafa: {pants: '#2B2D42', pantsShade: '#1F2032', shoe: 'sneaker', shoeColor: '#F2EEE6'},
+  marcelo: {pants: '#C9B48A', pantsShade: '#A8936C', shoe: 'boot', shoeColor: '#5A3A22'},
 };
 
 /** Tipo de corpo: largura (x) do tronco/pernas e tamanho da cabeça. */
@@ -303,6 +305,7 @@ const BODY: Partial<Record<Who, {w: number; head: number}>> = {
   caio: {w: 1.14, head: 1.0},
   carol: {w: 0.86, head: 1.04},
   noiva: {w: 0.96, head: 1.0},
+  marcelo: {w: 1.28, head: 0.96},
 };
 
 const Shoe: React.FC<{who: Who; x: number; y: number; side: -1 | 1}> = ({who, x, y, side}) => {
@@ -462,6 +465,14 @@ export const Person: React.FC<PersonProps> = (p) => {
           <path d={`M -70 210 L -110 290 L -76 330 L -64 ${B} M 70 210 L 110 290 L 76 330 L 64 ${B}`} fill="none" stroke={s.clothShade} strokeWidth={16} strokeLinejoin="round" />
           <rect x={-150} y={430} width={70} height={56} rx={8} fill="none" stroke={s.clothShade} strokeWidth={6} />
           <rect x={80} y={430} width={70} height={56} rx={8} fill="none" stroke={s.clothShade} strokeWidth={6} />
+        </g>
+      )}
+      {p.who === 'marcelo' && (
+        <g>
+          {/* gola, gravata frouxa e botões da camisa */}
+          <path d="M -60 200 L 0 245 L 60 200 L 44 188 L 0 222 L -44 188 Z" fill="#DCE8F4" />
+          <path d={`M -12 240 L 12 240 L 22 ${B - 120} L 0 ${B - 90} L -22 ${B - 120} Z`} fill="#7A1E2E" />
+          {[330, 430, 530].map((y) => <circle key={y} cx={30} cy={y} r={6} fill="#EAF3FA" />)}
         </g>
       )}
       {p.who === 'carol' && <path d="M -70 205 Q 0 290 70 205" fill={s.skin} stroke={s.clothShade} strokeWidth={8} />}

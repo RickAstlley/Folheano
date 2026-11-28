@@ -1,0 +1,240 @@
+{
+ "fps": 30,
+ "durationInFrames": 2754,
+ "events": [
+  {
+   "kind": "hook",
+   "audio": "hook",
+   "scene": "catraca",
+   "audioDur": 4.937,
+   "start": 0
+  },
+  {
+   "kind": "voice",
+   "from": "marcelo",
+   "chat": "grupo",
+   "audio": "a1",
+   "scene": "marcelo",
+   "cuts": [
+    [
+     5.3,
+     "catraca"
+    ],
+    [
+     9.5,
+     "marcelo"
+    ]
+   ],
+   "audioDur": 11.781,
+   "start": 5.0371429999999995,
+   "audioStart": 5.387142999999999
+  },
+  {
+   "kind": "think",
+   "audio": "t1",
+   "text": "Eu tava na catraca. Lendo isso na frente de todo mundo.",
+   "scene": "catraca",
+   "expr": "shock",
+   "audioDur": 3.866,
+   "start": 17.518367
+  },
+  {
+   "kind": "msg",
+   "from": "rita",
+   "chat": "grupo",
+   "text": "👍",
+   "scene": "catraca",
+   "big": true,
+   "typingDur": 0.85,
+   "typingStart": 21.584489,
+   "start": 22.434489000000003
+  },
+  {
+   "kind": "think",
+   "audio": "t2",
+   "text": "A Rita deu joinha. A Rita, que eu treinei.",
+   "scene": "catraca",
+   "expr": "sad",
+   "audioDur": 3.291,
+   "start": 23.534489000000004
+  },
+  {
+   "kind": "msg",
+   "from": "dani",
+   "chat": "grupo",
+   "audio": "m1",
+   "text": "Oito anos, Marcelo. E você me manda um áudio?",
+   "scene": "catraca",
+   "expr": "tense",
+   "audioDur": 3.187,
+   "typingStart": 27.025918000000004,
+   "typingDur": 3.0369390000000003,
+   "start": 30.062857000000005,
+   "audioStart": 27.025918000000004
+  },
+  {
+   "kind": "removed",
+   "chat": "grupo",
+   "text": "Marcelo removeu você",
+   "scene": "catraca",
+   "start": 30.512857000000004
+  },
+  {
+   "kind": "black",
+   "start": 31.812857000000005
+  },
+  {
+   "kind": "switch",
+   "chat": "rita",
+   "start": 32.81285700000001
+  },
+  {
+   "kind": "deleted",
+   "from": "rita",
+   "chat": "rita",
+   "text": "Dani, ele me obrigou a",
+   "scene": "rita",
+   "typingStart": 33.112857000000005,
+   "typingDur": 0.6,
+   "start": 33.71285700000001,
+   "deleteAt": 34.512857000000004
+  },
+  {
+   "kind": "think",
+   "audio": "t4",
+   "text": "Ela apagou. E tá digitando de novo.",
+   "scene": "ponto",
+   "expr": "worried",
+   "typing": "rita",
+   "audioDur": 2.638,
+   "start": 34.912857
+  },
+  {
+   "kind": "msg",
+   "from": "rita",
+   "chat": "rita",
+   "text": "Amanhã o RH vai te dar um papel. NÃO ASSINA.",
+   "scene": "rita",
+   "bomb": true,
+   "typingDur": 0.85,
+   "typingStart": 37.751224,
+   "start": 38.601224
+  },
+  {
+   "kind": "msg",
+   "from": "rita",
+   "chat": "rita",
+   "text": "Olha o que tá escrito.",
+   "photo": "papel",
+   "scene": "rita",
+   "bomb": true,
+   "glitch": true,
+   "typingDur": 0.7,
+   "typingStart": 41.049224,
+   "start": 41.749224000000005
+  },
+  {
+   "kind": "think",
+   "audio": "t5",
+   "text": "Pedido de demissão. Como se eu tivesse pedido pra sair.",
+   "scene": "ponto",
+   "expr": "shock",
+   "audioDur": 3.527,
+   "start": 44.673224000000005
+  },
+  {
+   "kind": "msg",
+   "from": "rita",
+   "chat": "rita",
+   "text": "Assim ele não paga a multa do FGTS, nem aviso, nada. Dá uns R$ 41 mil.",
+   "scene": "rita",
+   "bomb": true,
+   "typingDur": 0.85,
+   "typingStart": 48.399755000000006,
+   "start": 49.24975500000001
+  },
+  {
+   "kind": "think",
+   "audio": "t6",
+   "text": "R$ 41 mil. Oito anos da minha vida.",
+   "scene": "ponto",
+   "expr": "sad",
+   "money": true,
+   "audioDur": 4.519,
+   "start": 52.78975500000001
+  },
+  {
+   "kind": "switch",
+   "chat": "marcelo",
+   "start": 57.508939000000005
+  },
+  {
+   "kind": "msg",
+   "from": "marcelo",
+   "chat": "marcelo",
+   "text": "Dani, sem ressentimento 🙏 Assina e leva R$ 9 mil. Você sabe que eu te considero.",
+   "scene": "marcelo",
+   "expr": "helpful",
+   "relief": true,
+   "typingDur": 0.85,
+   "typingStart": 57.808939,
+   "start": 58.658939000000004
+  },
+  {
+   "kind": "think",
+   "audio": "t7",
+   "text": "Por um segundo, eu achei que ele ia voltar atrás.",
+   "scene": "ponto",
+   "expr": "helpful",
+   "relief": true,
+   "audioDur": 3.004,
+   "start": 62.660939000000006
+  },
+  {
+   "kind": "voice",
+   "from": "marcelo",
+   "chat": "marcelo",
+   "audio": "a2",
+   "scene": "marcelo",
+   "expr": "serious",
+   "bomb": true,
+   "glitch": true,
+   "audioDur": 9.639,
+   "start": 65.86502100000001,
+   "audioStart": 66.21502100000001
+  },
+  {
+   "kind": "black",
+   "start": 76.204205
+  },
+  {
+   "kind": "notify",
+   "chat": "rita",
+   "name": "Rita 💜",
+   "text": "Eu sou a próxima da lista.",
+   "stick": true,
+   "scene": "ponto",
+   "start": 77.204205
+  },
+  {
+   "kind": "think",
+   "audio": "t8",
+   "text": "Se eu assinar… ele faz o mesmo com ela.",
+   "scene": "ponto",
+   "expr": "determined",
+   "flash": true,
+   "audioDur": 3.161,
+   "start": 78.804205
+  },
+  {
+   "kind": "end",
+   "audio": "dilema",
+   "audioDur": 8.229,
+   "start": 82.165021,
+   "audioStart": 82.565021,
+   "aT": 82.565021,
+   "bT": 85.765021,
+   "cT": 89.265021
+  }
+ ]
+}

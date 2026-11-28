@@ -37,6 +37,10 @@ Arquivos desta série: `O_holerite_EP01.mp4`, `O_holerite_EP02-A.mp4`…
 A narradora (~28, sem nome, noiva) acha mensagens de "Oficina do Beto 🔧" no celular do noivo Caio a 9 dias do casamento; uma foto anônima mostra um brinco de pérola igual ao da irmã Carol (madrinha, ruiva). Roteiro em `roteiros/Faltam9dias_EP01.md`; código em `video/src/faltam01`. EP01 com voz ElevenLabs (narradora "Bruna da Costa", Caio "Yuri", Carol "Rayane"), falas em `video/public/faltam01/`.
 Arquivos desta série: `Faltam9dias_EP01.mp4`, `Faltam9dias_EP02-A.mp4`…
 
+## Série 4 — "Demitida por áudio" (tema trabalho, formato WhatsApp com voz)
+A narradora (~30, "Dani" no chat, 8 anos de casa na Ramos Distribuidora) é demitida pelo gerente Marcelo com um áudio de 14 s no grupo da equipe; a amiga Rita avisa que o papel do RH é um "pedido de demissão" (ela perderia ~R$ 41 mil) e Marcelo oferece R$ 9 mil e ameaça. Roteiro em `roteiros/Demitida_por_audio_EP01.md`; código em `video/src/demissao01`. Vozes: narradora "Bruna da Costa", Marcelo "Will Brian".
+Arquivos desta série: `Demitida_por_audio_EP01.mp4`, `Demitida_por_audio_EP02-A.mp4`…
+
 ## Validação (dia 8)
 Retenção > 40% (ótimo > 60%), taxa de voto > 0,5% (ótimo > 1%), retorno estável ou crescendo. Regras de decisão na seção 5 do PDF.
 

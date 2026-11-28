@@ -10,6 +10,8 @@ import {Conversa01} from './conversa01/Conversa01';
 import conversa01Tl from './conversa01/timeline.json';
 import {Conversa02} from './conversa02/Conversa02';
 import conversa02Tl from './conversa02/timeline.json';
+import {Demissao01} from './demissao01/Demissao01';
+import demissao01Tl from './demissao01/timeline.json';
 import {Conversa03} from './conversa03/Conversa03';
 import conversa03Tl from './conversa03/timeline.json';
 import {Holerite02A} from './holerite02a/Holerite02A';
@@ -34,6 +36,7 @@ export const RemotionRoot: React.FC = () => (
   <Composition id="CONVERSA-02" component={Conversa02} durationInFrames={conversa02Tl.durationInFrames} fps={30} width={1080} height={1920} />
   <Composition id="CONVERSA-03" component={Conversa03} durationInFrames={conversa03Tl.durationInFrames} fps={30} width={1080} height={1920} />
   <Composition id="HOLERITE-EP02-A" component={Holerite02A} durationInFrames={holerite02aTl.durationInFrames} fps={30} width={1080} height={1920} />
+  <Composition id="DEMISSAO-EP01" component={Demissao01} durationInFrames={demissao01Tl.durationInFrames} fps={30} width={1080} height={1920} />
   <Composition id="FALTAM-EP01" component={Faltam01} durationInFrames={faltam01Tl.durationInFrames} fps={30} width={1080} height={1920} />
   </>
 );
