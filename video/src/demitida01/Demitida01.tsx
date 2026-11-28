@@ -12,11 +12,35 @@ import T from './timeline.json';
 
 /* Demitida por áudio · EP01 no Modelo Novela (mesmo formato de O Saldo e O holerite):
    cenas em tela cheia, narração em primeira pessoa, legenda palavra por palavra, dilema A/B no fim.
-   Ganchos: abre no áudio de 14 s, cortes secos, 1 s de preto antes das viradas, "digitando…", mensagem apagada. */
+   Ganchos: abre no áudio de 14 s, transições rápidas (chicote, zoom, subida) no lugar das telas pretas, "digitando…", mensagem apagada. */
 
 const M = T.marks;
-const BLACKS = T.blacks;
 type P = {start: number};
+
+/* ---------- Transições (sem tela preta) ---------- */
+type Kind = 'whip' | 'zoom' | 'up';
+const TR = 0.3; // duração de cada transição, em segundos
+const inStyle = (k: Kind, p: number): React.CSSProperties => {
+  const q = 1 - p;
+  if (k === 'zoom') return {transform: `scale(${1 + 0.35 * q})`, opacity: Math.min(1, p * 2.5), filter: `blur(${q * 18}px)`};
+  if (k === 'up') return {transform: `translateY(${q * 1920}px)`, filter: `blur(${q * 24}px)`};
+  return {transform: `translateX(${q * 1080}px)`, filter: `blur(${q * 30}px)`};
+};
+const outStyle = (k: Kind, p: number): React.CSSProperties => {
+  if (k === 'zoom') return {transform: `scale(${1 + 0.6 * p})`, filter: `blur(${p * 18}px)`};
+  if (k === 'up') return {transform: `translateY(${-p * 700}px)`, filter: `blur(${p * 24}px)`};
+  return {transform: `translateX(${-p * 700}px)`, filter: `blur(${p * 30}px)`};
+};
+/** Troca de plano dentro de uma cena: o plano novo entra por cima do antigo em TR segundos. */
+const Swap: React.FC<{t: number; at: number; a: React.ReactNode; b: React.ReactNode; kind?: Kind}> = ({t, at, a, b, kind = 'whip'}) => {
+  const p = ease(t, [at, at + TR], [0, 1]);
+  return (
+    <>
+      {t < at + TR && <AbsoluteFill key="a" style={t < at ? undefined : outStyle(kind, p)}>{a}</AbsoluteFill>}
+      {t >= at && <AbsoluteFill key="b" style={p < 1 ? inStyle(kind, p) : undefined}>{b}</AbsoluteFill>}
+    </>
+  );
+};
 const useT = (start: number) => start + useCurrentFrame() / 30;
 const EXPRS: Record<string, Expr> = {
   ...EXPR,
@@ -33,10 +57,15 @@ const CloseUp: React.FC<{who: Who; expr: Expr; look?: {x: number; y: number}; mo
   const frame = useCurrentFrame();
   const blink = useBlink(who === 'marcelo' ? 5 : 3);
   const drop = (frame % 40) / 40;
+  // respiração, peso e aceno de cabeça junto com a fala; quando chora, soluça
+  const breath = Math.sin(frame / 23) * 6 + (tears > 0 ? Math.abs(Math.sin(frame / 7)) * -8 * tears : 0);
+  const hx = Math.sin(frame / 47) * 10;
+  const rot = Math.sin(frame / 61) * 1.8 + mouth * 6;
   return (
     <AbsoluteFill style={{background: `radial-gradient(ellipse at 45% 22%, ${light} 0%, #191B2C 75%)`}}>
       <AbsoluteFill style={{transform: `scale(${zoom})`}}>
         <svg width={1080} height={1920}>
+          <g transform={`translate(${hx * 0.4} ${breath * 0.7})`}>
           <path d="M 120 1920 C 120 1440 330 1290 540 1290 C 750 1290 960 1440 960 1920 Z" fill={CLOTH[who] ?? '#555'} />
           {who === 'marcelo' && (
             <>
@@ -45,7 +74,8 @@ const CloseUp: React.FC<{who: Who; expr: Expr; look?: {x: number; y: number}; mo
             </>
           )}
           {who === 'narradora' && <path d="M 440 1300 C 500 1420 580 1420 640 1300" fill="none" stroke="#22524E" strokeWidth={40} />}
-          <g transform="translate(540 820) scale(2.6)">
+          </g>
+          <g transform={`translate(${540 + hx} ${820 + breath}) rotate(${rot} 0 120) scale(2.6)`}>
             <Head who={who} expr={{...expr, mouthOpen: Math.max(expr.mouthOpen, mouth)}} look={look} blink={blink} id={id} light={0.5} />
             {who === 'marcelo' && (
               <g transform="translate(0 -88)">
@@ -251,16 +281,20 @@ const Badge: React.FC<{x: number; y: number}> = ({x, y}) => (
 );
 
 /** Ela na catraca, de corpo inteiro. */
-const DaniLobby: React.FC<{t: number; walkUntil?: number; reading: boolean; denied: boolean; expr: Expr}> = ({t, walkUntil = -1, reading, denied, expr}) => {
+/** Ela na catraca, de corpo inteiro. `t` é o tempo local do plano; `deniedAt` faz ela recuar um passo. */
+const DaniLobby: React.FC<{t: number; walkUntil?: number; reading: boolean; denied: boolean; expr: Expr; deniedAt?: number; lookX?: number}> = ({t, walkUntil = -1, reading, denied, expr, deniedAt, lookX}) => {
   const walking = t < walkUntil;
-  const x = walking ? 200 + ease(t, [0, walkUntil], [0, 1]) * 280 : 480;
-  const phase = t * 9;
+  const back = deniedAt === undefined ? 0 : ease(t, [deniedAt, deniedAt + 0.35], [0, 1]);
+  const x = (walking ? 230 + ease(t, [0, walkUntil], [0, 1]) * 250 : 480) - back * 60;
+  const phase = (x / 140) * Math.PI; // passo casado com o deslocamento, sem patinar
   const bob = walking ? -Math.abs(Math.sin(phase)) * 14 : 0;
-  const badge: [number, number] = walking ? [150, 520] : reading ? [230, 560] : [300, 330];
+  // encosta o crachá no leitor duas vezes antes de negar
+  const swipe = !walking && deniedAt !== undefined && t < deniedAt + 0.2 ? Math.abs(Math.sin((t - walkUntil) * 9)) * 50 : 0;
+  const badge: [number, number] = walking ? [150, 520] : reading ? [230, 560] : [300 + swipe, 330 + swipe * 0.4];
   return (
     <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0}}>
       <g transform={`translate(${x} ${430}) scale(0.72)`}>
-        <Person who="narradora" id="dani" pose="stand" expr={expr} walk={walking ? phase : undefined} look={{x: reading ? 0 : 0.6, y: reading ? 0.85 : 0}} arms={{left: {elbow: [-200, 520], hand: reading ? [-50, 440] : [-180, 660]}, right: {elbow: [walking ? 200 : 260, walking ? 470 : 440], hand: badge}}} holdPhone={reading ? 'left' : undefined} phoneGlow={1} blinkSeed={3} />
+        <Person who="narradora" id="dani" pose="stand" expr={expr} walk={walking || (back > 0 && back < 1) ? phase : undefined} headTilt={lookX ? lookX * 6 : 0} look={{x: lookX ?? (reading ? 0 : 0.6), y: lookX !== undefined ? 0 : reading ? 0.85 : 0}} arms={{left: {elbow: [-200, 520], hand: reading ? [-50, 440] : [-180, 660]}, right: {elbow: [walking ? 200 : 260, walking ? 470 : 440], hand: badge}}} holdPhone={reading ? 'left' : undefined} phoneGlow={1} blinkSeed={3} />
         <Badge x={badge[0]} y={badge[1] - 60 + bob} />
       </g>
       {denied && <g />}
@@ -284,12 +318,13 @@ const MarceloParking: React.FC<{t: number}> = ({t}) => {
   const frame = useCurrentFrame();
   const mouth = useMouth('demitida01/a1.mp3', frame, f(A1.from - t + frame / 30), f(A1.from + A1.duration - t + frame / 30));
   const talking = t >= A1.from && t < A1.from + A1.duration;
-  const x = 560 + Math.sin(t * 0.55) * 160;
-  const gesture = Math.sin(frame / 9) * (talking ? 50 : 10);
-  const cup: [number, number] = [-200 + gesture * 0.4, 330 - gesture];
+  const x = lin(t, [A1.from, A1.from + A1.duration], [300, 780]);
+  const phase = (x / 120) * Math.PI; // passo casado com o deslocamento
+  const gesture = Math.sin(frame / 9) * 12 + mouth * 140; // a mão do café sobe nas sílabas fortes
+  const cup: [number, number] = [-200 + gesture * 0.3, 330 - gesture];
   return (
     <AbsoluteFill style={{background: '#7FA6C9', transform: `scale(${1.04 + (t - A1.from) * 0.004})`}}>
-      <svg width={1080} height={1920}>
+      <svg width={1080} height={1920} style={{transform: `translateX(${-(x - 540) * 0.3}px) scale(1.15)`}}>
         <rect width={1080} height={1920} fill="#7FA6C9" />
         <circle cx={880} cy={300} r={90} fill="#FFE6A0" opacity={0.85} />
         <rect y={1050} width={1080} height={870} fill="#5A5E66" />
@@ -302,8 +337,8 @@ const MarceloParking: React.FC<{t: number}> = ({t}) => {
         </g>
       </svg>
       <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0}}>
-        <g transform={`translate(${x} ${430}) scale(0.72)`}>
-          <Person who="marcelo" id="marcelo" pose="stand" expr={EXPRS.smug} mouth={mouth} walk={talking ? t * 7 : undefined} look={{x: 0.25, y: 0.15}} arms={{left: {elbow: [-240, 470], hand: cup}, right: {elbow: [240, 380], hand: [100, 140]}}} holdPhone="right" phoneGlow={0.6} blinkSeed={8} idleSeed={4} />
+        <g transform={`translate(${540 + (x - 540) * 0.7} ${430}) scale(0.72)`}>
+          <Person who="marcelo" id="marcelo" pose="stand" expr={EXPRS.smug} mouth={mouth} walk={talking ? phase : undefined} headTilt={Math.sin(frame / 13) * 3 + mouth * 8} look={{x: 0.25, y: 0.15}} arms={{left: {elbow: [-240, 470], hand: cup}, right: {elbow: [240, 380], hand: [100, 140]}}} holdPhone="right" phoneGlow={0.6} blinkSeed={8} idleSeed={4} />
           <g transform={`translate(${cup[0]} ${cup[1] - 70})`}>
             <path d="M -32 -40 L 32 -40 L 24 50 L -24 50 Z" fill="#F4F1EA" />
             <rect x={-36} y={-52} width={72} height={16} rx={6} fill="#5A3A22" />
@@ -344,7 +379,7 @@ const BusStop: React.FC<{t: number; warm?: boolean; expr: Expr}> = ({t, warm, ex
       </svg>
       <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0}}>
         <g transform="translate(470 700) scale(0.7)">
-          <Person who="narradora" id="dani2" pose="sit" expr={expr} look={{x: 0.05, y: 0.85}} arms={{left: {elbow: [-200, 520], hand: [-50, 440 + tap]}, right: {elbow: [200, 520], hand: [50, 450 - tap]}}} holdPhone="left" phoneGlow={1} blinkSeed={3} />
+          <Person who="narradora" id="dani2" pose="sit" expr={expr} headTilt={Math.sin(frame / 50) * 5 - 4} look={{x: Math.abs(bus - 100) < 300 ? 0.8 : Math.sin(frame / 70) * 0.15, y: Math.abs(bus - 100) < 300 ? 0.1 : 0.85}} arms={{left: {elbow: [-200, 520], hand: [-50, 440 + tap]}, right: {elbow: [200, 520], hand: [50, 450 - tap]}}} holdPhone="left" phoneGlow={1} blinkSeed={3} />
         </g>
         <g transform="translate(720 1110) scale(1.5)">
           <rect x={20} y={0} width={150} height={100} fill="#B88A5A" />
@@ -366,6 +401,7 @@ const RitaBathroom: React.FC = () => {
   const frame = useCurrentFrame();
   const tap = Math.sin(frame * 1.9) * 6;
   const glance = Math.sin(frame / 20) > 0.5 ? 0.9 : -0.1;
+  const rx = 430 + Math.sin(frame / 38) * 90;
   return (
     <AbsoluteFill style={{background: '#26302E'}}>
       <svg width={1080} height={1920}>
@@ -377,8 +413,8 @@ const RitaBathroom: React.FC = () => {
         <rect y={1500} width={1080} height={420} fill="#1A1F1E" />
       </svg>
       <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0}}>
-        <g transform="translate(430 430) scale(0.72)">
-          <Person who="nar2" id="rita" pose="stand" expr={EXPRS.worried} look={{x: glance, y: glance > 0 ? 0 : 0.85}} headTilt={glance > 0 ? 8 : 0} arms={{left: {elbow: [-200, 520], hand: [-50, 440 + tap]}, right: {elbow: [200, 520], hand: [50, 450 - tap]}}} holdPhone="left" phoneGlow={1} blinkSeed={5} idleSeed={2} />
+        <g transform={`translate(${rx} 430) scale(0.72)`}>
+          <Person who="nar2" id="rita" pose="stand" expr={EXPRS.worried} walk={(rx / 120) * Math.PI} look={{x: glance, y: glance > 0 ? 0 : 0.85}} headTilt={glance > 0 ? 8 : 0} arms={{left: {elbow: [-200, 520], hand: [-50, 440 + tap]}, right: {elbow: [200, 520], hand: [50, 450 - tap]}}} holdPhone="left" phoneGlow={1} blinkSeed={5} idleSeed={2} />
         </g>
       </svg>
     </AbsoluteFill>
@@ -446,17 +482,22 @@ const Hook: React.FC<P> = ({start}) => {
 
 const AudioGrupo: React.FC<P> = ({start}) => {
   const t = useT(start);
-  // o áudio toca no celular dela; corta para o Marcelo gravando, para a catraca no "crachá" e de volta pra ele
-  if (t < M.a1 + 1.6) return <Phone t={t} {...GRUPO} msgs={GROUP_MSGS.slice(0, 2)} tilt={0} />;
-  if (t >= M.cracha - 0.1 && t < M.clientes)
-    return (
-      <Lobby t={t} denied>
-        <DaniLobby t={t} reading={false} denied expr={EXPR.shock} />
-        <Denied at={M.cracha} t={t} />
-      </Lobby>
-    );
-  return <MarceloParking t={t} />;
+  // o áudio toca no celular dela; vai para o Marcelo gravando, para a catraca no "crachá" e de volta pra ele
+  const lt = t - (M.cracha - 0.1);
+  const lobby = (
+    <Lobby t={t} denied={t >= DENIED}>
+      <DaniLobby t={lt} walkUntil={0.45} reading={false} denied={t >= DENIED} deniedAt={DENIED - (M.cracha - 0.1)} expr={t >= DENIED ? EXPR.shock : EXPR.tired} />
+      <Denied at={DENIED} t={t} />
+    </Lobby>
+  );
+  const phone = <AbsoluteFill style={{background: '#0A0B16'}}><Phone t={t} {...GRUPO} msgs={GROUP_MSGS.slice(0, 2)} tilt={0} /></AbsoluteFill>;
+  const park = <MarceloParking t={t} />;
+  if (t < M.cracha - 0.1) return <Swap t={t} at={M.a1 + 1.6} a={phone} b={park} kind="whip" />;
+  if (t < M.clientes) return <Swap t={t} at={M.cracha - 0.1} a={park} b={lobby} kind="zoom" />;
+  return <Swap t={t} at={M.clientes} a={lobby} b={park} kind="whip" />;
 };
+
+const DENIED = M.cracha + 0.45; // ela chega na catraca, encosta o crachá e só então nega
 
 const Catraca: React.FC<P> = ({start}) => {
   const t = useT(start);
@@ -465,7 +506,7 @@ const Catraca: React.FC<P> = ({start}) => {
   return (
     <AbsoluteFill style={{transform: `translate(${sh.x}px, ${sh.y}px) scale(${1.02 + (t - M.n1) * 0.012})`}}>
       <Lobby t={t} denied>
-        <DaniLobby t={t} reading denied expr={t >= M.recepcao ? EXPRS.sad : EXPRS.shock} />
+        <DaniLobby t={t} reading denied expr={t >= M.recepcao ? EXPRS.sad : EXPRS.shock} lookX={t >= M.recepcao ? Math.sin((t - M.recepcao) * 2.2) * 0.8 : undefined} />
         <Denied at={0} t={t} />
       </Lobby>
     </AbsoluteFill>
@@ -483,82 +524,91 @@ const Grupo: React.FC<P> = ({start}) => {
 
 const Ponto: React.FC<P> = ({start}) => {
   const t = useT(start);
-  if (t < M.mensagem - 0.3) return <BusStop t={t} expr={EXPRS.sad} />;
   return (
-    <AbsoluteFill style={{background: '#0A0B16'}}>
-      <Phone t={t} {...RITA} msgs={RITA_MSGS} typing={[[M.mensagem - 0.9, M.mensagem], [M.digitar, M.naoassina - 0.1]]} />
-    </AbsoluteFill>
+    <Swap t={t} at={M.mensagem - 0.3} kind="up" a={<BusStop t={t} expr={EXPRS.sad} />} b={
+      <AbsoluteFill style={{background: '#0A0B16'}}>
+        <Phone t={t} {...RITA} msgs={RITA_MSGS} typing={[[M.mensagem - 0.9, M.mensagem], [M.digitar, M.naoassina - 0.1]]} />
+      </AbsoluteFill>
+    } />
   );
 };
 
 const Papelada: React.FC<P> = ({start}) => {
   const t = useT(start);
-  if (t < M.pedido - 0.05) return <AbsoluteFill style={{background: '#0A0B16'}}><Phone t={t} {...RITA} msgs={RITA_MSGS} typing={[[M.n4 - 0.5, M.naoassina - 0.1]]} /></AbsoluteFill>;
-  if (t < M.quarenta - 0.1) return <Papel t={t} at={M.pedido} />;
+  const phone = <AbsoluteFill style={{background: '#0A0B16'}}><Phone t={t} {...RITA} msgs={RITA_MSGS} typing={[[M.n4 - 0.5, M.naoassina - 0.1]]} /></AbsoluteFill>;
+  const papel = <Papel t={t} at={M.pedido} />;
+  if (t < M.quarenta - 0.1) return <Swap t={t} at={M.pedido - 0.05} a={phone} b={papel} kind="zoom" />;
   return (
-    <CloseUp who="narradora" id="dani-c" expr={EXPRS.sad} tears={lin(t, [M.quarenta, M.quarenta + 1], [0, 1])} look={{x: 0, y: 0.3}} zoom={1 + (t - M.quarenta) * 0.015}>
-      <Stamp t={t} at={M.quarenta} text="− R$ 41.000" />
-    </CloseUp>
+    <Swap t={t} at={M.quarenta - 0.1} a={papel} kind="zoom" b={
+      <CloseUp who="narradora" id="dani-c" expr={EXPRS.sad} tears={lin(t, [M.quarenta, M.quarenta + 1], [0, 1])} look={{x: 0, y: 0.3}} zoom={1 + (t - M.quarenta) * 0.015}>
+        <Stamp t={t} at={M.quarenta} text="− R$ 41.000" />
+      </CloseUp>
+    } />
   );
 };
 
 const Oferta: React.FC<P> = ({start}) => {
   const t = useT(start);
-  if (t < M.segundo - 0.1)
-    return (
-      <AbsoluteFill style={{background: '#14101A'}}>
-        <Phone t={t} {...MARCELO} msgs={MARCELO_MSGS.slice(0, 2)} />
-      </AbsoluteFill>
-    );
-  return <CloseUp who="narradora" id="dani-h" expr={EXPRS.helpful} light="#B0805A" look={{x: 0.1, y: 0.4}} zoom={1.02 + (t - M.segundo) * 0.01} />;
+  return (
+    <Swap t={t} at={M.segundo - 0.1} kind="whip"
+      a={<AbsoluteFill style={{background: '#14101A'}}><Phone t={t} {...MARCELO} msgs={MARCELO_MSGS.slice(0, 2)} /></AbsoluteFill>}
+      b={<CloseUp who="narradora" id="dani-h" expr={EXPRS.helpful} light="#B0805A" look={{x: 0.1, y: 0.4}} zoom={1.02 + (t - M.segundo) * 0.01} />}
+    />
+  );
 };
 
 const Ameaca: React.FC<P> = ({start}) => {
   const t = useT(start);
   const frame = useCurrentFrame();
   const mouth = useMouth('demitida01/a2.mp3', frame, f(A2.from - start), f(A2.from + A2.duration - start));
-  if (t < A2.from + 0.9)
-    return (
-      <AbsoluteFill style={{background: '#14101A'}}>
-        <Phone t={t} {...MARCELO} msgs={MARCELO_MSGS} />
-      </AbsoluteFill>
-    );
   return (
-    <CloseUp who="marcelo" id="marcelo-c" expr={EXPRS.serious} mouth={mouth} light="#5A1A24" zoom={1 + ease(t, [A2.from, A2.from + A2.duration], [0, 0.14])}>
-      <AbsoluteFill style={{background: 'radial-gradient(circle at 50% 40%, rgba(0,0,0,0) 30%, rgba(60,0,10,0.6) 85%)'}} />
-    </CloseUp>
+    <Swap t={t} at={A2.from + 0.9} kind="zoom"
+      a={<AbsoluteFill style={{background: '#14101A'}}><Phone t={t} {...MARCELO} msgs={MARCELO_MSGS} /></AbsoluteFill>}
+      b={
+        <CloseUp who="marcelo" id="marcelo-c" expr={EXPRS.serious} mouth={mouth} light="#5A1A24" zoom={1 + ease(t, [A2.from, A2.from + A2.duration], [0, 0.14])}>
+          <AbsoluteFill style={{background: 'radial-gradient(circle at 50% 40%, rgba(0,0,0,0) 30%, rgba(60,0,10,0.6) 85%)'}} />
+        </CloseUp>
+      }
+    />
   );
 };
 
 const Final: React.FC<P> = ({start}) => {
   const t = useT(start);
-  if (t < M.proxima - 0.6) return <RitaBathroom />;
-  if (t < M.assinar - 0.1)
-    return (
-      <AbsoluteFill style={{background: '#0A0B16'}}>
-        <Phone t={t} {...MARCELO} msgs={MARCELO_MSGS} notify={{at: M.proxima - 0.5, name: 'Rita 💜', text: 'Eu sou a próxima da lista.'}} />
-      </AbsoluteFill>
-    );
-  return <CloseUp who="narradora" id="dani-d" expr={EXPRS.determined} look={{x: 0, y: 0}} zoom={1 + (t - M.assinar) * 0.03} light="#4A3A6A" />;
+  const phone = (
+    <AbsoluteFill style={{background: '#0A0B16'}}>
+      <Phone t={t} {...MARCELO} msgs={MARCELO_MSGS} notify={{at: M.proxima - 0.5, name: 'Rita 💜', text: 'Eu sou a próxima da lista.'}} />
+    </AbsoluteFill>
+  );
+  if (t < M.assinar - 0.1) return <Swap t={t} at={M.proxima - 0.6} a={<RitaBathroom />} b={phone} kind="up" />;
+  return <Swap t={t} at={M.assinar - 0.1} a={phone} kind="zoom" b={<CloseUp who="narradora" id="dani-d" expr={EXPRS.determined} look={{x: 0, y: 0}} zoom={1 + (t - M.assinar) * 0.03} light="#4A3A6A" />} />;
 };
 
-const SCENES: {C: React.FC<P>; start: number; end: number}[] = [
-  {C: Hook, start: 0, end: M.a1},
-  {C: AudioGrupo, start: M.a1, end: M.n1},
-  {C: Catraca, start: M.n1, end: M.n2},
-  {C: Grupo, start: M.n2, end: M.n3},
-  {C: Ponto, start: M.n3, end: M.n4},
-  {C: Papelada, start: M.n4, end: M.n5},
-  {C: Oferta, start: M.n5, end: M.a2},
-  {C: Ameaca, start: M.a2, end: M.n6},
-  {C: Final, start: M.n6, end: M.dilema},
+const SCENES: {C: React.FC<P>; start: number; end: number; kind: Kind}[] = [
+  {C: Hook, start: 0, end: M.a1, kind: 'zoom'},
+  {C: AudioGrupo, start: M.a1, end: M.n1, kind: 'zoom'},
+  {C: Catraca, start: M.n1, end: M.n2, kind: 'whip'},
+  {C: Grupo, start: M.n2, end: M.n3, kind: 'up'},
+  {C: Ponto, start: M.n3, end: M.n4, kind: 'whip'},
+  {C: Papelada, start: M.n4, end: M.n5, kind: 'whip'},
+  {C: Oferta, start: M.n5, end: M.a2, kind: 'whip'},
+  {C: Ameaca, start: M.a2, end: M.n6, kind: 'zoom'},
+  {C: Final, start: M.n6, end: M.dilema, kind: 'whip'},
 ];
+/** Cena que entra por cima da anterior; a anterior continua viva por TR segundos embaixo e sai junto. */
+const SceneWrap: React.FC<{len: number; kind: Kind; next?: Kind; first: boolean; children: React.ReactNode}> = ({len, kind, next, first, children}) => {
+  const fr = useCurrentFrame();
+  const pin = first ? 1 : ease(fr, [0, f(TR)], [0, 1]);
+  const pout = next ? ease(fr, [len, len + f(TR)], [0, 1]) : 0;
+  const style = pin < 1 ? inStyle(kind, pin) : pout > 0 ? outStyle(next!, pout) : undefined;
+  return <AbsoluteFill style={style}>{children}</AbsoluteFill>;
+};
 
-const AFTER_BLACK = BLACKS.map((b) => b + 1);
-const CUTS = [M.a1 + 1.6, M.cracha - 0.1, M.clientes, M.mensagem - 0.3, M.pedido - 0.05, M.quarenta - 0.1, M.segundo - 0.1, A2.from + 0.9, M.proxima - 0.6, M.assinar - 0.1];
-const GLITCH = [...AFTER_BLACK, M.cracha, M.tirou, M.apagou + 0.2, M.pedido, A2.from + 0.9];
-const FLASH = [...AFTER_BLACK, M.cracha, M.quarenta, M.assinar];
-const inBlack = (t: number) => BLACKS.some((b) => t >= b && t < b + 1);
+// viradas fortes (onde antes havia 1 s de preto): entram com glitch e impacto
+const TURNS = [M.n3, M.n6];
+const CUTS = [...SCENES.slice(1).map((x) => x.start), M.a1 + 1.6, M.cracha - 0.1, M.clientes, M.mensagem - 0.3, M.pedido - 0.05, M.quarenta - 0.1, M.segundo - 0.1, A2.from + 0.9, M.proxima - 0.6, M.assinar - 0.1];
+const GLITCH = [...TURNS, DENIED, M.tirou, M.apagou + 0.2, M.pedido, A2.from + 0.9];
+const FLASH = [DENIED, M.quarenta, M.assinar];
 
 const Hits: React.FC = () => {
   const frame = useCurrentFrame();
@@ -581,23 +631,23 @@ const Sfx: React.FC<{at: number; src: string; vol: number; dur?: number; loop?: 
 // Trilha: entra depois do áudio animado do Marcelo, some no alívio e no preto, volta mais alta na ameaça
 const tense = (fr: number) => {
   const t = fr / 30;
-  if (inBlack(t) || t >= M.dilema || t < M.n1) return 0;
+  if (t >= M.dilema || t < M.n1) return 0;
   if (t >= M.n5 && t < M.a2) return 0;
-  return t >= M.a2 ? 0.28 : t >= AFTER_BLACK[0] ? 0.22 : 0.18;
+  return t >= M.a2 ? 0.28 : t >= M.n3 ? 0.22 : 0.18;
 };
 
 export const Demitida01: React.FC = () => {
   const frame = useCurrentFrame();
   const t = frame / 30;
   const g = GLITCH.some((s) => frame >= f(s) && frame < f(s) + 6) ? {x: (rand(frame) - 0.5) * 50, filter: `hue-rotate(${rand(frame + 1) * 90}deg) contrast(1.3)`} : {x: 0, filter: undefined};
-  const punch = CUTS.find((c) => t >= c && t < c + 0.3);
-  const k = punch === undefined ? 0 : 1 - ease(t, [punch, punch + 0.3], [0, 1]);
   return (
     <AbsoluteFill style={{background: '#05050F'}}>
-      <AbsoluteFill style={{transform: `translateX(${g.x}px) scale(${1 + 0.08 * k})`, filter: g.filter ?? (k ? `brightness(${1 + 0.8 * k})` : undefined)}}>
-        {SCENES.map(({C: S, start, end}, i) => (
-          <Sequence key={i} from={f(start)} durationInFrames={f(end) - f(start)} name={`Cena ${i + 1}`}>
-            <S start={start} />
+      <AbsoluteFill style={{transform: `translateX(${g.x}px)`, filter: g.filter}}>
+        {SCENES.map(({C: S, start, end, kind}, i) => (
+          <Sequence key={i} from={f(start)} durationInFrames={f(end) - f(start) + (i < SCENES.length - 1 ? f(TR) : 0)} name={`Cena ${i + 1}`}>
+            <SceneWrap len={f(end) - f(start)} kind={kind} next={SCENES[i + 1]?.kind} first={i === 0}>
+              <S start={start} />
+            </SceneWrap>
           </Sequence>
         ))}
         <Grade />
@@ -607,7 +657,6 @@ export const Demitida01: React.FC = () => {
       <Sequence from={f(M.dilema)} name="Dilema">
         <Dilema label="DEMITIDA POR ÁUDIO · EP01" a="Assino e levo os R$ 9 mil." b="Não assino e coloco ele na justiça." aT={f(M.aT - M.dilema)} bT={f(M.bT - M.dilema)} cT={f(M.cT - M.dilema)} />
       </Sequence>
-      {inBlack(t) && <AbsoluteFill style={{background: '#000'}} />}
       <Captions words={T.words} hidden={[[0, M.a1], [M.dilema, M.end + 1]]} />
       <Hits />
 
@@ -623,20 +672,20 @@ export const Demitida01: React.FC = () => {
       <Sequence from={f(M.dilema)} name="Trilha do dilema">
         <Audio src={staticFile('sfx/trilha.mp3')} volume={(fr) => lin(fr, [0, 6, f(M.cT - M.dilema) + 50, f(M.cT - M.dilema) + 65], [0.18, 0.18, 0.18, 0])} />
       </Sequence>
-      <Sequence from={0} durationInFrames={f(BLACKS[0])} name="Recepção">
+      <Sequence from={0} durationInFrames={f(M.n3)} name="Recepção">
         <Audio src={staticFile('sfx/escritorio.mp3')} volume={0.14} loop />
       </Sequence>
-      <Sequence from={f(AFTER_BLACK[0])} durationInFrames={f(M.n4 - AFTER_BLACK[0])} name="Rua">
+      <Sequence from={f(M.n3)} durationInFrames={f(M.n4 - M.n3)} name="Rua">
         <Audio src={staticFile('sfx/onibus.mp3')} volume={0.1} loop />
       </Sequence>
       <Sfx at={0} src="msg_recebida" vol={0.5} />
-      <Sfx at={M.cracha} src="impacto" vol={0.85} />
+      <Sfx at={DENIED} src="impacto" vol={0.85} />
       <Sfx at={M.joinha} src="msg_recebida" vol={0.6} />
       <Sfx at={M.escrevi} src="digitando" vol={0.4} dur={2.2} loop />
       <Sfx at={M.escrevi + 2.2} src="msg_enviada" vol={0.6} />
       <Sfx at={M.tirou} src="impacto" vol={0.7} />
       <Sfx at={M.tirou} src="glitch" vol={0.4} />
-      {AFTER_BLACK.map((b) => <Sfx key={b} at={b} src="impacto" vol={0.85} />)}
+      {TURNS.map((b) => <Sfx key={b} at={b} src="impacto" vol={0.85} />)}
       <Sfx at={M.mensagem} src="msg_recebida" vol={0.6} />
       <Sfx at={M.apagou + 0.2} src="puxao" vol={0.5} />
       <Sfx at={M.naoassina - 0.1} src="msg_recebida" vol={0.6} />
