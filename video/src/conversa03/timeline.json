@@ -1,0 +1,278 @@
+{
+ "fps": 30,
+ "durationInFrames": 2560,
+ "events": [
+  {
+   "kind": "hook",
+   "audio": "hook",
+   "audioDur": 3.37,
+   "start": 0
+  },
+  {
+   "kind": "msg",
+   "from": "mae",
+   "chat": "mae",
+   "text": "Filha, apaga essa conversa antes da meia-noite.",
+   "scene": "mae",
+   "bomb": true,
+   "countdown": true,
+   "typingDur": 0,
+   "typingStart": 3.019796,
+   "start": 3.019796,
+   "audioStart": 3.019796,
+   "hold": 3.1500000000000004
+  },
+  {
+   "kind": "think",
+   "audio": "t1",
+   "text": "Quem tá com o celular dela?",
+   "scene": "ju",
+   "expr": "shock",
+   "audioDur": 1.698,
+   "start": 6.169796
+  },
+  {
+   "kind": "msg",
+   "from": "ju",
+   "chat": "mae",
+   "audio": "m1",
+   "text": "Quem é você?",
+   "scene": "ju",
+   "expr": "tense",
+   "audioDur": 1.202,
+   "typingStart": 8.067755,
+   "typingDur": 1.051633,
+   "start": 9.119388,
+   "audioStart": 8.067755,
+   "hold": 0.45
+  },
+  {
+   "kind": "deleted",
+   "from": "mae",
+   "chat": "mae",
+   "text": "Filha, eu sei o que",
+   "scene": "mae",
+   "typingStart": 9.569388,
+   "typingDur": 0.6,
+   "start": 10.169388,
+   "deleteAt": 10.919388
+  },
+  {
+   "kind": "think",
+   "audio": "t2",
+   "text": "Apagou. E começou a digitar de novo.",
+   "scene": "ju",
+   "expr": "worried",
+   "typing": "mae",
+   "audioDur": 2.873,
+   "start": 11.419388
+  },
+  {
+   "kind": "black",
+   "start": 14.492857
+  },
+  {
+   "kind": "msg",
+   "from": "mae",
+   "chat": "mae",
+   "text": "Seu pai mentiu sobre a noite do acidente.",
+   "scene": "mae",
+   "bomb": true,
+   "typingDur": 0.5,
+   "typingStart": 15.492857,
+   "start": 15.992857,
+   "audioStart": 15.992857,
+   "hold": 2.8500000000000005
+  },
+  {
+   "kind": "think",
+   "audio": "t3",
+   "text": "Meu pai jurou que tava em casa naquela noite.",
+   "scene": "ju",
+   "expr": "tense",
+   "audioDur": 2.821,
+   "start": 18.842857000000002
+  },
+  {
+   "kind": "msg",
+   "from": "mae",
+   "chat": "mae",
+   "text": "Olha como eu salvei ele.",
+   "photo": "contatos",
+   "scene": "mae",
+   "bomb": true,
+   "glitch": true,
+   "typingDur": 0.7,
+   "typingStart": 21.864081000000002,
+   "start": 22.564081,
+   "audioStart": 22.564081,
+   "hold": 3.3
+  },
+  {
+   "kind": "think",
+   "audio": "t4",
+   "text": "Ela salvou meu pai como “Não atender”.",
+   "scene": "ju",
+   "expr": "shock",
+   "audioDur": 3.082,
+   "start": 25.864081000000002
+  },
+  {
+   "kind": "switch",
+   "chat": "pai",
+   "start": 29.146530000000002
+  },
+  {
+   "kind": "msg",
+   "from": "ju",
+   "chat": "pai",
+   "audio": "m2",
+   "text": "Pai, por que a mãe te salvou como “Não atender”?",
+   "scene": "ju",
+   "expr": "fake",
+   "audioDur": 3.866,
+   "typingStart": 29.446530000000003,
+   "typingDur": 3.716122,
+   "start": 33.162652,
+   "audioStart": 29.446530000000003,
+   "hold": 0.45
+  },
+  {
+   "kind": "msg",
+   "from": "pai",
+   "chat": "pai",
+   "audio": "p1",
+   "text": "Era piada nossa, filha. Eu ligava toda hora pra ela 😅",
+   "scene": "pai",
+   "expr": "helpful",
+   "relief": true,
+   "audioDur": 4.598,
+   "typingDur": 0.85,
+   "typingStart": 33.612652000000004,
+   "start": 34.462652000000006,
+   "audioStart": 34.462652000000006,
+   "hold": 4.897551
+  },
+  {
+   "kind": "think",
+   "audio": "t5",
+   "text": "Ufa. Era só uma piada deles.",
+   "scene": "ju",
+   "expr": "helpful",
+   "relief": true,
+   "audioDur": 3.605,
+   "start": 39.360203000000006
+  },
+  {
+   "kind": "msg",
+   "from": "pai",
+   "chat": "pai",
+   "audio": "p2",
+   "text": "Vai dormir. E não responde esse número.",
+   "scene": "pai",
+   "expr": "serious",
+   "audioDur": 3.004,
+   "typingDur": 0.85,
+   "typingStart": 43.16510100000001,
+   "start": 44.01510100000001,
+   "audioStart": 44.01510100000001,
+   "hold": 3.3040819999999997
+  },
+  {
+   "kind": "black",
+   "start": 47.31918300000001
+  },
+  {
+   "kind": "notify",
+   "chat": "mae",
+   "name": "Mãe 🌷",
+   "text": "📷 Foto",
+   "switch": true,
+   "start": 48.31918300000001
+  },
+  {
+   "kind": "msg",
+   "from": "mae",
+   "chat": "mae",
+   "text": "Tô vendo sua porta.",
+   "photo": "porta",
+   "scene": "mae",
+   "bomb": true,
+   "typingDur": 0.7,
+   "typingStart": 49.41918300000001,
+   "start": 50.119183000000014,
+   "audioStart": 50.119183000000014,
+   "hold": 3.05
+  },
+  {
+   "kind": "think",
+   "audio": "t6",
+   "text": "É a porta do meu quarto. Tirada de dentro de casa.",
+   "scene": "ju",
+   "expr": "shock",
+   "audioDur": 4.362,
+   "start": 53.16918300000001
+  },
+  {
+   "kind": "think",
+   "audio": "t7",
+   "text": "Minha mãe nunca me chamou de filha. Era sempre Juju.",
+   "scene": "ju",
+   "expr": "serious",
+   "juju": true,
+   "glitch": true,
+   "audioDur": 4.467,
+   "start": 57.73163200000001
+  },
+  {
+   "kind": "black",
+   "start": 62.39857100000001
+  },
+  {
+   "kind": "think",
+   "audio": "t8",
+   "text": "Quem me chama de filha… é o meu pai.",
+   "scene": "ju",
+   "expr": "shock",
+   "flash": true,
+   "audioDur": 2.482,
+   "start": 63.39857100000001
+  },
+  {
+   "kind": "door",
+   "audio": "p3",
+   "text": "Abre a porta, filha. Sou eu.",
+   "scene": "porta",
+   "audioDur": 2.116,
+   "start": 66.08020400000001,
+   "audioStart": 67.33020400000001
+  },
+  {
+   "kind": "notify",
+   "chat": "mae",
+   "name": "Mãe 🌷",
+   "text": "Não abre.",
+   "stick": true,
+   "start": 69.746122
+  },
+  {
+   "kind": "think",
+   "audio": "mentindo",
+   "text": "Quem tá mentindo?",
+   "scene": "porta",
+   "expr": "determined",
+   "audioDur": 4.545,
+   "start": 71.246122
+  },
+  {
+   "kind": "end",
+   "audio": "dilema",
+   "audioDur": 7.314,
+   "start": 75.991428,
+   "audioStart": 76.391428,
+   "aT": 76.391428,
+   "bT": 79.061428,
+   "cT": 81.991428
+  }
+ ]
+}
