@@ -15,10 +15,10 @@ import {OfficeScene} from '../../holerite01/three/Office3D';
 import {G5Projeto, G7Email} from '../../holerite02a/scenes/Scenes';
 
 type P = {dur: number; start: number};
-const CLOTH: Record<string, string> = {nar2: '#8E7CC3', bia: '#E07A5F', gerente: '#6E2337'};
+const CLOTH: Record<string, string> = {nar2: '#8E7CC3', bia: '#E07A5F', gerente: '#6E2337', paula: '#7FB3D5'};
 
 /** Close de rosto com boca sincronizada (mesmo enquadramento do EP02-A). */
-const CloseUp: React.FC<{who: Who; expr: Expr; look: {x: number; y: number}; mouth?: number; tears?: number; light?: string; zoom?: number; id: string; children?: React.ReactNode}> = ({who, expr, look, mouth = 0, tears = 0, light = '#5A6E90', zoom = 1, id, children}) => {
+export const CloseUp: React.FC<{who: Who; expr: Expr; look: {x: number; y: number}; mouth?: number; tears?: number; light?: string; zoom?: number; id: string; children?: React.ReactNode}> = ({who, expr, look, mouth = 0, tears = 0, light = '#5A6E90', zoom = 1, id, children}) => {
   const frame = useCurrentFrame();
   const blink = useBlink(who === 'gerente' ? 5 : 3);
   const drop = (frame % 40) / 40;
@@ -66,7 +66,7 @@ const EmailScreen: React.FC<{hl: number}> = ({hl}) => (
   </div>
 );
 
-const Monitor: React.FC<{hl: number; turn?: number}> = ({hl, turn = 1}) => (
+export const Monitor: React.FC<{hl: number; turn?: number}> = ({hl, turn = 1}) => (
   <div style={{transform: `perspective(1800px) rotateY(${(1 - turn) * 80}deg)`}}>
     <div style={{padding: 26, background: '#15161E', borderRadius: 26, boxShadow: '0 0 120px rgba(150,180,255,0.35)'}}>
       <EmailScreen hl={hl} />
@@ -76,10 +76,10 @@ const Monitor: React.FC<{hl: number; turn?: number}> = ({hl, turn = 1}) => (
   </div>
 );
 
-const HookText: React.FC<{words: {t: string; hi?: boolean; br?: boolean; small?: boolean}[]}> = ({words}) => {
+export const HookText: React.FC<{words: {t: string; hi?: boolean; br?: boolean; small?: boolean}[]; end?: number}> = ({words, end = D.hookTextEnd}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
-  const out = lin(frame, [f(D.hookTextEnd) - 8, f(D.hookTextEnd)], [1, 0]);
+  const out = lin(frame, [f(end) - 8, f(end)], [1, 0]);
   return (
     <div style={{position: 'absolute', left: SAFE.left, width: SAFE.right - SAFE.left, top: SAFE.top + 40, textAlign: 'center', fontFamily: sans, fontWeight: 800, fontSize: 96, lineHeight: 1.05, color: C.cream, letterSpacing: -2, opacity: out}}>
       {words.map((w, i) => {
