@@ -5,12 +5,13 @@ import {execFileSync, spawnSync} from 'node:child_process';
 
 const RAW = 'public/demitida02b/raw';
 const FPS = 30;
-const GAP = 0.25;
-const TEMPO = {hook: 1.08, recap: 1.08, n1: 1.08, n2: 1.08, n3: 1.08, n4: 1.08, n5: 1.08, n6: 1.08, m1: 1.03, dilema: 1.05};
-const GAP_AFTER = {hook: 0.35, recap: 0.4, n4: 0.45, n6: 0.7}; // respiro depois do gancho, do anteriormente, na virada da noite e antes do dilema
+const GAP = 0.2;
+const N = 1.14; // narração mais rápida para caber o roteiro novo em ~90 s
+const TEMPO = {hook: N, recap: N, n1: N, n3: N, n4: N, n5: N, n6: N, n7: N, n8: N, m2: 1.05, dilema: 1.08};
+const GAP_AFTER = {hook: 0.35, recap: 0.35, n4: 0.4, n6: 0.2, n8: 0.6}; // respiro depois do gancho, do anteriormente, na virada da noite e antes do dilema
 const SEQ = [
-  ['hook', 'narradora'], ['recap', 'narradora'], ['n1', 'narradora'], ['m1', 'marcelo'], ['n2', 'narradora'],
-  ['n3', 'narradora'], ['n4', 'narradora'], ['n5', 'narradora'], ['n6', 'narradora'], ['dilema', 'narradora'],
+  ['hook', 'narradora'], ['recap', 'narradora'], ['n1', 'narradora'], ['n3', 'narradora'], ['n4', 'narradora'],
+  ['n5', 'narradora'], ['n6', 'narradora'], ['m2', 'marcelo'], ['n7', 'narradora'], ['n8', 'narradora'], ['dilema', 'narradora'],
 ];
 const dur = (id) => parseFloat(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', `public/demitida02b/${id}.mp3`]).toString());
 const isTag = (t) => t.startsWith('[') || t.endsWith(']');
@@ -71,37 +72,42 @@ function find(seq, after = 0) {
 }
 const A = Object.fromEntries(audio.map((a) => [a.id, a]));
 const m = {
+  quem: find('quem pagou').start,
+  naofui: find('não fui eu').start,
   recap: A.recap.from,
   audio: find('demitida por um áudio').start,
   papel: find('E um papel').start,
   n1: A.n1.from,
-  nove: find('Nove horas').start,
   empurrou: find('A moça empurrou').start,
   volta: find('Eu empurrei de volta').start,
   quiserem: find('Se quiserem').start,
-  m1: A.m1.from,
-  depois: find('Depois não diz').start,
-  n2: A.n2.from,
-  vaga: find('A vaga tinha').start,
-  ontem: find('Ontem à noite').start,
   n3: A.n3.from,
   cade: find('Cadê o áudio').start,
   prova: find('Aquele áudio é').start,
   n4: A.n4.from,
+  sumiu: find('Quando ele me tirou').start,
   so: find('Só a Rita').start,
-  mandei: find('Eu mandei mensagem').start,
   visualizou: find('Ela visualizou').start,
-  naorespondeu: find('E não respondeu').start,
+  naorespondeu: find('e não respondeu').start,
   n5: A.n5.from,
-  arquivo: find('chegou um arquivo').start,
+  arquivo: find('ela mandou um arquivo').start,
   catorze: find('Catorze segundos', A.n5.from).start,
   ele: find('Ele vai saber').start,
+  jurei: find('Eu jurei').start,
   n6: A.n6.from,
+  transcrito: find('Com o áudio transcrito').start,
+  meia: find('Meia hora depois').start,
+  m2: A.m2.from,
+  alguem: find('então alguém').start,
+  descobrir: find('E eu vou descobrir').start,
+  n7: A.n7.from,
   vinte: find('Vinte e cinco mil').start,
-  desistir: find('Se eu desistir').start,
-  rita: find('E aí a Rita').start,
-  chamou: find('Ele me chamou').start,
-  agora: find('Agora').start,
+  desistir: find('se eu desistir').start,
+  caso: find('O caso morria').start,
+  ninguem: find('E ninguém ia atrás').start,
+  n8: A.n8.from,
+  pegando: find('Ele tá pegando').start,
+  proximo: find('O meu é o próximo').start,
   dilema: A.dilema.from - 0.3,
   aT: find('A eu aceito').start,
   bT: find('B eu recuso').start,
