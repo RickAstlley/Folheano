@@ -1,0 +1,1496 @@
+{
+ "fps": 30,
+ "durationInFrames": 2573,
+ "audio": [
+  {
+   "id": "hook",
+   "src": "demitida02b/hook.mp3",
+   "from": 0,
+   "duration": 4.257959,
+   "speaker": "narradora"
+  },
+  {
+   "id": "recap",
+   "src": "demitida02b/recap.mp3",
+   "from": 4.608,
+   "duration": 7.68,
+   "speaker": "narradora"
+  },
+  {
+   "id": "n1",
+   "src": "demitida02b/n1.mp3",
+   "from": 12.688,
+   "duration": 11.964082,
+   "speaker": "narradora"
+  },
+  {
+   "id": "m1",
+   "src": "demitida02b/m1.mp3",
+   "from": 24.902,
+   "duration": 5.564082,
+   "speaker": "marcelo"
+  },
+  {
+   "id": "n2",
+   "src": "demitida02b/n2.mp3",
+   "from": 30.716,
+   "duration": 6.713469,
+   "speaker": "narradora"
+  },
+  {
+   "id": "n3",
+   "src": "demitida02b/n3.mp3",
+   "from": 37.68,
+   "duration": 7.88898,
+   "speaker": "narradora"
+  },
+  {
+   "id": "n4",
+   "src": "demitida02b/n4.mp3",
+   "from": 45.819,
+   "duration": 10.109388,
+   "speaker": "narradora"
+  },
+  {
+   "id": "n5",
+   "src": "demitida02b/n5.mp3",
+   "from": 56.378,
+   "duration": 6.635102,
+   "speaker": "narradora"
+  },
+  {
+   "id": "n6",
+   "src": "demitida02b/n6.mp3",
+   "from": 63.263,
+   "duration": 11.232653,
+   "speaker": "narradora"
+  },
+  {
+   "id": "dilema",
+   "src": "demitida02b/dilema.mp3",
+   "from": 75.196,
+   "duration": 9.560816,
+   "speaker": "narradora"
+  }
+ ],
+ "marks": {
+  "recap": 4.608,
+  "audio": 6.829,
+  "papel": 9.502,
+  "n1": 12.688,
+  "nove": 14.279,
+  "empurrou": 16.562,
+  "volta": 18.836,
+  "quiserem": 20.219,
+  "m1": 24.902,
+  "depois": 28.43,
+  "n2": 30.716,
+  "vaga": 33.189,
+  "ontem": 35.092,
+  "n3": 37.68,
+  "cade": 42.485,
+  "prova": 43.5,
+  "n4": 45.819,
+  "so": 50.585,
+  "mandei": 52.176,
+  "visualizou": 53.429,
+  "naorespondeu": 54.359,
+  "n5": 56.378,
+  "arquivo": 57.511,
+  "catorze": 58.815,
+  "ele": 61.429,
+  "n6": 63.263,
+  "vinte": 65.898,
+  "desistir": 68.061,
+  "rita": 70.727,
+  "chamou": 72.191,
+  "agora": 73.613,
+  "dilema": 74.896,
+  "aT": 75.272,
+  "bT": 78.84,
+  "cT": 83.226,
+  "end": 85.757
+ },
+ "words": [
+  {
+   "text": "Eu",
+   "start": 0.148,
+   "end": 0.296,
+   "speaker": "narradora"
+  },
+  {
+   "text": "não",
+   "start": 0.37,
+   "end": 0.444,
+   "speaker": "narradora"
+  },
+  {
+   "text": "assinei.",
+   "start": 0.519,
+   "end": 1.37,
+   "speaker": "narradora"
+  },
+  {
+   "text": "E",
+   "start": 1.715,
+   "end": 1.789,
+   "speaker": "narradora"
+  },
+  {
+   "text": "ele",
+   "start": 1.889,
+   "end": 2,
+   "speaker": "narradora"
+  },
+  {
+   "text": "cumpriu",
+   "start": 2.037,
+   "end": 2.37,
+   "speaker": "narradora"
+  },
+  {
+   "text": "a",
+   "start": 2.407,
+   "end": 2.444,
+   "speaker": "narradora"
+  },
+  {
+   "text": "promessa",
+   "start": 2.593,
+   "end": 3.111,
+   "speaker": "narradora"
+  },
+  {
+   "text": "antes",
+   "start": 3.153,
+   "end": 3.338,
+   "speaker": "narradora"
+  },
+  {
+   "text": "do",
+   "start": 3.375,
+   "end": 3.412,
+   "speaker": "narradora"
+  },
+  {
+   "text": "almoço.",
+   "start": 3.486,
+   "end": 4.153,
+   "speaker": "narradora"
+  },
+  {
+   "text": "Ontem:",
+   "start": 4.682,
+   "end": 5.312,
+   "speaker": "narradora"
+  },
+  {
+   "text": "oito",
+   "start": 5.528,
+   "end": 5.75,
+   "speaker": "narradora"
+  },
+  {
+   "text": "anos",
+   "start": 5.793,
+   "end": 6.015,
+   "speaker": "narradora"
+  },
+  {
+   "text": "de",
+   "start": 6.052,
+   "end": 6.089,
+   "speaker": "narradora"
+  },
+  {
+   "text": "empresa,",
+   "start": 6.349,
+   "end": 6.719,
+   "speaker": "narradora"
+  },
+  {
+   "text": "demitida",
+   "start": 6.829,
+   "end": 7.2,
+   "speaker": "narradora"
+  },
+  {
+   "text": "por",
+   "start": 7.274,
+   "end": 7.348,
+   "speaker": "narradora"
+  },
+  {
+   "text": "um",
+   "start": 7.422,
+   "end": 7.496,
+   "speaker": "narradora"
+  },
+  {
+   "text": "áudio",
+   "start": 7.57,
+   "end": 7.792,
+   "speaker": "narradora"
+  },
+  {
+   "text": "de",
+   "start": 7.829,
+   "end": 7.866,
+   "speaker": "narradora"
+  },
+  {
+   "text": "catorze",
+   "start": 7.904,
+   "end": 8.386,
+   "speaker": "narradora"
+  },
+  {
+   "text": "segundos.",
+   "start": 8.46,
+   "end": 9.275,
+   "speaker": "narradora"
+  },
+  {
+   "text": "E",
+   "start": 9.502,
+   "end": 9.539,
+   "speaker": "narradora"
+  },
+  {
+   "text": "um",
+   "start": 9.571,
+   "end": 9.608,
+   "speaker": "narradora"
+  },
+  {
+   "text": "papel",
+   "start": 9.645,
+   "end": 9.867,
+   "speaker": "narradora"
+  },
+  {
+   "text": "de",
+   "start": 9.904,
+   "end": 9.941,
+   "speaker": "narradora"
+  },
+  {
+   "text": "pedido",
+   "start": 10.015,
+   "end": 10.312,
+   "speaker": "narradora"
+  },
+  {
+   "text": "de",
+   "start": 10.349,
+   "end": 10.386,
+   "speaker": "narradora"
+  },
+  {
+   "text": "demissão",
+   "start": 10.46,
+   "end": 10.83,
+   "speaker": "narradora"
+  },
+  {
+   "text": "me",
+   "start": 10.904,
+   "end": 10.941,
+   "speaker": "narradora"
+  },
+  {
+   "text": "esperando",
+   "start": 10.978,
+   "end": 11.349,
+   "speaker": "narradora"
+  },
+  {
+   "text": "no",
+   "start": 11.423,
+   "end": 11.497,
+   "speaker": "narradora"
+  },
+  {
+   "text": "RH.",
+   "start": 11.571,
+   "end": 12.238,
+   "speaker": "narradora"
+  },
+  {
+   "text": "Vocês",
+   "start": 12.762,
+   "end": 13.058,
+   "speaker": "narradora"
+  },
+  {
+   "text": "escolheram",
+   "start": 13.132,
+   "end": 13.577,
+   "speaker": "narradora"
+  },
+  {
+   "text": "B.",
+   "start": 13.651,
+   "end": 13.947,
+   "speaker": "narradora"
+  },
+  {
+   "text": "Nove",
+   "start": 14.279,
+   "end": 14.502,
+   "speaker": "narradora"
+  },
+  {
+   "text": "horas,",
+   "start": 14.576,
+   "end": 15.057,
+   "speaker": "narradora"
+  },
+  {
+   "text": "sala",
+   "start": 15.168,
+   "end": 15.391,
+   "speaker": "narradora"
+  },
+  {
+   "text": "do",
+   "start": 15.465,
+   "end": 15.539,
+   "speaker": "narradora"
+  },
+  {
+   "text": "RH.",
+   "start": 15.687,
+   "end": 16.131,
+   "speaker": "narradora"
+  },
+  {
+   "text": "A",
+   "start": 16.562,
+   "end": 16.636,
+   "speaker": "narradora"
+  },
+  {
+   "text": "moça",
+   "start": 16.688,
+   "end": 16.91,
+   "speaker": "narradora"
+  },
+  {
+   "text": "empurrou",
+   "start": 16.984,
+   "end": 17.355,
+   "speaker": "narradora"
+  },
+  {
+   "text": "o",
+   "start": 17.392,
+   "end": 17.429,
+   "speaker": "narradora"
+  },
+  {
+   "text": "papel",
+   "start": 17.667,
+   "end": 17.963,
+   "speaker": "narradora"
+  },
+  {
+   "text": "e",
+   "start": 17.91,
+   "end": 17.947,
+   "speaker": "narradora"
+  },
+  {
+   "text": "a",
+   "start": 17.972,
+   "end": 17.996,
+   "speaker": "narradora"
+  },
+  {
+   "text": "caneta.",
+   "start": 18.021,
+   "end": 18.688,
+   "speaker": "narradora"
+  },
+  {
+   "text": "Eu",
+   "start": 18.836,
+   "end": 18.91,
+   "speaker": "narradora"
+  },
+  {
+   "text": "empurrei",
+   "start": 18.984,
+   "end": 19.318,
+   "speaker": "narradora"
+  },
+  {
+   "text": "de",
+   "start": 19.355,
+   "end": 19.429,
+   "speaker": "narradora"
+  },
+  {
+   "text": "volta.",
+   "start": 19.503,
+   "end": 20.021,
+   "speaker": "narradora"
+  },
+  {
+   "text": "Se",
+   "start": 20.219,
+   "end": 20.293,
+   "speaker": "narradora"
+  },
+  {
+   "text": "quiserem",
+   "start": 20.429,
+   "end": 20.688,
+   "speaker": "narradora"
+  },
+  {
+   "text": "me",
+   "start": 20.725,
+   "end": 20.762,
+   "speaker": "narradora"
+  },
+  {
+   "text": "mandar",
+   "start": 20.836,
+   "end": 21.058,
+   "speaker": "narradora"
+  },
+  {
+   "text": "embora,",
+   "start": 21.169,
+   "end": 21.651,
+   "speaker": "narradora"
+  },
+  {
+   "text": "que",
+   "start": 21.695,
+   "end": 21.732,
+   "speaker": "narradora"
+  },
+  {
+   "text": "seja",
+   "start": 21.799,
+   "end": 22.169,
+   "speaker": "narradora"
+  },
+  {
+   "text": "sem",
+   "start": 22.281,
+   "end": 22.392,
+   "speaker": "narradora"
+  },
+  {
+   "text": "justa",
+   "start": 22.466,
+   "end": 22.688,
+   "speaker": "narradora"
+  },
+  {
+   "text": "causa.",
+   "start": 22.762,
+   "end": 23.429,
+   "speaker": "narradora"
+  },
+  {
+   "text": "Com",
+   "start": 23.445,
+   "end": 23.519,
+   "speaker": "narradora"
+  },
+  {
+   "text": "tudo",
+   "start": 23.759,
+   "end": 23.981,
+   "speaker": "narradora"
+  },
+  {
+   "text": "o",
+   "start": 23.972,
+   "end": 23.996,
+   "speaker": "narradora"
+  },
+  {
+   "text": "que",
+   "start": 24.021,
+   "end": 24.095,
+   "speaker": "narradora"
+  },
+  {
+   "text": "é",
+   "start": 24.132,
+   "end": 24.169,
+   "speaker": "narradora"
+  },
+  {
+   "text": "meu.",
+   "start": 24.244,
+   "end": 24.688,
+   "speaker": "narradora"
+  },
+  {
+   "text": "Não",
+   "start": 25.756,
+   "end": 25.834,
+   "speaker": "marcelo"
+  },
+  {
+   "text": "vai",
+   "start": 25.912,
+   "end": 25.989,
+   "speaker": "marcelo"
+  },
+  {
+   "text": "assinar?",
+   "start": 26.067,
+   "end": 26.844,
+   "speaker": "marcelo"
+  },
+  {
+   "text": "Beleza,",
+   "start": 26.888,
+   "end": 27.151,
+   "speaker": "marcelo"
+  },
+  {
+   "text": "Dani.",
+   "start": 27.151,
+   "end": 27.656,
+   "speaker": "marcelo"
+  },
+  {
+   "text": "Depois",
+   "start": 28.43,
+   "end": 28.658,
+   "speaker": "marcelo"
+  },
+  {
+   "text": "não",
+   "start": 28.658,
+   "end": 28.891,
+   "speaker": "marcelo"
+  },
+  {
+   "text": "diz",
+   "start": 28.929,
+   "end": 29.124,
+   "speaker": "marcelo"
+  },
+  {
+   "text": "que",
+   "start": 29.162,
+   "end": 29.201,
+   "speaker": "marcelo"
+  },
+  {
+   "text": "eu",
+   "start": 29.279,
+   "end": 29.357,
+   "speaker": "marcelo"
+  },
+  {
+   "text": "não",
+   "start": 29.383,
+   "end": 29.434,
+   "speaker": "marcelo"
+  },
+  {
+   "text": "avisei.",
+   "start": 29.512,
+   "end": 30.289,
+   "speaker": "marcelo"
+  },
+  {
+   "text": "Às",
+   "start": 30.79,
+   "end": 30.975,
+   "speaker": "narradora"
+  },
+  {
+   "text": "onze,",
+   "start": 31.012,
+   "end": 31.457,
+   "speaker": "narradora"
+  },
+  {
+   "text": "a",
+   "start": 31.494,
+   "end": 31.531,
+   "speaker": "narradora"
+  },
+  {
+   "text": "empresa",
+   "start": 31.716,
+   "end": 31.901,
+   "speaker": "narradora"
+  },
+  {
+   "text": "da",
+   "start": 31.938,
+   "end": 31.975,
+   "speaker": "narradora"
+  },
+  {
+   "text": "minha",
+   "start": 32.012,
+   "end": 32.099,
+   "speaker": "narradora"
+  },
+  {
+   "text": "entrevista",
+   "start": 32.149,
+   "end": 32.494,
+   "speaker": "narradora"
+  },
+  {
+   "text": "ligou.",
+   "start": 32.568,
+   "end": 33.012,
+   "speaker": "narradora"
+  },
+  {
+   "text": "A",
+   "start": 33.189,
+   "end": 33.263,
+   "speaker": "narradora"
+  },
+  {
+   "text": "vaga",
+   "start": 33.309,
+   "end": 33.531,
+   "speaker": "narradora"
+  },
+  {
+   "text": "tinha",
+   "start": 33.605,
+   "end": 33.753,
+   "speaker": "narradora"
+  },
+  {
+   "text": "sido",
+   "start": 33.827,
+   "end": 33.975,
+   "speaker": "narradora"
+  },
+  {
+   "text": "preenchida.",
+   "start": 34.049,
+   "end": 34.753,
+   "speaker": "narradora"
+  },
+  {
+   "text": "Ontem",
+   "start": 35.092,
+   "end": 35.388,
+   "speaker": "narradora"
+  },
+  {
+   "text": "à",
+   "start": 35.346,
+   "end": 35.383,
+   "speaker": "narradora"
+  },
+  {
+   "text": "noite",
+   "start": 35.531,
+   "end": 35.753,
+   "speaker": "narradora"
+  },
+  {
+   "text": "ela",
+   "start": 35.827,
+   "end": 35.901,
+   "speaker": "narradora"
+  },
+  {
+   "text": "ainda",
+   "start": 35.975,
+   "end": 36.124,
+   "speaker": "narradora"
+  },
+  {
+   "text": "tava",
+   "start": 36.198,
+   "end": 36.346,
+   "speaker": "narradora"
+  },
+  {
+   "text": "aberta.",
+   "start": 36.494,
+   "end": 37.383,
+   "speaker": "narradora"
+  },
+  {
+   "text": "À",
+   "start": 37.754,
+   "end": 37.828,
+   "speaker": "narradora"
+  },
+  {
+   "text": "tarde,",
+   "start": 37.902,
+   "end": 38.42,
+   "speaker": "narradora"
+  },
+  {
+   "text": "eu",
+   "start": 38.494,
+   "end": 38.643,
+   "speaker": "narradora"
+  },
+  {
+   "text": "fui",
+   "start": 38.692,
+   "end": 38.791,
+   "speaker": "narradora"
+  },
+  {
+   "text": "numa",
+   "start": 38.865,
+   "end": 39.013,
+   "speaker": "narradora"
+  },
+  {
+   "text": "advogada",
+   "start": 39.087,
+   "end": 39.457,
+   "speaker": "narradora"
+  },
+  {
+   "text": "trabalhista.",
+   "start": 39.494,
+   "end": 40.272,
+   "speaker": "narradora"
+  },
+  {
+   "text": "Ela",
+   "start": 40.463,
+   "end": 40.612,
+   "speaker": "narradora"
+  },
+  {
+   "text": "ouviu",
+   "start": 40.643,
+   "end": 40.939,
+   "speaker": "narradora"
+  },
+  {
+   "text": "tudo",
+   "start": 41.022,
+   "end": 41.319,
+   "speaker": "narradora"
+  },
+  {
+   "text": "e",
+   "start": 41.481,
+   "end": 41.556,
+   "speaker": "narradora"
+  },
+  {
+   "text": "perguntou:",
+   "start": 41.606,
+   "end": 42.124,
+   "speaker": "narradora"
+  },
+  {
+   "text": "Cadê",
+   "start": 42.485,
+   "end": 42.744,
+   "speaker": "narradora"
+  },
+  {
+   "text": "o",
+   "start": 42.717,
+   "end": 42.791,
+   "speaker": "narradora"
+  },
+  {
+   "text": "áudio?",
+   "start": 42.828,
+   "end": 43.457,
+   "speaker": "narradora"
+  },
+  {
+   "text": "Aquele",
+   "start": 43.5,
+   "end": 43.796,
+   "speaker": "narradora"
+  },
+  {
+   "text": "áudio",
+   "start": 43.87,
+   "end": 44.24,
+   "speaker": "narradora"
+  },
+  {
+   "text": "é",
+   "start": 44.314,
+   "end": 44.388,
+   "speaker": "narradora"
+  },
+  {
+   "text": "a",
+   "start": 44.463,
+   "end": 44.537,
+   "speaker": "narradora"
+  },
+  {
+   "text": "sua",
+   "start": 44.611,
+   "end": 44.833,
+   "speaker": "narradora"
+  },
+  {
+   "text": "prova.",
+   "start": 44.907,
+   "end": 45.574,
+   "speaker": "narradora"
+  },
+  {
+   "text": "E",
+   "start": 46.041,
+   "end": 46.189,
+   "speaker": "narradora"
+  },
+  {
+   "text": "eu",
+   "start": 46.233,
+   "end": 46.307,
+   "speaker": "narradora"
+  },
+  {
+   "text": "não",
+   "start": 46.411,
+   "end": 46.485,
+   "speaker": "narradora"
+  },
+  {
+   "text": "tinha",
+   "start": 46.633,
+   "end": 46.856,
+   "speaker": "narradora"
+  },
+  {
+   "text": "mais.",
+   "start": 46.93,
+   "end": 47.596,
+   "speaker": "narradora"
+  },
+  {
+   "text": "Quando",
+   "start": 47.837,
+   "end": 47.986,
+   "speaker": "narradora"
+  },
+  {
+   "text": "ele",
+   "start": 48.041,
+   "end": 48.115,
+   "speaker": "narradora"
+  },
+  {
+   "text": "me",
+   "start": 48.152,
+   "end": 48.189,
+   "speaker": "narradora"
+  },
+  {
+   "text": "tirou",
+   "start": 48.263,
+   "end": 48.485,
+   "speaker": "narradora"
+  },
+  {
+   "text": "do",
+   "start": 48.522,
+   "end": 48.559,
+   "speaker": "narradora"
+  },
+  {
+   "text": "grupo,",
+   "start": 48.633,
+   "end": 49.226,
+   "speaker": "narradora"
+  },
+  {
+   "text": "o",
+   "start": 49.319,
+   "end": 49.393,
+   "speaker": "narradora"
+  },
+  {
+   "text": "áudio",
+   "start": 49.411,
+   "end": 49.67,
+   "speaker": "narradora"
+  },
+  {
+   "text": "foi",
+   "start": 49.707,
+   "end": 49.819,
+   "speaker": "narradora"
+  },
+  {
+   "text": "junto.",
+   "start": 49.893,
+   "end": 50.585,
+   "speaker": "narradora"
+  },
+  {
+   "text": "Só",
+   "start": 50.585,
+   "end": 50.696,
+   "speaker": "narradora"
+  },
+  {
+   "text": "a",
+   "start": 50.819,
+   "end": 50.856,
+   "speaker": "narradora"
+  },
+  {
+   "text": "Rita",
+   "start": 50.93,
+   "end": 51.152,
+   "speaker": "narradora"
+  },
+  {
+   "text": "ainda",
+   "start": 51.226,
+   "end": 51.448,
+   "speaker": "narradora"
+  },
+  {
+   "text": "tinha.",
+   "start": 51.485,
+   "end": 52.115,
+   "speaker": "narradora"
+  },
+  {
+   "text": "Eu",
+   "start": 52.176,
+   "end": 52.25,
+   "speaker": "narradora"
+  },
+  {
+   "text": "mandei",
+   "start": 52.337,
+   "end": 52.485,
+   "speaker": "narradora"
+  },
+  {
+   "text": "mensagem.",
+   "start": 52.819,
+   "end": 53.374,
+   "speaker": "narradora"
+  },
+  {
+   "text": "Ela",
+   "start": 53.429,
+   "end": 53.54,
+   "speaker": "narradora"
+  },
+  {
+   "text": "visualizou.",
+   "start": 53.596,
+   "end": 54.263,
+   "speaker": "narradora"
+  },
+  {
+   "text": "E",
+   "start": 54.359,
+   "end": 54.396,
+   "speaker": "narradora"
+  },
+  {
+   "text": "não",
+   "start": 54.734,
+   "end": 54.882,
+   "speaker": "narradora"
+  },
+  {
+   "text": "respondeu.",
+   "start": 54.956,
+   "end": 55.771,
+   "speaker": "narradora"
+  },
+  {
+   "text": "Dez",
+   "start": 56.526,
+   "end": 56.674,
+   "speaker": "narradora"
+  },
+  {
+   "text": "da",
+   "start": 56.748,
+   "end": 56.822,
+   "speaker": "narradora"
+  },
+  {
+   "text": "noite,",
+   "start": 56.896,
+   "end": 57.415,
+   "speaker": "narradora"
+  },
+  {
+   "text": "chegou",
+   "start": 57.511,
+   "end": 57.733,
+   "speaker": "narradora"
+  },
+  {
+   "text": "um",
+   "start": 57.77,
+   "end": 57.807,
+   "speaker": "narradora"
+  },
+  {
+   "text": "arquivo.",
+   "start": 57.918,
+   "end": 58.548,
+   "speaker": "narradora"
+  },
+  {
+   "text": "Catorze",
+   "start": 58.815,
+   "end": 59.259,
+   "speaker": "narradora"
+  },
+  {
+   "text": "segundos.",
+   "start": 59.408,
+   "end": 60.148,
+   "speaker": "narradora"
+  },
+  {
+   "text": "E",
+   "start": 60.388,
+   "end": 60.425,
+   "speaker": "narradora"
+  },
+  {
+   "text": "embaixo:",
+   "start": 60.452,
+   "end": 61.156,
+   "speaker": "narradora"
+  },
+  {
+   "text": "Ele",
+   "start": 61.429,
+   "end": 61.577,
+   "speaker": "narradora"
+  },
+  {
+   "text": "vai",
+   "start": 61.563,
+   "end": 61.637,
+   "speaker": "narradora"
+  },
+  {
+   "text": "saber",
+   "start": 61.711,
+   "end": 62.008,
+   "speaker": "narradora"
+  },
+  {
+   "text": "que",
+   "start": 62.082,
+   "end": 62.156,
+   "speaker": "narradora"
+  },
+  {
+   "text": "fui",
+   "start": 62.23,
+   "end": 62.378,
+   "speaker": "narradora"
+  },
+  {
+   "text": "eu.",
+   "start": 62.452,
+   "end": 62.971,
+   "speaker": "narradora"
+  },
+  {
+   "text": "No",
+   "start": 63.337,
+   "end": 63.374,
+   "speaker": "narradora"
+  },
+  {
+   "text": "dia",
+   "start": 63.411,
+   "end": 63.559,
+   "speaker": "narradora"
+  },
+  {
+   "text": "seguinte,",
+   "start": 63.633,
+   "end": 64.226,
+   "speaker": "narradora"
+  },
+  {
+   "text": "o",
+   "start": 64.263,
+   "end": 64.3,
+   "speaker": "narradora"
+  },
+  {
+   "text": "advogado",
+   "start": 64.411,
+   "end": 64.745,
+   "speaker": "narradora"
+  },
+  {
+   "text": "da",
+   "start": 64.782,
+   "end": 64.819,
+   "speaker": "narradora"
+  },
+  {
+   "text": "empresa",
+   "start": 65.004,
+   "end": 65.189,
+   "speaker": "narradora"
+  },
+  {
+   "text": "me",
+   "start": 65.226,
+   "end": 65.263,
+   "speaker": "narradora"
+  },
+  {
+   "text": "ligou.",
+   "start": 65.337,
+   "end": 65.633,
+   "speaker": "narradora"
+  },
+  {
+   "text": "Vinte",
+   "start": 65.898,
+   "end": 66.12,
+   "speaker": "narradora"
+  },
+  {
+   "text": "e",
+   "start": 66.194,
+   "end": 66.268,
+   "speaker": "narradora"
+  },
+  {
+   "text": "cinco",
+   "start": 66.305,
+   "end": 66.416,
+   "speaker": "narradora"
+  },
+  {
+   "text": "mil",
+   "start": 66.564,
+   "end": 66.639,
+   "speaker": "narradora"
+  },
+  {
+   "text": "reais,",
+   "start": 66.713,
+   "end": 67.231,
+   "speaker": "narradora"
+  },
+  {
+   "text": "hoje.",
+   "start": 67.305,
+   "end": 67.676,
+   "speaker": "narradora"
+  },
+  {
+   "text": "Se",
+   "start": 68.061,
+   "end": 68.135,
+   "speaker": "narradora"
+  },
+  {
+   "text": "eu",
+   "start": 68.189,
+   "end": 68.226,
+   "speaker": "narradora"
+  },
+  {
+   "text": "desistir",
+   "start": 68.3,
+   "end": 68.67,
+   "speaker": "narradora"
+  },
+  {
+   "text": "de",
+   "start": 68.708,
+   "end": 68.745,
+   "speaker": "narradora"
+  },
+  {
+   "text": "tudo",
+   "start": 68.926,
+   "end": 69.223,
+   "speaker": "narradora"
+  },
+  {
+   "text": "e",
+   "start": 69.371,
+   "end": 69.408,
+   "speaker": "narradora"
+  },
+  {
+   "text": "apagar",
+   "start": 69.445,
+   "end": 69.815,
+   "speaker": "narradora"
+  },
+  {
+   "text": "o",
+   "start": 69.852,
+   "end": 69.889,
+   "speaker": "narradora"
+  },
+  {
+   "text": "áudio.",
+   "start": 69.963,
+   "end": 70.482,
+   "speaker": "narradora"
+  },
+  {
+   "text": "E",
+   "start": 70.727,
+   "end": 70.739,
+   "speaker": "narradora"
+  },
+  {
+   "text": "aí",
+   "start": 70.819,
+   "end": 70.967,
+   "speaker": "narradora"
+  },
+  {
+   "text": "a",
+   "start": 71.004,
+   "end": 71.041,
+   "speaker": "narradora"
+  },
+  {
+   "text": "Rita",
+   "start": 71.115,
+   "end": 71.337,
+   "speaker": "narradora"
+  },
+  {
+   "text": "mandou:",
+   "start": 71.448,
+   "end": 71.782,
+   "speaker": "narradora"
+  },
+  {
+   "text": "Ele",
+   "start": 72.191,
+   "end": 72.34,
+   "speaker": "narradora"
+  },
+  {
+   "text": "me",
+   "start": 72.337,
+   "end": 72.374,
+   "speaker": "narradora"
+  },
+  {
+   "text": "chamou",
+   "start": 72.448,
+   "end": 72.596,
+   "speaker": "narradora"
+  },
+  {
+   "text": "na",
+   "start": 72.67,
+   "end": 72.745,
+   "speaker": "narradora"
+  },
+  {
+   "text": "sala",
+   "start": 72.819,
+   "end": 72.967,
+   "speaker": "narradora"
+  },
+  {
+   "text": "dele.",
+   "start": 73.041,
+   "end": 73.485,
+   "speaker": "narradora"
+  },
+  {
+   "text": "Agora.",
+   "start": 73.613,
+   "end": 74.428,
+   "speaker": "narradora"
+  },
+  {
+   "text": "A:",
+   "start": 75.272,
+   "end": 75.805,
+   "speaker": "narradora"
+  },
+  {
+   "text": "eu",
+   "start": 75.845,
+   "end": 75.921,
+   "speaker": "narradora"
+  },
+  {
+   "text": "aceito",
+   "start": 76.11,
+   "end": 76.415,
+   "speaker": "narradora"
+  },
+  {
+   "text": "os",
+   "start": 76.491,
+   "end": 76.567,
+   "speaker": "narradora"
+  },
+  {
+   "text": "vinte",
+   "start": 76.643,
+   "end": 76.796,
+   "speaker": "narradora"
+  },
+  {
+   "text": "e",
+   "start": 76.834,
+   "end": 76.872,
+   "speaker": "narradora"
+  },
+  {
+   "text": "cinco",
+   "start": 76.948,
+   "end": 77.1,
+   "speaker": "narradora"
+  },
+  {
+   "text": "mil",
+   "start": 77.253,
+   "end": 77.405,
+   "speaker": "narradora"
+  },
+  {
+   "text": "e",
+   "start": 77.481,
+   "end": 77.52,
+   "speaker": "narradora"
+  },
+  {
+   "text": "acabo",
+   "start": 77.558,
+   "end": 77.939,
+   "speaker": "narradora"
+  },
+  {
+   "text": "com",
+   "start": 78.015,
+   "end": 78.091,
+   "speaker": "narradora"
+  },
+  {
+   "text": "isso.",
+   "start": 78.167,
+   "end": 78.84,
+   "speaker": "narradora"
+  },
+  {
+   "text": "B:",
+   "start": 78.84,
+   "end": 79.335,
+   "speaker": "narradora"
+  },
+  {
+   "text": "eu",
+   "start": 79.485,
+   "end": 79.523,
+   "speaker": "narradora"
+  },
+  {
+   "text": "recuso",
+   "start": 79.615,
+   "end": 80.3,
+   "speaker": "narradora"
+  },
+  {
+   "text": "e",
+   "start": 80.339,
+   "end": 80.377,
+   "speaker": "narradora"
+  },
+  {
+   "text": "entro",
+   "start": 80.453,
+   "end": 80.681,
+   "speaker": "narradora"
+  },
+  {
+   "text": "na",
+   "start": 80.758,
+   "end": 80.834,
+   "speaker": "narradora"
+  },
+  {
+   "text": "justiça,",
+   "start": 80.91,
+   "end": 81.672,
+   "speaker": "narradora"
+  },
+  {
+   "text": "mesmo",
+   "start": 81.786,
+   "end": 81.977,
+   "speaker": "narradora"
+  },
+  {
+   "text": "arriscando",
+   "start": 82.053,
+   "end": 82.434,
+   "speaker": "narradora"
+  },
+  {
+   "text": "a",
+   "start": 82.472,
+   "end": 82.51,
+   "speaker": "narradora"
+  },
+  {
+   "text": "Rita.",
+   "start": 82.548,
+   "end": 83.196,
+   "speaker": "narradora"
+  },
+  {
+   "text": "Comenta",
+   "start": 83.226,
+   "end": 83.607,
+   "speaker": "narradora"
+  },
+  {
+   "text": "A",
+   "start": 83.683,
+   "end": 83.912,
+   "speaker": "narradora"
+  },
+  {
+   "text": "ou",
+   "start": 84.153,
+   "end": 84.23,
+   "speaker": "narradora"
+  },
+  {
+   "text": "B.",
+   "start": 84.339,
+   "end": 84.796,
+   "speaker": "narradora"
+  }
+ ]
+}

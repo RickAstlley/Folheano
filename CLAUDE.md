@@ -44,6 +44,7 @@ Arquivos desta série: `Faltam9dias_EP01.mp4`, `Faltam9dias_EP02-A.mp4`…
 ## Série 4 — "Demitida por áudio" (tema trabalho, Modelo Novela)
 A narradora (~30, "Dani" no chat, 8 anos de casa na Ramos Distribuidora) é demitida pelo gerente Marcelo com um áudio de 14 s no grupo da equipe; a amiga Rita avisa que o papel do RH é um "pedido de demissão" (ela perderia ~R$ 41 mil) e Marcelo oferece R$ 9 mil e ameaça. Roteiro em `roteiros/Demitida_por_audio_EP01.md`; código em `video/src/demitida01` (a versão antiga no Modelo WhatsApp fica em `video/src/demissao01`, arquivo `_whatsapp`). Vozes: narradora "Bruna da Costa", Marcelo "Will Brian".
 Arquivos desta série: `Demitida_por_audio_EP01.mp4`, `Demitida_por_audio_EP02-A.mp4`…
+EP02-B (opção B: não assina, vai à advogada, Rita manda o áudio, empresa oferece R$ 25 mil para desistir e Marcelo chama a Rita na sala) em `roteiros/Demitida_por_audio_EP02-B.md`, código `video/src/demitida02b`. Dilema: A aceita os R$ 25 mil / B recusa e entra na justiça mesmo arriscando a Rita.
 
 ## Validação (dia 8)
 Retenção > 40% (ótimo > 60%), taxa de voto > 0,5% (ótimo > 1%), retorno estável ou crescendo. Regras de decisão na seção 5 do PDF.

@@ -18,21 +18,21 @@ const M = T.marks;
 type P = {start: number};
 
 /* ---------- Transições (sem tela preta) ---------- */
-type Kind = 'whip' | 'zoom' | 'up';
-const TR = 0.3; // duração de cada transição, em segundos
-const inStyle = (k: Kind, p: number): React.CSSProperties => {
+export type Kind = 'whip' | 'zoom' | 'up';
+export const TR = 0.3; // duração de cada transição, em segundos
+export const inStyle = (k: Kind, p: number): React.CSSProperties => {
   const q = 1 - p;
   if (k === 'zoom') return {transform: `scale(${1 + 0.35 * q})`, opacity: Math.min(1, p * 2.5), filter: `blur(${q * 18}px)`};
   if (k === 'up') return {transform: `translateY(${q * 1920}px)`, filter: `blur(${q * 24}px)`};
   return {transform: `translateX(${q * 1080}px)`, filter: `blur(${q * 30}px)`};
 };
-const outStyle = (k: Kind, p: number): React.CSSProperties => {
+export const outStyle = (k: Kind, p: number): React.CSSProperties => {
   if (k === 'zoom') return {transform: `scale(${1 + 0.6 * p})`, filter: `blur(${p * 18}px)`};
   if (k === 'up') return {transform: `translateY(${-p * 700}px)`, filter: `blur(${p * 24}px)`};
   return {transform: `translateX(${-p * 700}px)`, filter: `blur(${p * 30}px)`};
 };
 /** Troca de plano dentro de uma cena: o plano novo entra por cima do antigo em TR segundos. */
-const Swap: React.FC<{t: number; at: number; a: React.ReactNode; b: React.ReactNode; kind?: Kind}> = ({t, at, a, b, kind = 'whip'}) => {
+export const Swap: React.FC<{t: number; at: number; a: React.ReactNode; b: React.ReactNode; kind?: Kind}> = ({t, at, a, b, kind = 'whip'}) => {
   const p = ease(t, [at, at + TR], [0, 1]);
   return (
     <>
@@ -42,7 +42,7 @@ const Swap: React.FC<{t: number; at: number; a: React.ReactNode; b: React.ReactN
   );
 };
 const useT = (start: number) => start + useCurrentFrame() / 30;
-const EXPRS: Record<string, Expr> = {
+export const EXPRS: Record<string, Expr> = {
   ...EXPR,
   smug: {...EXPR.helpful, smile: 0.55, eyeOpen: 0.85, browRaise: 0.3},
   determined: {...EXPR.tense, browAngle: -0.6, smile: -0.25, eyeOpen: 1.05},
@@ -53,7 +53,7 @@ const clock = (t: number) => `08:${String(2 + Math.floor(t / 20)).padStart(2, '0
 const CLOTH: Partial<Record<Who, string>> = {narradora: '#2F6F6A', marcelo: '#A9C8E8', nar2: '#8E7CC3'};
 
 /** Close de rosto (mesmo enquadramento de O holerite). */
-const CloseUp: React.FC<{who: Who; expr: Expr; look?: {x: number; y: number}; mouth?: number; tears?: number; light?: string; zoom?: number; id: string; children?: React.ReactNode}> = ({who, expr, look = {x: 0, y: 0}, mouth = 0, tears = 0, light = '#5A6E90', zoom = 1, id, children}) => {
+export const CloseUp: React.FC<{who: Who; expr: Expr; look?: {x: number; y: number}; mouth?: number; tears?: number; light?: string; zoom?: number; id: string; children?: React.ReactNode}> = ({who, expr, look = {x: 0, y: 0}, mouth = 0, tears = 0, light = '#5A6E90', zoom = 1, id, children}) => {
   const frame = useCurrentFrame();
   const blink = useBlink(who === 'marcelo' ? 5 : 3);
   const drop = (frame % 40) / 40;
@@ -102,9 +102,9 @@ const CloseUp: React.FC<{who: Who; expr: Expr; look?: {x: number; y: number}; mo
   );
 };
 
-type Msg = {from: 'me' | 'rita' | 'marcelo' | 'sys'; text?: string; at: number; voice?: {start: number; dur: number}; deletedAt?: number; old?: boolean; big?: boolean; hi?: boolean; sender?: string; bomb?: boolean};
+export type Msg = {from: 'me' | 'rita' | 'marcelo' | 'sys'; text?: string; at: number; voice?: {start: number; dur: number}; deletedAt?: number; old?: boolean; big?: boolean; hi?: boolean; sender?: string; bomb?: boolean};
 
-const VoiceNote: React.FC<{v: {start: number; dur: number}; t: number; label?: number}> = ({v, t, label}) => {
+export const VoiceNote: React.FC<{v: {start: number; dur: number}; t: number; label?: number}> = ({v, t, label}) => {
   const frame = useCurrentFrame();
   const p = lin(t, [v.start, v.start + v.dur], [0, 1]);
   const on = t >= v.start && t < v.start + v.dur;
@@ -131,7 +131,7 @@ const VoiceNote: React.FC<{v: {start: number; dur: number}; t: number; label?: n
 };
 
 /** Celular em close, tela cheia na parte de cima (a legenda fica embaixo dele). */
-const Phone: React.FC<{t: number; name: string; sub: string; avatar: string; color: string; msgs: Msg[]; typing?: [number, number][]; kicked?: number; notify?: {at: number; name: string; text: string}; tilt?: number}> = ({t, name, sub, avatar, color, msgs, typing = [], kicked, notify, tilt = -2}) => {
+export const Phone: React.FC<{t: number; name: string; sub: string; avatar: string; color: string; msgs: Msg[]; typing?: [number, number][]; kicked?: number; notify?: {at: number; name: string; text: string}; tilt?: number; time?: string}> = ({t, name, sub, avatar, color, msgs, typing = [], kicked, notify, tilt = -2, time}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const shown = msgs.filter((m) => t >= m.at).slice(-4);
@@ -144,7 +144,7 @@ const Phone: React.FC<{t: number; name: string; sub: string; avatar: string; col
     <div style={{position: 'absolute', left: 150, top: 150, width: 780, height: 980, borderRadius: 70, background: '#0E1226', border: '18px solid #1B1E2E', boxShadow: '0 40px 120px rgba(0,0,0,0.7), 0 0 120px rgba(90,140,255,0.18)', overflow: 'hidden', transform: `translate(${sh.x}px, ${sh.y}px) rotate(${tilt}deg)`}}>
       <div style={{position: 'relative', zIndex: 2, background: '#0E1226'}}>
         <div style={{display: 'flex', justifyContent: 'space-between', padding: '14px 44px 0', fontFamily: sans, fontWeight: 700, fontSize: 30, color: '#E8E4DC'}}>
-          <span>{clock(t)}</span>
+          <span>{time ?? clock(t)}</span>
           <span>62%</span>
         </div>
         <div style={{display: 'flex', alignItems: 'center', gap: 22, padding: '10px 30px 16px', borderBottom: '2px solid rgba(249,237,206,0.08)'}}>
@@ -174,7 +174,7 @@ const Phone: React.FC<{t: number; name: string; sub: string; avatar: string; col
               <div style={{maxWidth: 640, padding: '14px 26px 10px', borderRadius: 36, borderBottomRightRadius: mine ? 10 : 36, borderBottomLeftRadius: mine ? 36 : 10, background: del ? 'rgba(249,237,206,0.12)' : mine ? C.teal : '#F9EDCE', color: del ? 'rgba(249,237,206,0.6)' : C.navy, fontFamily: sans, fontStyle: del ? 'italic' : 'normal', fontWeight: 500, fontSize: m.big ? 110 : 42, lineHeight: 1.18, boxShadow: m.hi ? `0 0 0 5px ${C.yellow}` : m.bomb ? `0 0 0 5px ${C.pink}` : '0 6px 18px rgba(0,0,0,0.3)'}}>
                 {m.sender && !del && <div style={{fontSize: 28, fontWeight: 700, color: m.from === 'rita' ? '#6A4AA8' : '#2A5A9A'}}>{m.sender}</div>}
                 {m.voice ? <VoiceNote v={m.voice} t={t} label={m.voice.dur > 11 ? 14 : undefined} /> : del ? '🚫 Esta mensagem foi apagada' : m.text}
-                <div style={{fontSize: 24, opacity: 0.6, textAlign: 'right'}}>{m.old ? '18:40' : clock(m.at)}{mine && <span style={{color: '#2F7DD1', fontWeight: 700}}>{'  ✓✓'}</span>}</div>
+                <div style={{fontSize: 24, opacity: 0.6, textAlign: 'right'}}>{m.old ? '18:40' : time ?? clock(m.at)}{mine && <span style={{color: '#2F7DD1', fontWeight: 700}}>{'  ✓✓'}</span>}</div>
               </div>
             </div>
           );
@@ -204,9 +204,9 @@ const Phone: React.FC<{t: number; name: string; sub: string; avatar: string; col
   );
 };
 
-const GRUPO = {name: 'Comercial 💼', sub: 'Marcelo, Rita, Vini, você +19', avatar: '💼', color: '#E0C27A'};
-const RITA = {name: 'Rita 💜', sub: 'online', avatar: 'R', color: '#8E7CC3'};
-const MARCELO = {name: 'Marcelo (Gerente)', sub: 'online', avatar: 'M', color: '#A9C8E8'};
+export const GRUPO = {name: 'Comercial 💼', sub: 'Marcelo, Rita, Vini, você +19', avatar: '💼', color: '#E0C27A'};
+export const RITA = {name: 'Rita 💜', sub: 'online', avatar: 'R', color: '#8E7CC3'};
+export const MARCELO = {name: 'Marcelo (Gerente)', sub: 'online', avatar: 'M', color: '#A9C8E8'};
 const A1 = T.audio.find((a) => a.id === 'a1')!;
 const A2 = T.audio.find((a) => a.id === 'a2')!;
 const GROUP_MSGS: Msg[] = [
@@ -229,7 +229,7 @@ const MARCELO_MSGS: Msg[] = [
 ];
 
 /** Recepção da empresa: catracas, logo, colegas passando. */
-const Lobby: React.FC<{t: number; denied: boolean; children?: React.ReactNode}> = ({t, denied, children}) => {
+export const Lobby: React.FC<{t: number; denied: boolean; children?: React.ReactNode}> = ({t, denied, children}) => {
   const frame = useCurrentFrame();
   const red = denied ? 0.65 + 0.35 * Math.abs(Math.sin(frame / 4)) : 0;
   return (
@@ -282,7 +282,7 @@ const Badge: React.FC<{x: number; y: number}> = ({x, y}) => (
 
 /** Ela na catraca, de corpo inteiro. */
 /** Ela na catraca, de corpo inteiro. `t` é o tempo local do plano; `deniedAt` faz ela recuar um passo. */
-const DaniLobby: React.FC<{t: number; walkUntil?: number; reading: boolean; denied: boolean; expr: Expr; deniedAt?: number; lookX?: number}> = ({t, walkUntil = -1, reading, denied, expr, deniedAt, lookX}) => {
+export const DaniLobby: React.FC<{t: number; walkUntil?: number; reading: boolean; denied: boolean; expr: Expr; deniedAt?: number; lookX?: number}> = ({t, walkUntil = -1, reading, denied, expr, deniedAt, lookX}) => {
   const walking = t < walkUntil;
   const back = deniedAt === undefined ? 0 : ease(t, [deniedAt, deniedAt + 0.35], [0, 1]);
   const x = (walking ? 230 + ease(t, [0, walkUntil], [0, 1]) * 250 : 480) - back * 60;
@@ -302,7 +302,7 @@ const DaniLobby: React.FC<{t: number; walkUntil?: number; reading: boolean; deni
   );
 };
 
-const Denied: React.FC<{at: number; t: number}> = ({at, t}) => {
+export const Denied: React.FC<{at: number; t: number}> = ({at, t}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   if (t < at) return null;
@@ -397,7 +397,7 @@ const BusStop: React.FC<{t: number; warm?: boolean; expr: Expr}> = ({t, warm, ex
 };
 
 /** Rita escondida no banheiro da empresa, de corpo inteiro, digitando e olhando pra porta. */
-const RitaBathroom: React.FC = () => {
+export const RitaBathroom: React.FC = () => {
   const frame = useCurrentFrame();
   const tap = Math.sin(frame * 1.9) * 6;
   const glance = Math.sin(frame / 20) > 0.5 ? 0.9 : -0.1;
@@ -422,7 +422,7 @@ const RitaBathroom: React.FC = () => {
 };
 
 /** O papel do RH em close. */
-const Papel: React.FC<{t: number; at: number}> = ({t, at}) => {
+export const Papel: React.FC<{t: number; at: number}> = ({t, at}) => {
   const hl = lin(t, [at + 0.9, at + 1.3], [0, 1]);
   return (
     <AbsoluteFill style={{background: '#0E0E16', alignItems: 'center', paddingTop: 230}}>
@@ -438,7 +438,7 @@ const Papel: React.FC<{t: number; at: number}> = ({t, at}) => {
   );
 };
 
-const Stamp: React.FC<{t: number; at: number; text: string; top?: number; color?: string}> = ({t, at, text, top = 260, color = C.yellow}) => {
+export const Stamp: React.FC<{t: number; at: number; text: string; top?: number; color?: string}> = ({t, at, text, top = 260, color = C.yellow}) => {
   const {fps} = useVideoConfig();
   if (t < at) return null;
   return (
@@ -596,7 +596,7 @@ const SCENES: {C: React.FC<P>; start: number; end: number; kind: Kind}[] = [
   {C: Final, start: M.n6, end: M.dilema, kind: 'whip'},
 ];
 /** Cena que entra por cima da anterior; a anterior continua viva por TR segundos embaixo e sai junto. */
-const SceneWrap: React.FC<{len: number; kind: Kind; next?: Kind; first: boolean; children: React.ReactNode}> = ({len, kind, next, first, children}) => {
+export const SceneWrap: React.FC<{len: number; kind: Kind; next?: Kind; first: boolean; children: React.ReactNode}> = ({len, kind, next, first, children}) => {
   const fr = useCurrentFrame();
   const pin = first ? 1 : ease(fr, [0, f(TR)], [0, 1]);
   const pout = next ? ease(fr, [len, len + f(TR)], [0, 1]) : 0;
