@@ -7,11 +7,11 @@ const RAW = 'public/demitida03b/raw';
 const FPS = 30;
 const GAP = 0.2;
 const N = 1.14;
-const TEMPO = {hook: N, recap: N, n1: N, n2: N, n3: N, n4: N, n5: N, m3: 1.05, n6: N, n7: N, m4: 1.05, dilema: 1.08};
-const GAP_AFTER = {hook: 0.35, recap: 0.35, n4: 0.3, n6: 0.4, m4: 0.6}; // respiro depois do gancho, do anteriormente, na virada da noite e antes do dilema
+const TEMPO = {cold: 1.05, hook: N, recap: N, n1: N, n2: N, n3: N, n4: N, n5: N, m3: 1.05, n6: N, n7: N, m4: 1.05, dilema: 1.08};
+const GAP_AFTER = {cold: 0.3, hook: 0.35, recap: 0.35, n4: 0.3, n6: 0.7, m4: 0.6}; // respiro depois do gancho, do anteriormente, na virada da noite e antes do dilema
 const SEQ = [
-  ['hook', 'narradora'], ['recap', 'narradora'], ['n1', 'narradora'], ['n2', 'narradora'], ['n3', 'narradora'], ['n4', 'narradora'],
-  ['n5', 'narradora'], ['m3', 'marcelo'], ['n6', 'narradora'], ['n7', 'narradora'], ['m4', 'marcelo'], ['dilema', 'narradora'],
+  ['cold', 'marcelo'], ['hook', 'narradora'], ['recap', 'narradora'], ['n1', 'narradora'], ['n2', 'narradora'], ['n3', 'narradora'], ['n4', 'narradora'],
+  ['n5', 'narradora'], ['m3', 'marcelo'], ['n6', 'narradora'], ['m4', 'marcelo'], ['dilema', 'narradora'],
 ];
 const KEEP = 0.25; // pausas longas da voz encurtadas para este tamanho
 
@@ -99,8 +99,10 @@ function find(seq, after = 0) {
 }
 const A = Object.fromEntries(audio.map((a) => [a.id, a]));
 const m = {
-  atras: find('E o Marcelo foi atrás').start,
-  celular: find('celular por celular').start,
+  coldDelegacia: find('ou a Rita vai').start,
+  hook: A.hook.from,
+  doze: find('Doze horas antes').start,
+  jurava: find('eu jurava').start,
   recap: A.recap.from,
   recapAudio: find('me mandou o áudio').start,
   jurou: find('O Marcelo jurou').start,
@@ -131,11 +133,11 @@ const m = {
   n6: A.n6.from,
   advogada: find('A advogada ouviu').start,
   muda: find('Isso aqui muda').start,
-  n7: A.n7.from,
   m4: A.m4.from,
-  crime: find('Gravar o chefe').start,
+  relogioM: find('o relógio piscando', A.m4.from).start,
+  crime: find('Gravar o chefe', A.m4.from).start,
   sexta: find('Retira o processo').start,
-  delegacia: find('ou a Rita vai').start,
+  delegacia: find('ou a Rita vai', A.m4.from).start,
   dilema: A.dilema.from - 0.3,
   aT: find('A eu retiro').start,
   bT: find('B eu mantenho').start,

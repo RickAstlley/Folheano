@@ -2,6 +2,7 @@
 
 História fictícia. **Modelo Novela**, ~88 s, 9:16, com voz. Continua pela opção B do EP02-B (recusa os R$ 25 mil e entra na justiça, mesmo arriscando a Rita).
 Código: `video/src/demitida03b` (timeline: `scripts/build-timeline-demitida03b.mjs`). Falas: `video/public/demitida03b/` (originais em `raw/`). Versão 2 (01/12/2026, pedido do Asty): a Rita apaga as mensagens antes do Marcelo pegar o celular; ele não acha nada e só desconfia. Ficaram os áudios do recap, n1, n4 a dilema; os antigos hook/n2/n3 estão em `old/`.
+Versão 3 (01/12/2026, mais retenção): abre no meio da ameaça do Marcelo (cold = trecho do m4 cortado de `raw/m4.mp3`) e volta 12 horas; a fala n7 saiu (a cena da meia-noite já foi mostrada no começo). ~94 s.
 Reaproveita as peças de `video/src/demitida01/Demitida01.tsx` e `video/src/demitida02b/Demitida02B.tsx`.
 
 ## Personagens e vozes (ElevenLabs, eleven_v4)
@@ -18,7 +19,8 @@ Reaproveita as peças de `video/src/demitida01/Demitida01.tsx` e `video/src/demi
 ## Roteiro
 | # | Quem | Fala | Cena |
 |---|---|---|---|
-| hook | Narradora | "Eu recusei os vinte e cinco mil. E o Marcelo foi atrás de quem me ajudou... celular por celular." | EU RECUSEI. / E ELE FOI ATRÁS / DE QUEM ME AJUDOU. sobre a caixa de celulares |
+| cold | Marcelo (trecho do m4) | "Gravar o chefe escondido é crime, Dani... ou a Rita vai pra delegacia." | Close vermelho do Marcelo já falando, selo ÁUDIO DO MEU CHEFE · 00:00, carimbo DELEGACIA |
+| hook | Narradora | "Esse áudio chegou à meia-noite. Doze horas antes... eu jurava que a Rita tava salva." | Relógio em preto e branco piscando REC; 12 HORAS ANTES |
 | recap | Narradora | "Antes: a Rita me mandou o áudio da minha demissão. O Marcelo jurou descobrir quem foi. E a empresa me ofereceu vinte e cinco mil pra eu sumir." | Sépia: áudio da Rita, close do Marcelo, ligação R$ 25.000 |
 | n1 | Narradora | "Vocês escolheram B. Eu liguei pro advogado da empresa e disse: não. A gente se vê na justiça. Ele só respondeu: então depois não reclama." | Selo VOCÊS ESCOLHERAM B; ligação; close firme |
 | n2 | Narradora | "Às duas da tarde, a Rita me mandou: \"Ele tá recolhendo os celulares.\" E apagou tudo. O áudio, a nossa conversa, tudo. Do meu lado, só ficou: mensagem apagada." | Chat da Rita: aviso, depois cada balão vira "mensagem apagada"; selo APAGOU TUDO |
@@ -27,8 +29,7 @@ Reaproveita as peças de `video/src/demitida01/Demitida01.tsx` e `video/src/demi
 | n5 | Narradora | "Ela disse: antes de entregar o celular, eu deixei o relógio gravando. E me deu o fone." | Relógio com REC vermelho piscando |
 | m3 | Marcelo (gravação) | "Recolhe o celular de todo mundo. Quem tiver aquele áudio, rua. Por justa causa. O motivo eu invento depois." | Flashback em preto e branco: Marcelo na sala; onda de áudio |
 | n6 | Narradora | "Era o Marcelo, mandando demitir quem me ajudou. A advogada ouviu duas vezes e disse: isso aqui muda tudo." | Escritório da advogada; selo RETALIAÇÃO |
-| n7 | Narradora | "Meia-noite, o Marcelo me mandou outro áudio." | Quarto escuro; áudio do Marcelo chegando |
 | m4 | Marcelo | "Achou que eu não vi o relógio piscando na mão dela? Gravar o chefe escondido é crime, Dani. Retira o processo até sexta... ou a Rita vai pra delegacia." | Flashback do relógio piscando; close vermelho; selo ATÉ SEXTA |
 | Dilema | Narradora | "A: eu retiro o processo pra proteger a Rita. B: eu mantenho o processo e uso a gravação, mesmo com a ameaça. Comenta A ou B." | Tela do dilema |
 
-Ganchos: "celular por celular", "apagou tudo", "sabe que fui eu, só não consegue provar", "ela me cortou", o relógio gravando, "o motivo eu invento depois", "isso muda tudo", o áudio da meia-noite, a ameaça de delegacia.
+Ganchos: abre na ameaça de delegacia (flash-forward), o relógio piscando sem explicação, "eu jurava que a Rita tava salva", "apagou tudo", "sabe que fui eu, só não consegue provar", "ela me cortou", o relógio gravando, "o motivo eu invento depois", "isso muda tudo", o áudio da meia-noite, a ameaça de delegacia.
