@@ -66,6 +66,7 @@ function snap(ws, ons) {
     ws[i - 1].end = Math.min(ws[i - 1].end, ws[i].start);
     maxFix = Math.max(maxFix, Math.abs(delta));
   }
+  for (let j = ws.length - 1; j > 0; j--) if (ws[j].start < ws[j - 1].start) ws[j - 1].start = ws[j - 1].end = ws[j].start; // palavra curta empurrada para depois da seguinte
   for (let j = 1; j < ws.length; j++) console.assert(ws[j].start >= ws[j - 1].start - 1e-6, 'palavras fora de ordem', ws[j].text);
   return maxFix;
 }
@@ -98,8 +99,8 @@ function find(seq, after = 0) {
 }
 const A = Object.fromEntries(audio.map((a) => [a.id, a]));
 const m = {
-  quem: find('quem foi demitida').start,
-  foiRita: find('foi a Rita').start,
+  atras: find('E o Marcelo foi atrás').start,
+  celular: find('celular por celular').start,
   recap: A.recap.from,
   recapAudio: find('me mandou o áudio').start,
   jurou: find('O Marcelo jurou').start,
@@ -109,13 +110,14 @@ const m = {
   justica: find('A gente se vê').start,
   respondeu: find('Ele só respondeu').start,
   n2: A.n2.from,
-  mesa: find('O celular dela').start,
-  conversa: find('Na nossa conversa').start,
-  encaminhado: find('encaminhado').start,
+  recolhendo: find('Ele tá recolhendo').start,
+  apagou: find('E apagou tudo').start,
+  apagada: find('mensagem apagada').start,
   n3: A.n3.from,
-  justa: find('Por justa causa', A.n3.from).start,
-  motivo: find('Motivo').start,
-  vcjurou: find('Você jurou').start,
+  olhou: find('Ele olhou o meu').start,
+  nada: find('Não achou nada').start,
+  sabe: find('Mas ele disse').start,
+  provar: find('Só não consegue provar').start,
   n4: A.n4.from,
   porta: find('Ela abriu a porta').start,
   desculpa: find('Eu comecei').start,

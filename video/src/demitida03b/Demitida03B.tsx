@@ -12,8 +12,8 @@ import {CloseUp, EXPRS, Kind, MARCELO, Msg, Phone, RITA, SceneWrap, Stamp, Swap}
 import {Bedroom, Call, LawOffice} from '../demitida02b/Demitida02B';
 import T from './timeline.json';
 
-/* Demitida por áudio · EP03-B (Modelo Novela): ela recusou os R$ 25 mil; o Marcelo descobre a Rita pelo "Encaminhada",
-   demite ela por justa causa, mas o relógio da Rita gravou a ordem dele. Ele viu o relógio piscando e ameaça com a polícia. */
+/* Demitida por áudio · EP03-B (Modelo Novela): ela recusou os R$ 25 mil; o Marcelo recolhe os celulares, mas a Rita apagou tudo
+   antes. Ele não acha nada, só desconfia. O relógio da Rita gravou a ordem dele; ele viu o relógio piscando e ameaça com a polícia. */
 
 const M = T.marks;
 type P = {start: number};
@@ -21,41 +21,29 @@ const useT = (start: number) => start + useCurrentFrame() / 30;
 const M3 = T.audio.find((a) => a.id === 'm3')!;
 const M4 = T.audio.find((a) => a.id === 'm4')!;
 const dark = (children: React.ReactNode, bg = '#0A0B16') => <AbsoluteFill style={{background: bg}}>{children}</AbsoluteFill>;
-const DANI = {name: 'Dani 💚', sub: 'online', avatar: 'D', color: '#2EC4B6'};
 
 /* ---------- Peças novas ---------- */
 
-/** Crachá da Rita, que ganha o carimbo DESLIGADA. */
-const Badge: React.FC<{t: number; at: number}> = ({t, at}) => (
-  <div style={{position: 'absolute', left: 280, top: 1080, width: 520, height: 330, borderRadius: 26, background: '#F4F1EA', transform: `rotate(-6deg) scale(${1 + t * 0.01})`, boxShadow: '0 30px 90px rgba(0,0,0,0.7)', fontFamily: sans, color: '#1A1A24', padding: 34, boxSizing: 'border-box', filter: 'brightness(0.75)'}}>
-    <div style={{fontSize: 24, letterSpacing: 4, fontWeight: 700, opacity: 0.6}}>RAMOS DISTRIBUIDORA</div>
-    <div style={{display: 'flex', gap: 26, marginTop: 26, alignItems: 'center'}}>
-      <div style={{width: 130, height: 150, borderRadius: 14, background: '#8E7CC3', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 70, fontWeight: 800, color: C.cream}}>R</div>
-      <div>
-        <div style={{fontSize: 46, fontWeight: 800}}>Rita Souza</div>
-        <div style={{fontSize: 30, opacity: 0.7}}>Comercial · 3 anos</div>
-      </div>
-    </div>
-  </div>
-);
-
-/** Documento genérico da empresa (aviso de dispensa). */
-const Aviso: React.FC<{t: number}> = ({t}) => {
-  const hl = ease(t, [M.motivo, M.motivo + 0.5], [0, 1]);
+/** Caixa com os celulares recolhidos da equipe. */
+const PhoneBox: React.FC<{t: number}> = ({t}) => {
+  const frame = useCurrentFrame();
   return (
-    <AbsoluteFill style={{background: '#14121C'}}>
-      <div style={{position: 'absolute', left: 150, top: 190, width: 780, height: 860, background: '#F4F1EA', borderRadius: 6, boxShadow: '0 40px 120px rgba(0,0,0,0.7)', transform: `rotate(2deg) translateY(${ease(t, [M.n3, M.n3 + 0.7], [300, 0])}px) scale(${1 + (t - M.n3) * 0.01})`, padding: 60, boxSizing: 'border-box', fontFamily: sans, color: '#1A1A24'}}>
-        <div style={{fontSize: 24, letterSpacing: 4, opacity: 0.6}}>RAMOS DISTRIBUIDORA LTDA. · RH</div>
-        <div style={{marginTop: 26, fontSize: 48, fontWeight: 800, lineHeight: 1.05}}>AVISO DE DISPENSA<br />POR JUSTA CAUSA</div>
-        <div style={{marginTop: 26, fontSize: 30, opacity: 0.8}}>Colaboradora: Rita Souza<br />Cargo: Assistente Comercial</div>
-        {[0, 1].map((i) => <div key={i} style={{marginTop: 18, height: 12, width: `${88 - i * 18}%`, background: '#C9C3B6', borderRadius: 4}} />)}
-        <div style={{marginTop: 34, padding: '20px 24px', borderLeft: `10px solid ${C.pink}`, background: `rgba(255,79,139,${0.14 * hl})`, fontSize: 32, lineHeight: 1.3, opacity: 0.35 + 0.65 * hl}}>
-          <b>Motivo:</b> divulgação de informação confidencial da empresa.
-        </div>
-        <div style={{marginTop: 60, width: 320, borderTop: '2px solid #1A1A24', fontSize: 24, paddingTop: 8, opacity: 0.7}}>Marcelo · Gerente Comercial</div>
-      </div>
-      <Stamp t={t} at={M.justa} text="JUSTA CAUSA" top={880} color={C.pink} />
-    </AbsoluteFill>
+    <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0, filter: 'brightness(0.8)'}}>
+      <g transform={`translate(540 1250) scale(${1 + t * 0.012}) translate(-540 -1250)`}>
+        {Array.from({length: 7}).map((_, i) => {
+          const shake = t >= M.celular ? Math.sin(frame / 2 + i) * 3 : 0;
+          return (
+            <g key={i} transform={`translate(${300 + i * 72 + shake} ${1010 + (i % 2) * 30}) rotate(${(i - 3) * 6})`}>
+              <rect width={120} height={230} rx={20} fill="#15161F" stroke="#3A3C4A" strokeWidth={6} />
+              <rect x={10} y={16} width={100} height={190} rx={10} fill={i === 3 ? '#2A3350' : '#1E2030'} />
+            </g>
+          );
+        })}
+        <path d="M 250 1150 L 830 1150 L 790 1420 L 290 1420 Z" fill="#8A6A44" />
+        <path d="M 250 1150 L 830 1150 L 800 1190 L 280 1190 Z" fill="#6E5234" />
+        <text x={540} y={1320} textAnchor="middle" fontFamily="Poppins" fontWeight={800} fontSize={40} fill="#3A2A18">CELULARES · COMERCIAL</text>
+      </g>
+    </svg>
   );
 };
 
@@ -118,13 +106,12 @@ const Hook: React.FC<P> = ({start}) => {
   const {fps} = useVideoConfig();
   const lines = [
     {t: 'EU RECUSEI.', at: 0, hi: true},
-    {t: 'E QUEM FOI DEMITIDA', at: M.quem},
-    {t: 'FOI A RITA.', at: M.foiRita, pink: true},
+    {t: 'E ELE FOI ATRÁS', at: M.atras},
+    {t: 'DE QUEM ME AJUDOU.', at: M.celular - 0.9, pink: true},
   ];
   return (
     <AbsoluteFill style={{background: '#07070F'}}>
-      <Badge t={t} at={M.foiRita + 0.3} />
-      <Stamp t={t} at={M.foiRita + 0.3} text="DESLIGADA" top={1180} color={C.pink} />
+      <PhoneBox t={t} />
       <div style={{position: 'absolute', left: SAFE.left - 40, width: SAFE.right - SAFE.left + 80, top: SAFE.top + 40, textAlign: 'center', fontFamily: sans, fontWeight: 800, fontSize: 86, lineHeight: 1.1, color: C.cream, letterSpacing: -2}}>
         {lines.map((w, i) => {
           const s = spring({frame: frame - f(w.at) + 6, fps, config: {damping: 14, stiffness: 260}});
@@ -187,37 +174,38 @@ const AberturaB: React.FC<P> = ({start}) => {
   );
 };
 
-const Print: React.FC<P> = ({start}) => {
+const Apagou: React.FC<P> = ({start}) => {
   const t = useT(start);
-  const pedido: Msg[] = [
+  // a Rita apaga para todos: do lado da Dani, cada balão vira "mensagem apagada"
+  const msgs: Msg[] = [
+    {from: 'rita', at: -9, old: true, voice: {start: 999, dur: 14}, deletedAt: M.apagou + 0.2},
+    {from: 'rita', text: 'Ele vai saber que fui eu.', at: -9, old: true, deletedAt: M.apagou + 0.6},
     {from: 'me', text: 'Ninguém vai saber. Eu juro 🤞', at: -9, old: true},
-    {from: 'rita', text: '📸 Print', at: M.n2 + 1.2, bomb: true},
+    {from: 'rita', text: 'Ele tá recolhendo os celulares.', at: M.recolhendo - 0.1, bomb: true, deletedAt: M.apagou + 1.0},
   ];
-  // o print: a conversa vista do celular da Rita (a Rita é "eu" ali), na mesa do Marcelo
-  const shot: Msg[] = [
-    {from: 'rita', text: 'Rita, você ainda tem o áudio? Preciso dele 🙏', at: -9, old: true},
-    {from: 'me', at: -1, voice: {start: 999, dur: 14}, fwd: true, hi: t >= M.encaminhado},
-    {from: 'me', text: 'Ele vai saber que fui eu.', at: -1},
-  ];
-  const desk = (
-    <AbsoluteFill style={{background: 'repeating-linear-gradient(8deg, #5A3E2A 0 40px, #553A27 40px 80px)'}}>
-      <AbsoluteFill style={{transform: `scale(${0.92 + (t - M.mesa) * 0.012}) rotate(4deg)`, filter: `brightness(${t >= M.encaminhado ? 0.85 : 1})`}}>
-        <Phone t={t} {...DANI} msgs={shot} time="13:58" tilt={0} />
-      </AbsoluteFill>
-      <div style={{position: 'absolute', left: 0, right: 0, top: 120, textAlign: 'center', fontFamily: sans, fontWeight: 700, fontSize: 34, color: C.cream, opacity: 0.8}}>celular da Rita · mesa do Marcelo</div>
-      {t >= M.encaminhado && <AbsoluteFill style={{background: 'rgba(255,79,139,0.12)'}} />}
+  return (
+    <AbsoluteFill>
+      {dark(<Phone t={t} {...RITA} sub={t >= M.apagada ? 'visto por último às 14:03' : 'online'} msgs={msgs} time="14:02" />)}
+      <Stamp t={t} at={M.apagada} text="APAGOU TUDO" top={1320} color={C.pink} />
     </AbsoluteFill>
   );
-  return <Swap t={t} at={M.mesa - 0.1} kind="zoom" a={dark(<Phone t={t} {...RITA} msgs={pedido} time="14:00" />)} b={desk} />;
 };
 
-const JustaCausa: React.FC<P> = ({start}) => {
+const Revista: React.FC<P> = ({start}) => {
   const t = useT(start);
   const msgs: Msg[] = [
+    {from: 'rita', text: 'x', at: -9, old: true, deletedAt: -9},
     {from: 'me', text: 'Ninguém vai saber. Eu juro 🤞', at: -9, old: true},
-    {from: 'rita', text: 'Você jurou.', at: M.vcjurou - 0.1, bomb: true, big: true},
+    {from: 'rita', text: 'Ele olhou o meu celular na minha frente.', at: M.olhou - 0.1, bomb: true},
+    {from: 'rita', text: 'Não achou nada.', at: M.nada - 0.1, bomb: true},
   ];
-  return <Swap t={t} at={M.vcjurou - 0.4} kind="whip" a={<Aviso t={t} />} b={dark(<Phone t={t} {...RITA} sub="visto por último às 15:04" msgs={msgs} time="15:04" />)} />;
+  const marcelo = (
+    <CloseUp who="marcelo" id="marcelo-sabe" expr={EXPRS.serious} look={{x: 0.3, y: 0}} light="#5A1A24" zoom={1 + (t - M.sabe) * 0.04}>
+      <AbsoluteFill style={{background: 'radial-gradient(circle at 50% 40%, rgba(0,0,0,0) 30%, rgba(60,0,10,0.6) 85%)'}} />
+      <Stamp t={t} at={M.provar} text="SEM PROVA" top={250} color={C.pink} />
+    </CloseUp>
+  );
+  return <Swap t={t} at={M.sabe - 0.1} kind="zoom" a={dark(<Phone t={t} {...RITA} msgs={msgs} time="16:00" />)} b={marcelo} />;
 };
 
 const Porta: React.FC<P> = ({start}) => {
@@ -299,8 +287,8 @@ const SCENES: {C: React.FC<P>; start: number; end: number; kind: Kind}[] = [
   {C: Hook, start: 0, end: M.recap, kind: 'zoom'},
   {C: Recap, start: M.recap, end: M.n1, kind: 'zoom'},
   {C: AberturaB, start: M.n1, end: M.n2, kind: 'whip'},
-  {C: Print, start: M.n2, end: M.n3, kind: 'whip'},
-  {C: JustaCausa, start: M.n3, end: M.n4, kind: 'up'},
+  {C: Apagou, start: M.n2, end: M.n3, kind: 'whip'},
+  {C: Revista, start: M.n3, end: M.n4, kind: 'up'},
   {C: Porta, start: M.n4, end: M.n5, kind: 'whip'},
   {C: Relogio, start: M.n5, end: M.m3, kind: 'zoom'},
   {C: Gravacao, start: M.m3, end: M.n6, kind: 'whip'},
@@ -310,8 +298,8 @@ const SCENES: {C: React.FC<P>; start: number; end: number; kind: Kind}[] = [
 ];
 const TR_F = 9;
 
-const GLITCH = [M.recap, M.n1, M.encaminhado, M.vcjurou, M.cortou, M.m3, M.inventa, M.m4, M.delegacia];
-const FLASH = [M.foiRita, M.justa, M.relogio, M.muda, M.sexta + 0.6];
+const GLITCH = [M.recap, M.n1, M.apagou, M.sabe, M.cortou, M.m3, M.inventa, M.m4, M.delegacia];
+const FLASH = [M.celular, M.apagada, M.relogio, M.muda, M.sexta + 0.6];
 const Hits: React.FC = () => {
   const frame = useCurrentFrame();
   const g = GLITCH.some((s) => frame >= f(s) && frame < f(s) + 6);
@@ -371,15 +359,16 @@ export const Demitida03B: React.FC = () => {
         <Audio src={staticFile('sfx/trilha.mp3')} volume={(fr) => lin(fr, [0, 6, f(M.cT - M.dilema) + 50, f(M.cT - M.dilema) + 65], [0.18, 0.18, 0.18, 0])} />
       </Sequence>
       <Sfx at={0} src="impacto" vol={0.8} />
-      <Sfx at={M.foiRita + 0.3} src="impacto" vol={0.7} />
+      <Sfx at={M.celular} src="impacto" vol={0.7} />
       <Sfx at={M.recap} src="puxao" vol={0.5} />
       <Sfx at={M.ofereceu + 0.8} src="impacto" vol={0.5} />
       <Sfx at={M.justica - 0.55} src="impacto" vol={0.7} />
-      <Sfx at={M.n2 + 1.2} src="msg_recebida" vol={0.8} />
-      <Sfx at={M.encaminhado} src="glitch" vol={0.5} />
-      <Sfx at={M.n3} src="papel" vol={0.7} />
-      <Sfx at={M.justa} src="impacto" vol={0.8} />
-      <Sfx at={M.vcjurou - 0.1} src="msg_recebida" vol={0.9} />
+      <Sfx at={M.recolhendo - 0.1} src="msg_recebida" vol={0.8} />
+      <Sfx at={M.apagou + 0.2} src="glitch" vol={0.5} />
+      <Sfx at={M.apagada} src="impacto" vol={0.7} />
+      <Sfx at={M.olhou - 0.1} src="msg_recebida" vol={0.8} />
+      <Sfx at={M.nada - 0.1} src="msg_recebida" vol={0.8} />
+      <Sfx at={M.provar} src="impacto" vol={0.8} />
       <Sfx at={M.n4 + 0.3} src="batida" vol={0.6} />
       <Sfx at={M.porta - 0.2} src="portao" vol={0.35} />
       <Sfx at={M.cortou} src="impacto" vol={0.6} />

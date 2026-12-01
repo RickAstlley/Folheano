@@ -102,7 +102,7 @@ export const CloseUp: React.FC<{who: Who; expr: Expr; look?: {x: number; y: numb
   );
 };
 
-export type Msg = {from: 'me' | 'rita' | 'marcelo' | 'sys'; text?: string; at: number; voice?: {start: number; dur: number}; deletedAt?: number; old?: boolean; big?: boolean; hi?: boolean; sender?: string; bomb?: boolean; fwd?: boolean};
+export type Msg = {from: 'me' | 'rita' | 'marcelo' | 'sys'; text?: string; at: number; voice?: {start: number; dur: number}; deletedAt?: number; old?: boolean; big?: boolean; hi?: boolean; sender?: string; bomb?: boolean};
 
 export const VoiceNote: React.FC<{v: {start: number; dur: number}; t: number; label?: number}> = ({v, t, label}) => {
   const frame = useCurrentFrame();
@@ -173,7 +173,6 @@ export const Phone: React.FC<{t: number; name: string; sub: string; avatar: stri
             <div key={i} style={{display: 'flex', justifyContent: mine ? 'flex-end' : 'flex-start', margin: '9px 26px', transform: `scale(${0.7 + 0.3 * pp})`, transformOrigin: mine ? '100% 100%' : '0% 50%', opacity: m.old && !m.hi ? 0.75 : 1}}>
               <div style={{maxWidth: 640, padding: '14px 26px 10px', borderRadius: 36, borderBottomRightRadius: mine ? 10 : 36, borderBottomLeftRadius: mine ? 36 : 10, background: del ? 'rgba(249,237,206,0.12)' : mine ? C.teal : '#F9EDCE', color: del ? 'rgba(249,237,206,0.6)' : C.navy, fontFamily: sans, fontStyle: del ? 'italic' : 'normal', fontWeight: 500, fontSize: m.big ? 110 : 42, lineHeight: 1.18, boxShadow: m.hi ? `0 0 0 5px ${C.yellow}` : m.bomb ? `0 0 0 5px ${C.pink}` : '0 6px 18px rgba(0,0,0,0.3)'}}>
                 {m.sender && !del && <div style={{fontSize: 28, fontWeight: 700, color: m.from === 'rita' ? '#6A4AA8' : '#2A5A9A'}}>{m.sender}</div>}
-                {m.fwd && <div style={{fontSize: 30, fontStyle: 'italic', fontWeight: 700, color: C.pink}}>↪ Encaminhada</div>}
                 {m.voice ? <VoiceNote v={m.voice} t={t} label={m.voice.dur > 11 ? 14 : undefined} /> : del ? '🚫 Esta mensagem foi apagada' : m.text}
                 <div style={{fontSize: 24, opacity: 0.6, textAlign: 'right'}}>{m.old ? '18:40' : time ?? clock(m.at)}{mine && <span style={{color: '#2F7DD1', fontWeight: 700}}>{'  ✓✓'}</span>}</div>
               </div>
