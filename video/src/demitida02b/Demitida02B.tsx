@@ -63,7 +63,7 @@ const RHRoom: React.FC<{t: number}> = ({t}) => {
 };
 
 /** Escritório da advogada: estante, placa, ela em pé gesticulando, a Dani sentada. */
-const LawOffice: React.FC<{t: number}> = ({t}) => {
+export const LawOffice: React.FC<{t: number}> = ({t}) => {
   const frame = useCurrentFrame();
   const talk = Math.sin(frame / 8) * 30;
   return (
@@ -93,7 +93,7 @@ const LawOffice: React.FC<{t: number}> = ({t}) => {
 };
 
 /** Quarto de noite: ela sentada na cama, só a luz do celular. */
-const Bedroom: React.FC<{t: number}> = ({t}) => {
+export const Bedroom: React.FC<{t: number}> = ({t}) => {
   const frame = useCurrentFrame();
   return (
     <AbsoluteFill style={{background: '#0E1220'}}>
@@ -117,7 +117,7 @@ const Bedroom: React.FC<{t: number}> = ({t}) => {
 };
 
 /** Tela de ligação do advogado da empresa. */
-const Call: React.FC<{t: number}> = ({t}) => {
+export const Call: React.FC<{t: number}> = ({t}) => {
   const frame = useCurrentFrame();
   const sec = Math.max(0, Math.floor(t - M.n7));
   const ring = t < M.n7 + 0.8;

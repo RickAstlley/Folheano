@@ -22,6 +22,8 @@ import {Demitida01} from './demitida01/Demitida01';
 import demitida01Tl from './demitida01/timeline.json';
 import {Demitida02B} from './demitida02b/Demitida02B';
 import demitida02bTl from './demitida02b/timeline.json';
+import {Demitida03B} from './demitida03b/Demitida03B';
+import demitida03bTl from './demitida03b/timeline.json';
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -43,6 +45,7 @@ export const RemotionRoot: React.FC = () => (
   <Composition id="DEMISSAO-EP01" component={Demissao01} durationInFrames={demissao01Tl.durationInFrames} fps={30} width={1080} height={1920} />
   <Composition id="DEMITIDA-EP01" component={Demitida01} durationInFrames={demitida01Tl.durationInFrames} fps={30} width={1080} height={1920} />
   <Composition id="DEMITIDA-EP02-B" component={Demitida02B} durationInFrames={demitida02bTl.durationInFrames} fps={30} width={1080} height={1920} />
+  <Composition id="DEMITIDA-EP03-B" component={Demitida03B} durationInFrames={demitida03bTl.durationInFrames} fps={30} width={1080} height={1920} />
   <Composition id="FALTAM-EP01" component={Faltam01} durationInFrames={faltam01Tl.durationInFrames} fps={30} width={1080} height={1920} />
   </>
 );
