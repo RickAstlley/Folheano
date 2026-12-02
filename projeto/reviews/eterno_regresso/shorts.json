@@ -1,92 +1,92 @@
 [
  {
   "id": "01",
-  "a": 2,
-  "b": 38,
+  "a": 7,
+  "b": 43,
   "hook": "ELE MORRE E ACORDA NO MESMO DIA",
   "nome": "O dia que não acaba",
-  "t0": 22.21,
-  "t1": 136.44
+  "t0": 29.84,
+  "t1": 144.08
  },
  {
   "id": "02",
-  "a": 41,
-  "b": 88,
+  "a": 46,
+  "b": 93,
   "hook": "17 MORTES... E UM GAROTO DE 12 ANOS O HUMILHOU",
   "nome": "17ª morte",
-  "t0": 149.73,
-  "t1": 322.66
+  "t0": 157.37,
+  "t1": 330.29
  },
  {
   "id": "03",
-  "a": 107,
-  "b": 132,
+  "a": 112,
+  "b": 137,
   "hook": "UM AMULETO FAZ O DIA SE REPETIR?",
   "nome": "O amuleto",
-  "t0": 394.4,
-  "t1": 484.57
+  "t0": 402.03,
+  "t1": 492.21
  },
  {
   "id": "04",
-  "a": 141,
-  "b": 171,
+  "a": 146,
+  "b": 176,
   "hook": "124 DIAS TREINANDO UMA ÚNICA ESTOCADA",
   "nome": "124 dias",
-  "t0": 514.56,
-  "t1": 628.26
+  "t0": 522.19,
+  "t1": 635.89
  },
  {
   "id": "05",
-  "a": 173,
-  "b": 214,
+  "a": 178,
+  "b": 219,
   "hook": "OS MORTOS NÃO TÊM UM AMANHÃ",
   "nome": "Os mortos não têm amanhã",
-  "t0": 634.51,
-  "t1": 764.59
+  "t0": 642.15,
+  "t1": 772.22
  },
  {
   "id": "06",
-  "a": 216,
-  "b": 238,
+  "a": 221,
+  "b": 243,
   "hook": "QUER MATAR MEU COMANDANTE? PEDE PERMISSÃO",
   "nome": "O machado do Rem",
-  "t0": 770.42,
-  "t1": 851.78
+  "t0": 778.05,
+  "t1": 859.41
  },
  {
   "id": "07",
-  "a": 240,
-  "b": 282,
+  "a": 245,
+  "b": 287,
   "hook": "A PRIMEIRA PESSOA QUE NÃO RIU DO SONHO DELE",
   "nome": "Krang",
-  "t0": 856.43,
-  "t1": 1003.96
+  "t0": 864.06,
+  "t1": 1011.6
  },
  {
   "id": "08",
-  "a": 326,
-  "b": 358,
+  "a": 331,
+  "b": 363,
   "hook": "COMO SENTIR UM ASSASSINO SEM VER",
   "nome": "Olhos na nuca",
-  "t0": 1134.8,
-  "t1": 1236.77
+  "t0": 1142.44,
+  "t1": 1244.4
  },
  {
   "id": "09",
-  "a": 360,
-  "b": 381,
+  "a": 365,
+  "b": 386,
   "hook": "ELE OUVIU O ASSASSINO ANTES DA LÂMINA",
   "nome": "A morte sem rosto",
-  "t0": 1243.02,
-  "t1": 1298.04
+  "t0": 1250.65,
+  "t1": 1305.68
  },
  {
   "id": "10",
-  "a": 408,
-  "b": 448,
+  "a": 413,
+  "b": 453,
   "hook": "O LÍDER DO ESQUADRÃO DE SOBRAS",
   "nome": "Esquadrão de sobras",
-  "t0": 1374.02,
-  "t1": 1527.76
+  "t0": 1381.65,
+  "t1": 1535.39
  }
 ]

@@ -31,10 +31,18 @@ class Strip:
             w, h = Image.open(f).size; h = round(h * 800 / w)
             self.off.append(y); self.hs.append(h); y += h
         self.H = y; self.cache = {}
+        cj = os.path.join(D, 'crops', cap + '.json')
+        self.wm = json.load(open(cj)).get('wmrect', []) if os.path.exists(cj) else []
     def page(self, i):
         if i not in self.cache:
             im = cv2.imread(self.files[i])
             if im.shape[1] != 800: im = cv2.resize(im, (800, round(im.shape[0] * 800 / im.shape[1])), interpolation=cv2.INTER_AREA)
+            o = self.off[i]
+            for x0, y0, x1, y1 in self.wm:                      # tira a marca do scan
+                if y1 > o and y0 < o + im.shape[0]:
+                    a, b = max(0, y0 - o - 8), min(im.shape[0], y1 - o + 8)
+                    m = np.zeros((b - a, 800), np.uint8); m[max(0, y0 - o) - a:min(im.shape[0], y1 - o) - a, x0:x1] = 255
+                    im[a:b] = cv2.inpaint(im[a:b], m, 6, cv2.INPAINT_TELEA)
             self.cache[i] = im
             if len(self.cache) > 8: self.cache.pop(next(iter(self.cache)))
         return self.cache[i]
@@ -51,11 +59,13 @@ class Strip:
 STRIPS = {}
 def strip(cap):
     if cap not in STRIPS:
-        STRIPS.clear(); STRIPS[cap] = Strip(cap)
+        if len(STRIPS) > 2: STRIPS.pop(next(iter(STRIPS)))
+        STRIPS[cap] = Strip(cap)
     return STRIPS[cap]
 
 # ---------- apresentador (PNG com alfa)
-HOST = [cv2.imread(f, cv2.IMREAD_UNCHANGED) for f in sorted(glob.glob(os.path.join(D, 'host', '*.png')))]
+HOST = []  # apresentador fora do vídeo
+_HOST_OFF = [cv2.imread(f, cv2.IMREAD_UNCHANGED) for f in sorted(glob.glob(os.path.join(D, 'host', '*.png')))]
 _hc = {}
 def host_img(i, h):
     k = (i, h)
@@ -129,85 +139,118 @@ for l in LINES: l['blocks'] = cap_blocks(l)
 
 def ease(x): x = min(1, max(0, x)); return x * x * (3 - 2 * x)
 
-def camera(t):
-    """Retorna (linha atual, cy, zoom, cap) com transição suave entre planos."""
-    i = max(0, np.searchsorted(STARTS, t, 'right') - 1); l = LINES[i]
-    p = LINES[i - 1] if i > 0 else l
-    u = (t - l['start']) / max(0.01, l['end'] - l['start'])
-    z = l.get('z', 1.0) * (1 + 0.035 * ease(u))
-    cy = l['y']
-    if p['cap'] == l['cap'] and p['y'] != l['y'] and abs(p['y'] - l['y']) < 2600:
-        k = ease((t - l['start']) / 0.45); cy = p['y'] + (l['y'] - p['y']) * k
-    return i, l, cy, z
+def view_of(l, t, vh0, aspect):
+    """Plano de uma fala: (cap, cy, vh, vw). Mostra o painel com desenho; se for alto, desce por ele."""
+    u = ease((t - l['start']) / max(0.01, l['end'] - l['start']))
+    cap = l.get('vcap', l['cap'])
+    if 'pan' in l:
+        y0, y1 = l['pan']; ph = y1 - y0
+        if ph <= vh0:
+            z = min(1.45, max(1.0, vh0 / ph * 0.97)); cy = (y0 + y1) / 2
+        else:
+            z = 1.0; cy = y0 + vh0 / 2 + (ph - vh0) * u
+    else:
+        z = l.get('z', 1.0); cy = l['y'] + vh0 * 0.2
+    z *= 1 + 0.045 * u
+    vh = vh0 / z
+    return cap, cy, vh, vh / aspect
+
+def grab(l, t, vh0, aspect, W, H):
+    cap, cy, vh, vw = view_of(l, t, vh0, aspect)
+    v = strip(cap).view(cy, vh, min(800, vw), l.get('x', 400))
+    return cv2.resize(v, (W, H), interpolation=cv2.INTER_LINEAR), (cap, cy, vh, vw)
+
+def current(t):
+    i = max(0, np.searchsorted(STARTS, t, 'right') - 1)
+    return i, LINES[i]
+
+def bubble_img(l, maxw, maxh):
+    x0, y0, x1, y1 = l['bub']; cap = l.get('vcap', l['cap'])
+    key = ('bub', l['id'], maxw)
+    if key in _tc: return _tc[key]
+    v = strip(cap).view((y0 + y1) / 2, y1 - y0, x1 - x0, (x0 + x1) / 2)
+    sc = min(maxw / v.shape[1], maxh / v.shape[0], 1.6)
+    v = cv2.resize(v, (max(2, int(v.shape[1] * sc)), max(2, int(v.shape[0] * sc))), interpolation=cv2.INTER_CUBIC)
+    v = cv2.copyMakeBorder(v, 5, 5, 5, 5, cv2.BORDER_CONSTANT, value=(20, 20, 20))
+    _tc[key] = v; return v
+
+def paste_bubble(fr, l, t, cx, y, maxw, maxh, vis):
+    """Balão recortado entra com um 'pop' no topo, se ele não estiver visível no plano."""
+    if 'bub' not in l: return 0
+    cap, cy, vh, vw = vis
+    x0, y0, x1, y1 = l['bub']
+    if cap == l.get('vcap', l['cap']) and y0 > cy - vh / 2 and y1 < cy + vh / 2: return 0
+    b = bubble_img(l, maxw, maxh); lt = t - l['start']
+    k = Easing(min(1, lt / 0.22)); s = 0.8 + 0.2 * k
+    bb = cv2.resize(b, None, fx=s, fy=s) if s < 0.999 else b
+    h, w = bb.shape[:2]; X = cx - w // 2; Y = y + (b.shape[0] - h) // 2
+    X0, Y0 = max(0, X), max(0, Y); X1, Y1 = min(fr.shape[1], X + w), min(fr.shape[0], Y + h)
+    if X1 > X0 and Y1 > Y0:
+        sh = fr[Y0 + 10:Y1 + 10, X0 + 10:X1 + 10]
+        if sh.size: fr[Y0 + 10:Y1 + 10, X0 + 10:X1 + 10] = (sh * 0.45).astype(np.uint8)
+        al = min(1, lt / 0.12)
+        roi = fr[Y0:Y1, X0:X1].astype(np.float32)
+        fr[Y0:Y1, X0:X1] = (roi * (1 - al) + bb[Y0 - Y:Y1 - Y, X0 - X:X1 - X] * al).astype(np.uint8)
+    return b.shape[0]
+
+def Easing(x): return 1 - (1 - x) ** 3
 
 STARTS = np.array([l['start'] for l in LINES])
 SHORT = None  # (t0, t1, gancho) quando renderiza um corte vertical
 
-def frame_yt(t):
-    W, H = 1920, 1080
-    i, l, cy, z = camera(t); S = strip(l['cap'])
-    WW = 900; vh = H / (WW / 800) / z; vw = 800 / z
-    view = S.view(cy + vh * 0.2, vh, vw, l.get('x', 400))
-    win = cv2.resize(view, (WW, H), interpolation=cv2.INTER_LINEAR)
-    bg = cv2.resize(cv2.resize(view[view.shape[0] // 4: view.shape[0] * 3 // 4], (32, 18), interpolation=cv2.INTER_AREA), (W, H), interpolation=cv2.INTER_CUBIC)
-    fr = (bg.astype(np.float32) * 0.33).astype(np.uint8)
-    host_big = l['who'] == 'H'
-    X0 = (W - WW) // 2
-    if host_big: win = (win.astype(np.float32) * 0.55).astype(np.uint8)
+def scene(t, W, H, vh0, aspect):
+    """Imagem do plano atual, com troca suave (0,25 s) quando o plano muda."""
+    i, l = current(t)
+    img, vis = grab(l, t, vh0, aspect, W, H)
     lt = t - l['start']
-    if l.get('fl') and lt < 0.2: win = cv2.addWeighted(win, 1 - (0.2 - lt) * 3.5, np.full_like(win, 255), (0.2 - lt) * 3.5, 0)
+    if i > 0 and lt < 0.25:
+        p = LINES[i - 1]
+        if ('pan' in p and 'pan' in l and p['pan'] != l['pan']) or p.get('vcap', p['cap']) != l.get('vcap', l['cap']):
+            prev, _ = grab(p, min(t, p['end']), vh0, aspect, W, H)
+            img = cv2.addWeighted(prev, 1 - lt / 0.25, img, lt / 0.25, 0)
+    if l.get('fl') and lt < 0.2: img = cv2.addWeighted(img, 1 - (0.2 - lt) * 3.5, np.full_like(img, 255), (0.2 - lt) * 3.5, 0)
+    return i, l, img, vis, lt
+
+def draw_title(fr, l, lt, cx, y, maxw, sz):
+    if not l.get('title') or lt >= 3.2: return
+    k = min(1, lt / 0.25) * min(1, (3.2 - lt) / 0.3)
+    rgb, a = text_rgba([(l['title'], YEL if not l.get('tc') else tuple(l['tc']))], sz, 9, maxw)
+    s = 1.25 - 0.25 * ease(lt / 0.25)
+    if s != 1: rgb, a = cv2.resize(rgb, None, fx=s, fy=s), cv2.resize(a, None, fx=s, fy=s)[..., None]
+    blend(fr, rgb, a, cx - rgb.shape[1] // 2, y, k)
+
+def frame_yt(t):
+    W, H = 1920, 1080; WW = 900; X0 = (W - WW) // 2
+    i, l, win, vis, lt = scene(t, WW, H, H * 800 / WW, H / WW)
+    bg = cv2.resize(cv2.resize(win[H // 4: H * 3 // 4], (32, 18), interpolation=cv2.INTER_AREA), (W, H), interpolation=cv2.INTER_CUBIC)
+    fr = (bg.astype(np.float32) * 0.33).astype(np.uint8)
     sh = int(math.sin(t * 80) * 10 * (1 - lt / 0.5)) if l.get('sh') and lt < 0.5 else 0
     fr[:, X0 + sh:X0 + sh + WW] = win
     cv2.line(fr, (X0 - 3, 0), (X0 - 3, H), (60, 201, 255), 5); cv2.line(fr, (X0 + WW + 2, 0), (X0 + WW + 2, H), (60, 201, 255), 5)
-    # apresentador: só na abertura, viradas de capítulo, fim (H) e nos momentos de zoeira (zo)
-    if host_big or l.get('zo'):
-        dur = l['end'] - l['start'] + 0.3
-        k = ease(lt / 0.25) * ease((dur - lt) / 0.25)
-        br = 1 + 0.012 * math.sin(t * 1.7)
-        hh = int((900 if host_big else 560) * br)
-        rgb, a = host_img(l['pose'], hh)
-        hx = (W // 2 - rgb.shape[1] // 2) if host_big else (W - rgb.shape[1] + 80 + int((1 - k) * 500))
-        blend(fr, rgb, a, hx, H - hh + 40, k if host_big else 1.0)
-    # título grande
-    if l.get('title') and lt < 3.2:
-        k = min(1, lt / 0.25) * min(1, (3.2 - lt) / 0.3)
-        rgb, a = text_rgba([(l['title'], YEL if not l.get('tc') else tuple(l['tc']))], 92, 9, WW - 40)
-        s = 1.25 - 0.25 * ease(lt / 0.25)
-        if s != 1: rgb, a = cv2.resize(rgb, None, fx=s, fy=s), cv2.resize(a, None, fx=s, fy=s)[..., None]
-        blend(fr, rgb, a, X0 + WW // 2 - rgb.shape[1] // 2, 70, k)
-    draw_caption(fr, t, l, X0 + WW // 2, 905, 1500, 66)
+    bh = paste_bubble(fr, l, t, W // 2, 34, 1040, 360, vis)
+    draw_title(fr, l, lt, W // 2, 70 + (bh + 10 if bh else 0), WW + 200, 92)
+    draw_caption(fr, t, l, W // 2, 925, 1500, 64)
     cv2.rectangle(fr, (0, 0), (int(W * t / TL['total']), 8), (60, 201, 255), -1)
     return fr
 
 def frame_short(t):
     W, H = 1080, 1920
-    i, l, cy, z = camera(t); S = strip(l['cap'])
-    vh = H / (W / 800) / z; vw = 800 / z
-    view = S.view(cy + vh * 0.22, vh, vw, l.get('x', 400))
-    fr = cv2.resize(view, (W, H), interpolation=cv2.INTER_LINEAR)
-    lt = t - l['start']
-    if l.get('fl') and lt < 0.2: fr = cv2.addWeighted(fr, 1 - (0.2 - lt) * 3.5, np.full_like(fr, 255), (0.2 - lt) * 3.5, 0)
-    if l['who'] == 'H':
-        fr = (fr.astype(np.float32) * 0.5).astype(np.uint8)
-        rgb, a = host_img(l['pose'], 1000); blend(fr, rgb, a, W // 2 - rgb.shape[1] // 2, H - 1000)
-    elif l.get('zo'):
-        dur = l['end'] - l['start'] + 0.3
-        k = ease(lt / 0.25) * ease((dur - lt) / 0.25)
-        rgb, a = host_img(l['pose'], 520); blend(fr, rgb, a, W - rgb.shape[1] + 120 + int((1 - k) * 500), H - 520)
+    i, l, fr, vis, lt = scene(t, W, H, H * 800 / W, H / W)
+    if l.get('sh') and lt < 0.5:
+        d = int(math.sin(t * 80) * 12 * (1 - lt / 0.5)); fr = np.roll(fr, d, 1)
     ht = t - SHORT[0] if SHORT else 99
+    bh = paste_bubble(fr, l, t, W // 2, 330 if (SHORT and ht < 3.4) else 140, 1000, 460, vis)
     if SHORT and ht < 3.4:
         k = min(1, ht / 0.2) * min(1, (3.4 - ht) / 0.3)
         rgb, a = text_rgba([(SHORT[2], YEL)], 92, 10, 980)
-        blend(fr, rgb, a, W // 2 - rgb.shape[1] // 2, 150, k)
-    elif l.get('title') and lt < 3.2:
-        k = min(1, lt / 0.25) * min(1, (3.2 - lt) / 0.3)
-        rgb, a = text_rgba([(l['title'], YEL if not l.get('tc') else tuple(l['tc']))], 110, 10, 1000)
-        blend(fr, rgb, a, W // 2 - rgb.shape[1] // 2, 170, k)
-    draw_caption(fr, t, l, W // 2, 1060, 960, 70)
+        blend(fr, rgb, a, W // 2 - rgb.shape[1] // 2, 120, k)
+    else:
+        draw_title(fr, l, lt, W // 2, 170 + (bh + 10 if bh else 0), 1000, 104)
+    draw_caption(fr, t, l, W // 2, 1180, 960, 70)
     if SHORT and SHORT[1] - t < 3.0:
         k = min(1, (3.0 - (SHORT[1] - t)) / 0.3)
         prgb, pa = pill('SEGUE A PÁGINA · VÍDEO COMPLETO NO CANAL', YEL, 44)
-        blend(fr, prgb, pa, W // 2 - prgb.shape[1] // 2, 260, k)
+        blend(fr, prgb, pa, W // 2 - prgb.shape[1] // 2, 1700, k)
     return fr
 
 def draw_caption(fr, t, l, cx, cy, maxw, sz):
@@ -222,10 +265,7 @@ def draw_caption(fr, t, l, cx, cy, maxw, sz):
         parts.append((w[0].upper(), YEL if w[1] - 0.03 <= t < nxt else WHITE))
     rgb, a = text_rgba(parts, sz, 7, maxw)
     blend(fr, rgb, a, cx - rgb.shape[1] // 2, cy - rgb.shape[0] // 2)
-    name, col = SPK.get(l['who'], SPK['X'])
-    if l.get('name'): name = l['name']
-    prgb, pa = pill(name, col, 30)
-    blend(fr, prgb, pa, cx - prgb.shape[1] // 2, cy - rgb.shape[0] // 2 - pa.shape[0] - 6)
+
 
 if __name__ == '__main__':
     mode, out = sys.argv[1], sys.argv[2]

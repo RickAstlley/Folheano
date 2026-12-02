@@ -1,6 +1,6 @@
 # Cap. 0 — prólogo: a primeira morte e o dia que se repete
-133000 | H | [misterioso, acolhedor] E aí, leitor. Senta aqui comigo. Hoje eu abri um livro sobre um homem que morre... e acorda no mesmo dia. De novo. E de novo. E de novo. | t=CAVALEIRO EM ETERNA REGRESSÃO
-142900 | H | [animado] São os dez primeiros capítulos de Cavaleiro em Eterna Regressão, contados pelo próprio protagonista. Cada personagem com a sua voz. Pega o café, que a página já vai virar. | z=1.2
+133000 | H | [misterioso, acolhedor] E aí, leitor. Senta aqui comigo. Hoje eu abri um livro sobre um homem que morre... e acorda no mesmo dia. De novo. E de novo. E de novo. | t=CAVALEIRO EM ETERNA REGRESSÃO;off
+142900 | H | [animado] São os dez primeiros capítulos de Cavaleiro em Eterna Regressão, contados pelo próprio protagonista. Cada personagem com a sua voz. Pega o café, que a página já vai virar. | z=1.2;off
 900 | S | [gritando] Acordem! Acordem, seus vagabundos! | t=CAPÍTULO 0;sh
 4600 | E | [cansado] Todo dia começa assim. Um sino batendo, alguém gritando, e o cheiro de acampamento de guerra.
 7000 | R | [sonolento, irritado] Hã? Tem alguma coisa na minha bota...

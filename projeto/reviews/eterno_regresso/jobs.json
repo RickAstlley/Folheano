@@ -1,5 +1,20 @@
 [
  {
+  "id": "cap-intro_E_0",
+  "voice": "4XmhZ74tBbUVCXIYNMMo",
+  "who": "E",
+  "lines": [
+   "cap-intro_001",
+   "cap-intro_002",
+   "cap-intro_003",
+   "cap-intro_004",
+   "cap-intro_005",
+   "cap-intro_006",
+   "cap-intro_007"
+  ],
+  "text": "[sombrio, lento] Eu já morri mais de cem vezes.\n\n[tenso] No mesmo campo de batalha. No mesmo dia.\n\n[baixo] A mesma lâmina atravessando a minha garganta.\n\n[sussurrando] Tudo por causa de um amuleto...\n\n[amargo] e de um sonho que todo mundo achava ridículo: virar cavaleiro.\n\n[determinado] Então eu morri. E morri de novo. E de novo... até aprender.\n\n[firme] Meu nome é Encrid. E essa é a história de como um soldado sem talento se recusou a desistir."
+ },
+ {
   "id": "all_H_0",
   "voice": "QyWUOLLpCqeUq1ZnuAup",
   "who": "H",

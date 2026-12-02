@@ -6,7 +6,7 @@ SR = 44100
 SFX = '/home/user/Folheano/video/public/sfx/'
 T = json.load(open('timeline.json')); L = T['lines']; total = T['total']
 MUSIC = {'dark': 'music/dark.mp3', 'calm': 'music/calm.mp3', 'battle': 'music/battle.mp3'}
-PLAN = {'cap00': 'dark', 'cap01': 'calm', 'cap02': 'battle', 'cap03': 'dark', 'cap04': 'battle', 'cap05': 'calm',
+PLAN = {'cap-intro': 'battle', 'cap00': 'dark', 'cap01': 'calm', 'cap02': 'battle', 'cap03': 'dark', 'cap04': 'battle', 'cap05': 'calm',
         'cap06': 'dark', 'cap07': 'battle', 'cap08': 'dark', 'cap09': 'calm', 'cap10': 'battle'}
 
 def load(p):

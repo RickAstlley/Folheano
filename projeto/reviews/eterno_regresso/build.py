@@ -45,8 +45,10 @@ def parse():
             opts = {}
             for o in (parts[3].split(';') if len(parts) > 3 and parts[3] else []):
                 k, _, v = o.partition('='); opts[k.strip()] = v.strip() if v else True
+            vcap = None
+            if ':' in y: vcap, y = y.split(':')
             y = prev_y if y == '=' else int(y); prev_y = y
-            lines.append(dict(id=f'{cap}_{n:03d}', cap=cap, y=y, who=who, text=text, **opts))
+            lines.append(dict(id=f'{cap}_{n:03d}', cap=cap, y=y, who=who, text=text, **opts, **({'vcap': vcap} if vcap else {})))
     return lines
 
 def spoken(t): return re.sub(r'\s+', ' ', re.sub(r'\[[^\]]*\]', '', t)).strip()
@@ -172,6 +174,7 @@ if __name__ == '__main__':
     elif cmd == 'timeline':
         t = 0.6; out = []; prev = None; voice = []
         for l in L:
+            if l.get('off'): continue
             p = f"vo/lines/{l['id']}.wav"
             if not os.path.exists(p): print('falta', p); continue
             a = load(p); dur = len(a) / SR

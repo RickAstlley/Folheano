@@ -1,0 +1,8 @@
+# Abertura nova: Encrid por cima de cenas de vários capítulos (y = capNN:y)
+cap03:28400 | E | [sombrio, lento] Eu já morri mais de cem vezes. | t=+100 MORTES;tc=255,80,80;fl
+cap00:20000 | E | [tenso] No mesmo campo de batalha. No mesmo dia. | sh
+cap01:8100 | E | [baixo] A mesma lâmina atravessando a minha garganta.
+cap02:45300 | E | [sussurrando] Tudo por causa de um amuleto...
+cap01:93300 | E | [amargo] e de um sonho que todo mundo achava ridículo: virar cavaleiro.
+cap02:162400 | E | [determinado] Então eu morri. E morri de novo. E de novo... até aprender. | fl
+cap00:142900 | E | [firme] Meu nome é Encrid. E essa é a história de como um soldado sem talento se recusou a desistir. | t=CAVALEIRO EM ETERNA REGRESSÃO
