@@ -1,0 +1,25 @@
+# Cap. 4 — a guerreira inimiga e o machado do Rem
+1700 | H | [narrador] Capítulo quatro. O cavaleiro caiu... mas alguém do outro lado não gostou nada disso. | t=CAPÍTULO 4
+2900 | E | [ofegante] O campo de batalha não para. E alguém vem direto na minha direção.
+4500 | Y | [fria, irritada] Eu investi bastante na criação deste aqui...
+6000 | Y | [desprezo] Não acredito que alguém como você derrotou ele.
+7900 | E | [ofegante] Huff... huff...
+12200 | Y | [fria] Morra. | sh
+14600 | E | [tenso] Rápida. Forte. Muito mais forte que o pervertido.
+20000 | E | [esforço] Eu bloqueio uma, duas... mas cada golpe dela pesa como um martelo.
+29400 | E | [gritando] Huaaah! | sh;fl
+31900 | E | [narrando] E quando eu achei que ia morrer de novo...
+37700 | E | [surpreso] um machado entrou no meio.
+41600 | R | [ameaçador, sorrindo] Se você quer decapitar o nosso comandante de esquadrão, precisa da minha permissão primeiro. | t=REM;zo
+43300 | Y | [confusa] Comandante de esquadrão...? Aquele fracote é o comandante? Não você?
+45200 | Y | [pensando, séria] Um guerreiro nato, criado pra lutar...
+46700 | Y | [pensando] Vou ter que queimar ele com magia... ou perfurar o coração dele num golpe só. Que incômodo.
+47800 | Y | [pensando] Por que alguém assim está num campo de batalha tão insignificante...?
+49600 | Y | [baixo] Pra matar ele...
+50400 | Y | [séria] eu vou ter que arriscar a minha vida.
+54300 | Y | [fria] Essa batalha não vale a pena. | zo
+57800 | E | [aliviado] Ela recua. Simples assim.
+59800 | R | [cuspindo] Covarde.
+66000 | E | [narrando] E a luta continua à nossa volta. O Rem corta tudo que se aproxima. | sh
+75500 | E | [ofegante] Eu luto ao lado dele... e, pela primeira vez em mais de cem dias, eu vejo o sol passar do meio-dia.
+83100 | E | [baixo, incrédulo] Será que... eu vou ver o amanhã?

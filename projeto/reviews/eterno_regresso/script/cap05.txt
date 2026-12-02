@@ -1,0 +1,45 @@
+# Cap. 5 — a fada, o Krang e o primeiro que não riu
+1500 | H | [narrador, curioso] Capítulo cinco. O dia acabou. E o amanhã trouxe gente nova. | t=CAPÍTULO 5
+3200 | E | [surpreso] Uma... fada? | zo
+4900 | O | [arrogante] A qual grupo você pertence?
+6000 | O | [orgulhoso] Ah, eu sou Vengeance, comandante do terceiro pelotão da segunda companhia.
+6900 | W | [fria, elegante] Então a sua companhia ensina você a dizer a sua raça quando encontra um superior?
+9300 | O | [nervoso] M-minhas desculpas.
+11100 | E | [pensando] Superior...
+12000 | E | [pensando] Então essa é a nova comandante da quarta companhia.
+13000 | E | [formal] Sou Encrid, comandante do quarto esquadrão, do quarto pelotão da quarta companhia. | t=ENCRID
+14700 | W | [calma] Ouvi dizer que você está liderando bem os seus membros problemáticos.
+16500 | W | [fria] Espero ansiosamente pelas suas contribuições.
+17300 | E | [confuso] O quê...? Ela veio aqui só pra dizer isso?
+20600 | W | [séria] E você? Qual é o seu nome?
+22600 | G | [enrolando] Ah... hum... err...
+23900 | G | [inventando] Krang? Sim, é Krang. | t=KRANG;zo
+24600 | E | [pensando] Ele acabou de inventar isso...? | zo
+24800 | O | [irritado] A sua atitude na frente da comandante também é ruim...
+25900 | E | [desconfiado] Ele é um nobre?
+36500 | E | [aliviado] A maior parte da dor passou. Agora eu consigo colocar força no corpo.
+38300 | E | [decidido] Hora de treinar.
+39000 | R | [preguiçoso] Pra onde você vai?
+40300 | E | [simples] Pra área de treino.
+41000 | R | [debochado] Idiota. Bancando o durão sendo o soldado de patente mais baixa.
+47300 | E | [pensativo] Eu preciso relembrar a última batalha.
+49300 | E | [narrando] É um método que eu paguei caro pra aprender quando era jovem.
+53000 | E | [pensativo] E se aquele último ataque desesperado tivesse falhado? Não é uma boa ideia apostar tudo numa coisa só.
+55700 | E | [sério] Se aquele ataque falhar, eu morro. E se os golpes de machado do Rem são todos letais...
+59900 | E | [concentrado] Depois de estocar com toda a minha força, qual é o próximo movimento?
+60200 | G | [curioso] Você está treinando duro...
+64500 | G | [curioso] Não sei o que você está fazendo. Suas mãos ficavam tremendo nas barracas, e agora você está aqui, olhando pro nada?
+65600 | E | [simples] Estou treinando a força da pegada. E repassando a batalha.
+67800 | G | [curioso] E por que faz isso?
+69500 | E | [seco] Pra não me ferrar.
+70200 | G | [provocando] E se você não se ferrar? Quer virar alguma coisa, preservando a sua vida?
+73700 | E | [hesitante] O que eu quero me tornar é... o meu sonho. Mas quando eu falo em voz alta, as pessoas só riem.
+77300 | E | [baixo, sincero] Um sonho que eu nunca parei de querer realizar...
+83400 | E | [firme] Um cavaleiro. | t=UM CAVALEIRO
+87200 | E | [surpreso] É a primeira vez que eu vejo isso...
+88600 | E | [emocionado] alguém que não riu de mim.
+89200 | G | [sorrindo] Ah, eu esqueci de rir. | zo
+90500 | G | [lembrando] De repente eu lembrei de uma coisa que precisava fazer, depois de te observar.
+96900 | G | [sincero] Se você virar um cavaleiro, lembre de mim, amigo.
+99600 | E | [narrando] Foi bom... ser apoiado.
+101400 | S | [gritando, festa] Quem é o herói do campo de batalha? | t=VITÓRIA

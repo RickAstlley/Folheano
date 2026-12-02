@@ -1,0 +1,43 @@
+# Cap. 6 — os assassinos e o Krang
+1800 | H | [narrador, sombrio] Capítulo seis. Quando ele achou que o loop tinha acabado... a mesma manhã voltou. | t=CAPÍTULO 6
+1800 | S | [gritando, festa] Quem é o herói do campo de batalha?
+3100 | S | [gritando, festa] Cyprus! | sh
+3900 | E | [cansado] A mesma manhã. Três vezes seguidas. | t=DE NOVO
+7100 | E | [tenso] Eu estava alerta... mas não consegui sentir a presença deles.
+7400 | E | [sério] Isso não vai ser fácil...
+8200 | E | [preocupado] E além disso, aquela comandante da companhia...
+10400 | E | [baixo] Mesmo que eu consiga parar os assassinos, vou ter que enfrentar ela logo depois...
+13000 | E | [dor] Eu me senti exatamente assim alguns dias atrás.
+18000 | E | [firme] Apesar disso...
+18900 | E | [orgulhoso] eu venci.
+22500 | E | [determinado] Eu com certeza vou achar um caminho...
+26000 | E | [convicto] desde que eu não desista. | t=NÃO DESISTIR
+30700 | R | [gritando] O que deu em você hoje? Você tá agindo feito um louco!
+32700 | E | [pensando] Acho que eu errei ao supor que os assassinos já estavam dentro da base a essa hora...
+33100 | E | [pensando] Então eu tenho que vigiar o lado de fora.
+34500 | R | [debochado] Seu bastardo louco. O treino de hoje é caçar barata com espada? | zo
+35300 | E | [irônico] Bem, acho que é apropriado...
+36800 | E | [irônico] pra soldados de baixo nível.
+37400 | R | [surpreso] Eu não sabia que você se importava tanto comigo.
+38800 | E | [gritando] Eu estava sendo sarcástico, seu filho da puta! | zo
+39500 | R | [calmo, provocando] Eu também estava sendo sarcástico... | zo
+40700 | E | [bravo] Vai se ferrar! Eu nem quero mais ver a sua cara!
+41500 | G | [divertido] Ah, vocês dois estão discutindo de novo?
+44900 | G | [educado] Devo voltar mais tarde?
+45600 | E | [suspirando] Tá bom, entra.
+46900 | G | [baixo] Ugh. Bastardos irritantes...
+49100 | E | [pensando] Pelo jeito que os assassinos estavam de olho nele...
+49500 | E | [pensando] eu tenho certeza: ele é o alvo.
+50300 | E | [pensando] Ele é suspeito... mas quem exatamente ele é?
+52200 | E | [pensando] Eu não vou investigar algo que ele não quer me contar.
+55900 | E | [pensando] Mas foi graças a ele que eu morri na tentativa de assassinato. Então, isso deve ser...
+57800 | E | [sério] Krang.
+58500 | E | [decidido] Tá bom. Eu vou perguntar.
+59400 | E | [direto] Quem é você? | t=QUEM É VOCÊ?
+60300 | E | [pensando] Será que eu perguntei errado?
+61900 | E | [pensando, irônico] Talvez a minha comunicação esteja no nível da do Rem... | zo
+62900 | G | [desconfortável] Eu sou, hein...?
+64100 | G | [hesitante] Isso...
+66500 | G | [sério] Isso não é algo que eu possa te contar.
+67300 | E | [firme] Por quê?
+68700 | G | [suspirando] É uma longa história...

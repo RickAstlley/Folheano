@@ -1,0 +1,48 @@
+# Cap. 10 — enviado aos batedores
+1000 | H | [narrador] Capítulo dez. E a comandante fada tem um presente pro nosso soldado. | t=CAPÍTULO 10
+3000 | E | [incrédulo] Eu estou...
+6600 | E | [incrédulo] sendo mandado pros batedores...? | zo
+10000 | R | [desconfiado] Você fez alguma coisa pra irritar a comandante da companhia?
+13400 | R | [desconfiado] Por que mais ela ia escolher você especificamente?
+14400 | E | [baixo] Ela não vai me matar...
+16300 | E | [baixo] agora que o Krang foi embora... certo?
+17900 | R | [sério] Vai mesmo?
+19600 | R | [sorrindo, ameaçador] Eu posso te ajudar a sair dessa, sabe?
+21800 | E | [seco] Não é como se eu pudesse usar esse machado no meu superior, como você.
+22200 | R | [rindo] Ei, eu não diria pra você fazer uma coisa dessas.
+23500 | E | [seco] Melhor você também não fazer. Você já tem histórico.
+24300 | U | [rezando, dramático] Pai, por que testas os teus pobres servos? Por favor, não tire de nós o nosso precioso líder de esquadrão... | zo
+28200 | N | [hesitante] Eu... posso ir no seu lugar.
+31100 | E | [firme] Os outros, talvez. Mas você não.
+31400 | E | [pensando] O Ragna é meio...
+32900 | R | [provocando] Tá querendo se perder?
+33600 | J | [sério] Disseram que você vai explorar os campos de grama alta?
+35600 | J | [explicando] Presta atenção nas mudanças no som da grama.
+37200 | J | [explicando] Percebe as perturbações. Esse é o primeiro passo pra sobreviver a uma emboscada.
+38900 | R | [gritando] Esse bastardo sorrateiro acha que pode te ensinar de novo!!
+39200 | R | [gritando] Eu já te falei pra parar de ensinar essas coisas estranhas!!
+40000 | E | [pensando] Ninguém vai impedir esses dois de brigarem depois que eu for...
+41500 | E | [pensando] Será que é certo deixar eles aqui...?
+42400 | E | [pensando] Mas até eu concordo que não tem ninguém melhor pra ir do que eu.
+44400 | E | [narrando] Depois de me alistar com as minhas habilidades fracas, eu era trocado de lugar o tempo todo, substituindo os outros.
+46600 | E | [narrando] O único lugar onde eu acabei sendo útil...
+60900 | E | [narrando] foi como líder de um esquadrão de sobras.
+61700 | R | [resmungando] Dá uma trégua.
+63800 | U | [comovido] Líder de esquadrão...
+65300 | R | [rindo] Você é corajoso ou burro? | zo
+65900 | J | [seco] Você devia agradecer a ele. Senão, teria outro buraco no coração.
+67600 | R | [debochado] A minha bunda. A sua cabeça ia cair antes, vira-lata. | zo
+68500 | E | [pensando] Esses malditos são realmente habilidosos. A gente não pode perder eles...
+70000 | E | [pensando] Comparado a eles, eu não sou uma grande perda em poder de combate.
+72700 | E | [sério] Eu sei onde estou em termos de habilidade.
+74300 | E | [firme] Eu só preciso melhorar.
+78000 | E | [determinado] Os batedores vão pra linha de frente... então eu posso usar o tempo pra treinar os meus sentidos.
+80300 | B | [gritando] Ei, você, líder do esquadrão de sobras. Foco!
+82500 | B | [arrogante] Podemos ter o mesmo posto, mas eu sou o líder deste esquadrão de batedores. Se tiver algum problema, vamos resolver! | t=ANDREW GARDNER
+85300 | S | [debochando] Acha que ele tem coragem de lutar com você, líder? Ele está naquele esquadrão de exilados.
+86600 | B | [desprezo] Esse idiota sabe sequer segurar uma espada direito?
+87400 | E | [calmo, pensando] Se ele vier pra cima de mim, é claro que eu vou tentar não machucar ele.
+89000 | B | [desprezo] Bastardo inútil. O seu esquadrão só funciona por causa dos membros dele.
+89700 | B | [gritando] Ouçam! Se encontrarmos o inimigo, vamos esmagar os crânios deles!
+90500 | H | [narrador, animado] E é aqui que eu fecho o livro por hoje. Dez capítulos, mais de cem mortes, e um soldado que se recusa a desistir. | z=1.2
+90500 | H | [caloroso] Se você curtiu, deixa o like, se inscreve, e comenta qual personagem ganhou o seu coração. O próximo livro já está aberto. Até a próxima página. | z=1.2

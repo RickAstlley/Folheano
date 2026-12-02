@@ -1,0 +1,26 @@
+# Cap. 9 — quatro dias depois: o Audin, o treino e o esquadrão
+1000 | H | [narrador, aliviado] Capítulo nove. Ele saiu do loop. Mas sair do inferno não quer dizer descansar. | t=CAPÍTULO 9
+3900 | E | [narrando, calmo] Quatro dias se passaram desde que eu voltei pro meu esquadrão. | t=4 DIAS DEPOIS
+10700 | E | [baixo] Eu estava tentando sair de fininho...
+11000 | E | [baixo] te acordei?
+13100 | J | [sonolento] Não, eu ia acordar pra treinar de qualquer jeito.
+15000 | J | [seco] Você começou agora, mas já está bom em ouvir.
+16500 | E | [simples] Eu tenho praticado.
+17200 | J | [seco] Continua assim.
+18900 | J | [seco] Isso vai te ajudar um dia.
+19800 | E | [narrando] As batalhas estão raras, com o inverno chegando.
+27400 | E | [determinado] Eu tenho que aproveitar todo esse tempo extra...
+28200 | E | [determinado] e usar pra treinar.
+30400 | U | [calmo, gentil] Bom dia, irmão líder de esquadrão.
+34200 | E | [surpreso] Audin. | t=AUDIN
+35200 | U | [calmo] Isso é bom, no entanto.
+39300 | U | [sereno] Um corpo bem treinado é uma arma por si só.
+40000 | U | [sorrindo] Você precisa conseguir aguentar o chute de um sapo. | zo
+42900 | U | [gentil] Você ainda está muito magro, então tem que continuar treinando.
+45800 | E | [irônico] Você não é grande demais, não? | zo
+47400 | E | [decidido] Vou tentar.
+48000 | U | [calmo] A técnica de treino que eu falei antes...
+53900 | R | [gritando] É a sua vez de plantão, mas você ainda está dormindo!!
+54300 | R | [gritando] Seu preguiçoso!!!
+60900 | N | [preguiçoso] Come a minha merda. | zo
+62500 | E | [suspirando] E esse... é o meu esquadrão. | zo

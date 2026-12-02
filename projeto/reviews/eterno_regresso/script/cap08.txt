@@ -1,0 +1,24 @@
+# Cap. 8 — a morte sem rosto e a fada
+1700 | H | [narrador, tenso] Capítulo oito. Morte após morte, ele aprendeu a ouvir a escuridão. Agora é a hora. | t=CAPÍTULO 8
+1700 | E | [sussurrando] Ali.
+3000 | Z | [dor] Ugh!
+6000 | E | [tenso] Eu ouvi o passo dele antes da lâmina. Pela primeira vez, eu cheguei primeiro.
+8600 | E | [frio] Você não é mais...
+13800 | E | [frio] a morte sem rosto. | t=A MORTE SEM ROSTO;zo
+17700 | Z | [ódio] Você...
+20800 | Z | [gritando] Rato maldito...! | sh
+24600 | E | [pensando] Esse cara com certeza não é tão bom em combate quanto aquele esfaqueador pervertido.
+27200 | E | [confiante] Eu consigo lidar com ele.
+29500 | E | [preocupado] Os outros...
+31600 | E | [tenso] O Vengeance já está...
+31800 | E | [tenso] e o Krang ainda...
+35600 | E | [sério] Mas eu não devo baixar a guarda.
+36400 | E | [sério] Ele ainda é um assassino experiente.
+42200 | Z | [dor] Ugh! | sh;fl
+47000 | E | [ofegante] Eu acerto. E ele cai.
+55900 | E | [sussurrando, medo] A fada... comandante da companhia. | t=A FADA
+57000 | E | [tenso] Ela está aqui. E pelo olhar dela...
+61200 | E | [desesperado] se eu não esfaquear ela primeiro...
+64600 | E | [gritando] eu vou morrer! | sh;zo
+70500 | E | [ofegante] Tudo acontece num piscar de olhos.
+73200 | E | [sussurrando] E, pela primeira vez em muito tempo... a noite termina.

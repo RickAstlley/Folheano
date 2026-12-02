@@ -1,0 +1,35 @@
+# Cap. 7 — o Jaxon, os olhos na nuca e a segunda parede
+1500 | H | [narrador] Capítulo sete. Pra pegar um assassino... ele vai pedir ajuda pra quem sabe matar sem ser visto. | t=CAPÍTULO 7
+500 | E | [sério] Se alguém como você me apunhalasse pelas costas...
+3600 | E | [sério] o que eu teria que fazer pra parar?
+6500 | J | [frio, desinteressado] Não faço ideia. Ninguém nunca sobreviveu às minhas emboscadas. | t=JAXON
+13800 | J | [seco] Você precisaria ter olhos na nuca.
+19000 | E | [confuso] Olhos na nuca...? O que isso quer dizer?
+21100 | J | [calmo] Timing perfeito.
+21300 | J | [calmo] Viu aquela carroça?
+22700 | E | [confuso] Carroça?
+23300 | J | [calmo] Atrás das tendas.
+26100 | E | [pensando] Tão longe... será que ele tem mesmo olhos na nuca?
+27100 | J | [seco] Isso vai dar ruim.
+35100 | E | [impressionado] Cara... você é profeta, Jaxon? | zo
+36600 | J | [seco] Você deve ter passado tempo demais com aquele bárbaro. | zo
+37000 | E | [curioso] Não me provoca. Como você sabia?
+38800 | J | [simples] Som.
+39400 | J | [explicando] O rangido do eixo da carroça.
+41400 | J | [explicando] Se você consegue ouvir o que acontece à sua volta, você sabe o que vai acontecer em seguida.
+44000 | E | [pensando] Ele ouviu uma coisa tão silenciosa...? Eu nem ouvi a carroça chegando perto.
+45900 | J | [explicando] Basicamente, não precisa ver pra perceber o que está à sua volta. Continua tentando ouvir, pra praticar.
+48400 | J | [seco] Afina os sentidos. Isola os sons. | t=OUVIR
+49100 | E | [surpreso] Essa foi uma boa explicação. Você parecia até preguiçoso demais pra me responder antes.
+50800 | J | [preguiçoso] Preguiçoso, sim. Mas é melhor isso do que ter você me seguindo o tempo todo.
+53500 | J | [baixo] Hoje em dia, parece que você não desiste...
+55500 | J | [baixo] líder de esquadrão.
+60700 | E | [sério] Eu estou diante da minha segunda parede... | t=2ª PAREDE
+64400 | E | [sombrio] na forma de uma morte impiedosa.
+67000 | E | [determinado] Eu consigo sobreviver se eu conseguir sentir eles.
+70800 | E | [sussurrando, concentrado] Passos regulares... a patrulha...
+72700 | E | [sussurrando] O som das tochas...
+76800 | E | [sussurrando, tenso] Onde você está...
+81900 | E | [gritando] Cadê você, desgraçado?! | sh;fl;zo
+90300 | E | [baixo, ofegante] É claro... eu falhei.
+90700 | S | [gritando, festa] Quem é o herói do campo de batalha?! | t=DE NOVO

@@ -1,0 +1,67 @@
+# Cap. 2 — o amuleto e a estocada do pervertido (dia 33 ao 124)
+5300 | H | [narrador] Capítulo dois. Guarda esse número: trinta e três. | t=CAPÍTULO 2
+5300 | E | [frio] Essa é a trigésima terceira vez. | t=33ª VEZ
+8600 | E | [tenso] Agora eu consigo ver a lâmina claramente.
+16600 | E | [gritando] Vou desviar antes que a espada me alcance! | sh
+20700 | E | [dor, entre dentes] Porra...
+22400 | E | [baixo] Ele é rápido demais.
+27500 | E | [sussurrando] E, caído no chão, eu vejo uma coisa rolar do meu pescoço.
+31200 | E | [lembrando] No meu tempo de mercenário, eu aceitei alguns pedidos pra caçar monstros.
+35400 | E | [lembrando] Ninguém me obrigava. Era só uma vila qualquer pedindo ajuda.
+37900 | E | [sonhador] Eu ajudava porque o meu sonho era ser cavaleiro. E proteger os fracos é o dever de um cavaleiro.
+41500 | A | [velho, humilde] Nossa vila é pobre... isso é tudo o que a gente pode oferecer.
+45300 | E | [irônico] Um amuleto. Uma recompensa ridícula pelo preço de arriscar a minha vida. | t=O AMULETO
+48300 | V | [sussurrando, misterioso] Ele vai conceder o que você mais deseja.
+50300 | E | [chocado] Será que é... por causa disso?
+52000 | E | [sussurrando] Esse amuleto está fazendo o dia se repetir...? | zo
+52900 | E | [incrédulo] Só pra que eu possa me tornar um cavaleiro?
+57200 | C | [frio, debochado] Você deve estar com dor.
+57900 | C | [cruel, calmo] Aqui está um pouco de misericórdia. | t=MISERICÓRDIA;tc=255,80,80
+62700 | E | [raiva, entre dentes] Misericórdia é o caralho... | sh;zo
+68000 | E | [ódio] Você é só um pervertido que sente prazer em perfurar as pessoas.
+72700 | S | [gritando] Acordem! | sh
+74600 | E | [calmo] Rem, eu coloquei um inseto nessa bota.
+76900 | R | [gritando] Uou, que porra é essa?! | sh;zo
+77400 | R | [bravo] Fazendo truque logo no começo do dia... você finalmente enlouqueceu?!
+80000 | E | [firme] Para de resmungar e vem aqui.
+83600 | E | [sério] Me ensina o Coração da Besta. | t=CORAÇÃO DA BESTA
+92000 | E | [narrando] O Coração da Besta. A técnica da família do Rem. Um jeito de não deixar o medo travar o corpo.
+101300 | R | [desconfiado] O que você anda fazendo? Como a pele do seu coração ficou tão grossa assim, do nada?
+102800 | E | [simples] Eu treinei.
+103000 | R | [incrédulo] Mas isso não é algo que acontece tão rápido...
+103700 | E | [sussurrando] Isso já aconteceu mais de dez vezes. | t=+10 VEZES
+104400 | R | [sério] Não tem como a técnica secreta da minha família ser ensinada pra outra pessoa...
+106200 | E | [baixo] Como ele disse, é uma sensação que eu aprendi... com a morte.
+110300 | R | [animado] Vamos ter mais uma luta de espadas!
+116600 | E | [pensativo] Mesmo que eu tenha aprendido o Coração da Besta, eu vou morrer se não acertar uma estocada.
+124300 | R | [provocando] Por quanto tempo você vai ficar só desviando?!
+131700 | E | [sério] A única técnica de espada que eu tenho agora...
+133900 | E | [baixo] é a técnica do mercenário Valen.
+135200 | E | [narrando] Uma esgrima estranha, criada por um mercenário chamado Valen. Tem gente que fala mal, que chama de truque mesquinho.
+138000 | R | [rindo] A força do seu corpo de baixo é bem fraca!
+140200 | E | [firme] Ainda assim, de tudo que eu tenho... essa é a técnica mais decente!
+159600 | E | [sussurrando] Por um momento...
+162400 | E | [tenso] eu imitei aquela estocada do pervertido. | sh;fl;zo
+164500 | E | [baixo] Já que eu morri por ela mais de dez vezes... o meu corpo se lembra.
+167000 | R | [surpreso] Droga, isso devia ter tirado sangue!
+169000 | R | [sério] De tudo que você me mostrou até agora, essa estocada foi a mais decente.
+170900 | E | [animado] Então... deve ser assim!
+172000 | R | [gritando, animado] Sim! A sua mão! A sua mão devia ter sangrado! | zo
+175700 | R | [sério] Dúvida. Você está duvidando demais de você mesmo.
+177800 | E | [preocupado] E se esse golpe for bloqueado? O que eu faço depois...?
+178700 | R | [explicando, rude] Você tem que pensar "você não desvia disso!". Tem que pensar "você já está morto!".
+181400 | R | [sério] Isso faz você não afrouxar a mão na espada.
+185700 | E | [entendendo] Mesmo explicando mal, eu entendi. A diferença entre a minha estocada e a daquele bastardo...
+190800 | E | [firme] é que eu não confio na minha espada.
+193200 | C | [cruel] Aqui está um pouco de misericórdia.
+198700 | E | [determinado] Eu tenho que estocar com intenção de matar. | t=INTENÇÃO DE MATAR
+205800 | C | [cruel] Aqui está um pouco de misericórdia.
+211800 | E | [cansado, firme] Um passo de cada vez...
+214500 | C | [cruel] Aqui está um pouco de misericórdia.
+216400 | E | [determinado] Eu vou avançar, nem que seja um quarto de passo.
+219600 | E | [sussurrando] Dia cento e onze. | t=DIA 111
+223100 | E | [sussurrando] Dia cento e vinte e três. | t=DIA 123
+228800 | E | [ofegante] Finalmente... no dia cento e vinte e quatro... | t=DIA 124;fl
+252500 | R | [chocado] Você... ficou louco?
+256300 | R | [assustado] Suas mãos estão destruídas, jorrando sangue... e por que você está rindo feito um maníaco?
+267000 | E | [rindo, ofegante] Eu dominei a estocada daquele bastardo pervertido. | t=ESTOCADA DOMINADA;zo

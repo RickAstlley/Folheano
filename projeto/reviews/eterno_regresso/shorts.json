@@ -1,0 +1,92 @@
+[
+ {
+  "id": "01",
+  "a": 2,
+  "b": 38,
+  "hook": "ELE MORRE E ACORDA NO MESMO DIA",
+  "nome": "O dia que não acaba",
+  "t0": 22.21,
+  "t1": 136.44
+ },
+ {
+  "id": "02",
+  "a": 41,
+  "b": 88,
+  "hook": "17 MORTES... E UM GAROTO DE 12 ANOS O HUMILHOU",
+  "nome": "17ª morte",
+  "t0": 149.73,
+  "t1": 322.66
+ },
+ {
+  "id": "03",
+  "a": 107,
+  "b": 132,
+  "hook": "UM AMULETO FAZ O DIA SE REPETIR?",
+  "nome": "O amuleto",
+  "t0": 394.4,
+  "t1": 484.57
+ },
+ {
+  "id": "04",
+  "a": 141,
+  "b": 171,
+  "hook": "124 DIAS TREINANDO UMA ÚNICA ESTOCADA",
+  "nome": "124 dias",
+  "t0": 514.56,
+  "t1": 628.26
+ },
+ {
+  "id": "05",
+  "a": 173,
+  "b": 214,
+  "hook": "OS MORTOS NÃO TÊM UM AMANHÃ",
+  "nome": "Os mortos não têm amanhã",
+  "t0": 634.51,
+  "t1": 764.59
+ },
+ {
+  "id": "06",
+  "a": 216,
+  "b": 238,
+  "hook": "QUER MATAR MEU COMANDANTE? PEDE PERMISSÃO",
+  "nome": "O machado do Rem",
+  "t0": 770.42,
+  "t1": 851.78
+ },
+ {
+  "id": "07",
+  "a": 240,
+  "b": 282,
+  "hook": "A PRIMEIRA PESSOA QUE NÃO RIU DO SONHO DELE",
+  "nome": "Krang",
+  "t0": 856.43,
+  "t1": 1003.96
+ },
+ {
+  "id": "08",
+  "a": 326,
+  "b": 358,
+  "hook": "COMO SENTIR UM ASSASSINO SEM VER",
+  "nome": "Olhos na nuca",
+  "t0": 1134.8,
+  "t1": 1236.77
+ },
+ {
+  "id": "09",
+  "a": 360,
+  "b": 381,
+  "hook": "ELE OUVIU O ASSASSINO ANTES DA LÂMINA",
+  "nome": "A morte sem rosto",
+  "t0": 1243.02,
+  "t1": 1298.04
+ },
+ {
+  "id": "10",
+  "a": 408,
+  "b": 448,
+  "hook": "O LÍDER DO ESQUADRÃO DE SOBRAS",
+  "nome": "Esquadrão de sobras",
+  "t0": 1374.02,
+  "t1": 1527.76
+ }
+]

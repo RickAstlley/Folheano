@@ -6,3 +6,16 @@ projeto/curiosidades/*/chk/
 projeto/curiosidades/*/*.mp3
 projeto/curiosidades/*/*.wav
 projeto/curiosidades/*/w[0-9].json
+projeto/reviews/eterno_regresso/pages/
+projeto/reviews/eterno_regresso/mhtml/
+projeto/reviews/eterno_regresso/vo/
+projeto/reviews/eterno_regresso/music/
+projeto/reviews/eterno_regresso/out/
+projeto/reviews/eterno_regresso/chk/
+projeto/reviews/eterno_regresso/host/
+projeto/reviews/eterno_regresso/panels/*.png
+projeto/reviews/eterno_regresso/*.wav
+projeto/reviews/eterno_regresso/urls.txt
+projeto/reviews/eterno_regresso/wurls.txt
+projeto/reviews/eterno_regresso/*sessions.txt
+projeto/reviews/eterno_regresso/__pycache__/

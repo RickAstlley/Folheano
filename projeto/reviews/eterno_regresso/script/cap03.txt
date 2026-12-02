@@ -1,0 +1,44 @@
+# Cap. 3 — a estocada contra o cavaleiro, a 125ª manhã e a bênção
+2900 | H | [narrador, tenso] Capítulo três. Cento e vinte e quatro dias treinando uma única estocada. Agora é a vez dele. | t=CAPÍTULO 3
+400 | E | [tenso] Um pouco mais rápido...
+2900 | E | [frio] com pura intenção assassina.
+11000 | E | [esforço] Nossas espadas se chocam de novo. E de novo.
+16800 | E | [frustrado] A minha primeira tentativa de estocada... é um fracasso.
+19200 | E | [determinado] Eu não vou piscar.
+21000 | E | [determinado] Eu não vou soltar a minha espada.
+23400 | E | [baixo, intenso] Tudo o que aconteceu, cada choque das nossas espadas, até essa estocada agora...
+26400 | E | [frio, devolvendo] Parece que você está sofrendo...
+28400 | E | [frio] Isso é misericórdia. | sh;fl;t=MISERICÓRDIA;zo
+31900 | E | [sussurrando] Amanhã...
+33800 | C | [rindo, cruel] Você vai morrer.
+37700 | E | [calmo] Está tudo na minha cabeça.
+39300 | E | [riso curto] Hah...
+40100 | E | [frio] Os mortos não têm um amanhã. | t=O CAVALEIRO CAI;tc=255,80,80;zo
+44700 | E | [sussurrando] O amuleto brilha no meu peito. E o dia... recomeça.
+54400 | E | [narrando] De novo, o acampamento. De novo, a mesma manhã.
+56600 | S | [casual] Você tá entrando faz um tempo...
+58900 | E | [confuso] Ahn... obrigado.
+60100 | S | [preguiçoso] Se tá agradecido, então assume o meu turno de guarda.
+60900 | E | [irritado, pensando] Por que ele está me dando ordens assim, tão à vontade?
+62700 | E | [sério] Isso marca o dia cento e vinte e cinco. | t=DIA 125
+63500 | E | [chamando] Ei, zoiudo.
+65800 | E | [firme] Me arruma uma caneleira, um escudo e um punhal. Eu te pago depois.
+67300 | S | [reclamando] Depois...
+68000 | S | [contrariado] Eu vou fazer porque você é o chefe! Normalmente eu não faço favor pra ninguém, viu?! | zo
+69600 | S | [debochando] O comandante do esquadrão já foi tão insistente assim com as ordens?
+70500 | J | [seco] Bem, vocês sempre empurraram as tarefas pra ele, seus preguiçosos.
+72200 | R | [bravo] O que você disse? Quer provar o meu machado? | zo
+73000 | U | [solene, calmo] Eu te desejo a minha bênção, irmão...
+74600 | J | [desconfiado] Esse cara está realmente...
+74900 | J | [baixo] agindo estranho hoje...
+75700 | J | [pensativo] Ele não costuma ser tão intenso...
+81800 | E | [sério] Eu sinto uma dor absurda toda vez que eu morro.
+84600 | E | [inseguro] E se eu nunca vencer, depois de milhares, talvez dezenas de milhares de vezes?
+87600 | E | [baixo] E se eu achar um jeito de fugir e sobreviver? Será que eu durmo e acordo amanhã? Ou continuo preso neste dia?
+88900 | E | [tentado] Eu estou mais forte do que antes... não dava pra ficar satisfeito com isso?
+91400 | E | [firme] Não. Essa não é uma opção pra mim.
+92400 | E | [determinado] Eu tenho que superar essa parede...
+100600 | E | [determinado] e aprender a estocar de verdade.
+104500 | E | [emocionado] Eu não vou abandonar...
+111800 | E | [convicto] essa bênção. | t=A BÊNÇÃO
+115900 | E | [firme] Eu tenho que continuar avançando.

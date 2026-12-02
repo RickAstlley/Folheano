@@ -1,0 +1,41 @@
+# Cap. 0 — prólogo: a primeira morte e o dia que se repete
+133000 | H | [misterioso, acolhedor] E aí, leitor. Senta aqui comigo. Hoje eu abri um livro sobre um homem que morre... e acorda no mesmo dia. De novo. E de novo. E de novo. | t=CAVALEIRO EM ETERNA REGRESSÃO
+142900 | H | [animado] São os dez primeiros capítulos de Cavaleiro em Eterna Regressão, contados pelo próprio protagonista. Cada personagem com a sua voz. Pega o café, que a página já vai virar. | z=1.2
+900 | S | [gritando] Acordem! Acordem, seus vagabundos! | t=CAPÍTULO 0;sh
+4600 | E | [cansado] Todo dia começa assim. Um sino batendo, alguém gritando, e o cheiro de acampamento de guerra.
+7000 | R | [sonolento, irritado] Hã? Tem alguma coisa na minha bota...
+9000 | R | [gritando, nojo] Uagh! É uma maldita barata! | sh;zo
+10500 | E | [seco] Calem a boca. | zo
+11400 | E | [sério] Meu nome é Encrid. | t=ENCRID
+14600 | E | [irônico] Depois de causar confusão demais, fui rebaixado a líder de esquadrão... destes idiotas aqui. | zo
+16600 | E | [baixo] Um bando de soldados que ninguém queria. E eu, no comando deles.
+20000 | S | [gritando] Ataquem! | sh;fl
+23300 | E | [sério, ofegante] Eu não tenho nenhum poder especial. Nenhuma bênção, nenhum dom.
+27300 | E | [determinado] Cheguei até aqui só com treino. Treino incansável, todos os dias.
+30000 | E | [esforço, gritando] Keuk!
+33000 | E | [ofegante] Um golpe, outro golpe... eu ainda estou de pé.
+36000 | E | [dor] Luegh! | sh;fl
+36800 | E | [sério, resignado] Mas esse... é o meu fim.
+41700 | E | [baixo, amargo] Eu não tenho talento.
+44400 | E | [baixo] E sei que o meu sonho está fora do meu alcance.
+52300 | E | [sonhador, triste] Mesmo assim, eu esperava...
+56000 | E | [sonhador] que mesmo com todo mundo rindo de mim, dizendo que isso nunca ia acontecer...
+60300 | E | [firme] contanto que eu segurasse uma espada...
+63300 | E | [emocionado] eu me tornaria um cavaleiro.
+66700 | E | [triste, sorrindo] Que sonho mais inocente.
+80000 | E | [baixo, amargo] E eu nem imaginava que a minha morte seria tão patética. | t=1ª MORTE;tc=255,80,80
+86000 | E | [sussurrando] Escuridão. Água. Uma luz no fundo... e depois, nada.
+91500 | S | [gritando] Acordem! | sh
+95600 | E | [confuso] Um sonho...?
+96200 | R | [sonolento] Hã? Tem alguma coisa na minha bota...
+98300 | R | [gritando] Uagh! Uma maldita barata! | zo
+102700 | E | [assustado] O quê? Isso é um déjà vu? | t=DÉJÀ VU?;zo
+105000 | E | [rápido, tenso] A mesma barata. O mesmo grito. A mesma batalha. E o mesmo inimigo... me matando do mesmo jeito.
+111600 | E | [sério] Segunda vez. | t=2ª VEZ
+114400 | E | [sério] Terceira vez. | t=3ª VEZ
+117500 | E | [desesperado] Quarta vez. | t=4ª VEZ;sh
+119000 | S | [gritando] Acordem!
+122400 | E | [dor, lento] A espada do inimigo atravessando a minha garganta. A dor queimando. O sangue que eu vomito...
+129400 | E | [baixo] Esse dia...
+135800 | E | [sussurrando, aterrorizado] continua se repetindo. | t=O DIA SE REPETE;zo
+142900 | H | [intrigado] Um soldado sem talento, preso num único dia de guerra. Mas o que ele vai fazer com isso? Vira a página. | z=1.2

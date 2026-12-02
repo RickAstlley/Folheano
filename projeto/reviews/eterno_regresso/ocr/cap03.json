@@ -1,0 +1,426 @@
+{
+"height": 119000,
+"pages": [
+"p001.jpg",
+"p002.jpg",
+"p003.jpg",
+"p004.jpg",
+"p005.jpg",
+"p006.jpg",
+"p007.jpg",
+"p008.jpg",
+"p009.jpg",
+"p010.jpg",
+"p011.jpg",
+"p012.jpg",
+"p013.jpg",
+"p014.jpg",
+"p015.jpg",
+"p016.jpg",
+"p017.jpg",
+"p018.jpg",
+"p019.jpg",
+"p020.jpg",
+"p021.jpg",
+"p022.jpg",
+"p023.jpg",
+"p024.jpg",
+"p025.jpg",
+"p026.jpg",
+"p027.jpg",
+"p028.jpg",
+"p029.jpg",
+"p030.jpg",
+"p031.jpg",
+"p032.jpg",
+"p033.jpg",
+"p035.jpg"
+],
+"bubbles": [
+{
+"page": 1,
+"y": 271,
+"y2": 327,
+"x": 405,
+"text": "UM POUCO MAIS RAPIDO"
+},
+{
+"page": 1,
+"y": 2770,
+"y2": 2898,
+"x": 400,
+"text": "COM PURA INTENCAO ASSASSINA."
+},
+{
+"page": 3,
+"y": 8002,
+"y2": 8052,
+"x": 644,
+"text": "SUSSYSCAN.COM"
+},
+{
+"page": 5,
+"y": 16719,
+"y2": 16904,
+"x": 397,
+"text": "MINHA PRIMEIRA TENTATIVA DE ESTOCAR E UM FRACASSO."
+},
+{
+"page": 6,
+"y": 19116,
+"y2": 19173,
+"x": 398,
+"text": "EU NAO VOU PISCAR"
+},
+{
+"page": 6,
+"y": 20943,
+"y2": 21154,
+"x": 402,
+"text": "EU NAO VOU SOLTAR MINHA ESPADA."
+},
+{
+"page": 7,
+"y": 23289,
+"y2": 23580,
+"x": 398,
+"text": "TUDO QUE ACONTECEU, DESDE CADA VEZ QUE NOSSAS ESPADAS SE CHOCARAM ATE ESSA ESTOCADA AGORA."
+},
+{
+"page": 8,
+"y": 26378,
+"y2": 26456,
+"x": 396,
+"text": "PARECE QUE ESTA SOFRENDO..."
+},
+{
+"page": 8,
+"y": 27733,
+"y2": 27773,
+"x": 168,
+"text": "SUSSYSCAN.COM"
+},
+{
+"page": 9,
+"y": 28386,
+"y2": 28497,
+"x": 398,
+"text": "ISSO E MISERICORDIA."
+},
+{
+"page": 10,
+"y": 31810,
+"y2": 31871,
+"x": 204,
+"text": "AMANHA."
+},
+{
+"page": 10,
+"y": 33718,
+"y2": 33904,
+"x": 397,
+"text": "VOCE VAI MORRER."
+},
+{
+"page": 11,
+"y": 37613,
+"y2": 37794,
+"x": 392,
+"text": "ESTA TUDO NA MINHA CABECA."
+},
+{
+"page": 12,
+"y": 39219,
+"y2": 39268,
+"x": 248,
+"text": "HAH..."
+},
+{
+"page": 12,
+"y": 40010,
+"y2": 40128,
+"x": 400,
+"text": "OS MORTOS NAO TEM uM AMANHA"
+},
+{
+"page": 13,
+"y": 42127,
+"y2": 42181,
+"x": 201,
+"text": "SUSSYSCAN.COM"
+},
+{
+"page": 16,
+"y": 53631,
+"y2": 53694,
+"x": 244,
+"text": "SUSSYSCAN.COM"
+},
+{
+"page": 17,
+"y": 56534,
+"y2": 56635,
+"x": 360,
+"text": "ENTRANDO HA UM TEMPO"
+},
+{
+"page": 17,
+"y": 58843,
+"y2": 58930,
+"x": 228,
+"text": "uhh... OBRIGADO."
+},
+{
+"page": 18,
+"y": 60013,
+"y2": 60242,
+"x": 518,
+"text": "SE VOCE ESTA AGRADECIDO, ENTAO ASSUMA MEU DEVER DE GUARDA."
+},
+{
+"page": 18,
+"y": 60811,
+"y2": 60971,
+"x": 280,
+"text": "POR QUE ELE ESTA ME DANDO ORDENS TAO CASUALMENTE?"
+},
+{
+"page": 18,
+"y": 62616,
+"y2": 62775,
+"x": 392,
+"text": "ISSO MARCA O IZ5° DIA."
+},
+{
+"page": 19,
+"y": 63415,
+"y2": 63470,
+"x": 250,
+"text": "El, zOIUDO."
+},
+{
+"page": 19,
+"y": 64942,
+"y2": 64985,
+"x": 172,
+"text": "SUSSYSCAN.COM"
+},
+{
+"page": 19,
+"y": 65013,
+"y2": 65062,
+"x": 600,
+"text": "EWIS"
+},
+{
+"page": 19,
+"y": 65671,
+"y2": 65867,
+"x": 301,
+"text": "ME CONSIGA UMA ARMADURA PARA AS CANELAS, UMESCUDOEUM PUNHAL."
+},
+{
+"page": 19,
+"y": 66023,
+"y2": 66106,
+"x": 504,
+"text": "TE PAGAR POR ELES DEPOIS."
+},
+{
+"page": 20,
+"y": 66998,
+"y2": 67041,
+"x": 188,
+"text": "SUSSYSCAN.COM"
+},
+{
+"page": 20,
+"y": 67213,
+"y2": 67269,
+"x": 509,
+"text": "DEPOIS..."
+},
+{
+"page": 20,
+"y": 67981,
+"y2": 68095,
+"x": 271,
+"text": "EU VOU FAZER PORQUE VOCE E O CHEFE!"
+},
+{
+"page": 20,
+"y": 68191,
+"y2": 68378,
+"x": 494,
+"text": "NORMALMENTE NAO FACO FAVORES A NINGUEM! VOCE SABE DISSO, CERTO?!"
+},
+{
+"page": 20,
+"y": 69528,
+"y2": 69688,
+"x": 336,
+"text": "O COMANDANTE DO ESQUADRAO JA FOI TAO INSISTENTE COM SEUS COMANDOS...?"
+},
+{
+"page": 21,
+"y": 70355,
+"y2": 70600,
+"x": 326,
+"text": "BEM, VOCE SEMPRE EMPURROU SUAS TAREFAS PARA ELE,"
+},
+{
+"page": 21,
+"y": 70689,
+"y2": 70775,
+"x": 554,
+"text": "SEUS PREGUICOSOS"
+},
+{
+"page": 21,
+"y": 72118,
+"y2": 72256,
+"x": 452,
+"text": "O QuE VOCE DISSE? QUER PROVAR MEU MACHADO?"
+},
+{
+"page": 21,
+"y": 72965,
+"y2": 73080,
+"x": 271,
+"text": "EU DESEJO A VOCE MINHA BENCAO, IRMAO..."
+},
+{
+"page": 22,
+"y": 74533,
+"y2": 74661,
+"x": 285,
+"text": "ESSE CARA ESTA REALMENTE.."
+},
+{
+"page": 22,
+"y": 74755,
+"y2": 74881,
+"x": 492,
+"text": "AGINDO ESTRANHO HOJE..."
+},
+{
+"page": 22,
+"y": 75653,
+"y2": 75824,
+"x": 401,
+"text": "ELE NAO COSTUMA SER TAO INTENSO..."
+},
+{
+"page": 24,
+"y": 81723,
+"y2": 81954,
+"x": 488,
+"text": "EU SINTO UMA INCRIVEL QUANTIDADE DE DOR TODA VEZ QUE MORRO."
+},
+{
+"page": 24,
+"y": 83409,
+"y2": 83459,
+"x": 196,
+"text": "SUSSYSCAN.COM"
+},
+{
+"page": 25,
+"y": 84460,
+"y2": 84743,
+"x": 294,
+"text": "E SE EU NUNCA VENCERDEPOISDE MILHARES, TALVEZ ATE DEZENAS DE MILHARES DE VEZES?"
+},
+{
+"page": 26,
+"y": 87533,
+"y2": 87759,
+"x": 290,
+"text": "ESEEUPUDER ENCONTRAR UMA MANEIRA DE ESCAPAR E SOBREVIVER?"
+},
+{
+"page": 26,
+"y": 87834,
+"y2": 88073,
+"x": 484,
+"text": "EU IRIA DORMIR E ACORDAR AMANHA? OU EU AINDA ACORDARIA NESTE DIA?"
+},
+{
+"page": 26,
+"y": 88838,
+"y2": 89106,
+"x": 400,
+"text": "EU ESTOUMAISFORTE AGORA DO QUE ANTES... NAO ESTA TUDO BEM EM ESTAR SATISFEITO COM ISSO?"
+},
+{
+"page": 27,
+"y": 91355,
+"y2": 91564,
+"x": 397,
+"text": "NAO, ESSA NAO E UMA OPCAO PARA MIM."
+},
+{
+"page": 27,
+"y": 92312,
+"y2": 92447,
+"x": 400,
+"text": "EU TENHO QUE SUPERAR"
+},
+{
+"page": 27,
+"y": 93682,
+"y2": 93736,
+"x": 225,
+"text": "SISSYSCAN.COM"
+},
+{
+"page": 28,
+"y": 95532,
+"y2": 95642,
+"x": 402,
+"text": "ESSA PAREDE"
+},
+{
+"page": 29,
+"y": 100508,
+"y2": 100670,
+"x": 387,
+"text": "E APRENDER COMO ESTOCAR."
+},
+{
+"page": 30,
+"y": 104457,
+"y2": 104603,
+"x": 405,
+"text": "EU NAO VOU ABANDONAR"
+},
+{
+"page": 31,
+"y": 108093,
+"y2": 108157,
+"x": 241,
+"text": "SUSSYSCAN.COM"
+},
+{
+"page": 32,
+"y": 108862,
+"y2": 108945,
+"x": 172,
+"text": "WHITE: TAVA EM BRANCO NA GRINGA TMB"
+},
+{
+"page": 32,
+"y": 111712,
+"y2": 111806,
+"x": 400,
+"text": "ESTA BENCAO."
+},
+{
+"page": 35,
+"y": 115847,
+"y2": 116091,
+"x": 398,
+"text": "EU TENHO QUE CONTINUAR AVANCANDO."
+}
+]
+}

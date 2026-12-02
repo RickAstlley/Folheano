@@ -1,0 +1,67 @@
+# Cap. 1 — a 17ª morte, o barqueiro, o passado e o Coração da Besta
+3000 | H | [narrador, misterioso] Capítulo um. E aqui o nosso soldado já perdeu a conta de quantas vezes morreu... quase. | t=CAPÍTULO 1
+5200 | E | [frio, lento] Uma estocada perfeita.
+8100 | E | [sério] A ponta da lâmina que eu vi pela décima sétima vez.
+14000 | E | [baixo, pesado] Minha décima sétima morte. | t=17ª MORTE;tc=255,80,80;sh
+20400 | E | [arrependido] Se eu tivesse manejado a espada com um pouco mais de esforço...
+24700 | E | [baixo] Se eu tivesse me esforçado só mais um pouco...
+29000 | E | [sussurrando] talvez eu não tivesse morrido aqui...?
+34300 | F | [sombrio, lento] Você realmente acha isso?
+38500 | F | [frio] Tente lutar.
+40400 | F | [sussurrando, cruel] Sinta isso direito... e desista.
+41500 | E | [sério, baixo] O desespero diante de uma linha que você não consegue cruzar. Era isso que aquela voz queria que eu sentisse.
+53700 | R | [animado, alto] Comandante do esquadrão! Você acordou na hora hoje! | t=DIA 18
+56700 | E | [calmo] Rem, tem um inseto na sua bota.
+57400 | R | [surpreso] Heeh?!
+59300 | R | [gritando] Porra! Maldição! | sh;zo
+62800 | R | [desconfiado, bravo] Foi você que colocou isso aí?! Que tipo de palhaçada é essa?! | zo
+64500 | E | [seco] Cala a boca. Eu vi ele rastejando mais cedo. | zo
+66300 | E | [cansado] Essa é a décima oitava vez que eu vejo o cadáver desse maldito inseto.
+68300 | E | [baixo] Se eu ver mais algumas vezes...
+70700 | E | [esperançoso, fraco] será que eu consigo terminar o dia?
+74000 | E | [lembrando] Desde pequeno, eu seguro uma espada.
+78200 | E | [lembrando] Aprendi esgrima com um mercenário aposentado que, por acaso, veio parar na minha aldeia.
+80800 | M | [orgulhoso, velho] Incrível, Encrid!
+82100 | M | [sorrindo] Se você já está tão bom assim... no futuro pode até virar um cavaleiro.
+85300 | E | [sonhador] E foi ali que eu comecei a sonhar.
+88300 | E | [incrédulo, criança] Eu... um cavaleiro?
+93300 | E | [sonhador] Um cavaleiro que mata mil homens sozinho e muda o rumo de uma batalha inteira...
+98000 | E | [empolgado] Um herói. O cavaleiro que acaba com uma guerra. O Cavaleiro do Fim.
+100900 | E | [nostálgico] Eu achava que era o protagonista da canção que os trovadores cantavam.
+101800 | E | [jovem, decidido] Vamos embora. Vamos sair da vila e virar cavaleiros!
+104300 | T | [debochado, bêbado] Vocês viram o novato cair hoje cedo?!
+105000 | T | [rindo] O covarde que tem medo de um cão vadio sonha em ser cavaleiro?!
+106200 | T | [cruel] Você não serve nem pra mercenário andarilho!
+108600 | E | [amargo] Depois que entrei num grupo de mercenários... aprendi que o meu talento não era nada de especial.
+109600 | E | [firme] Mas...
+111000 | E | [determinado] era cedo demais pra desistir depois de uma falha.
+111700 | E | [convicto] O trabalho duro nunca te trai. | t=O ESFORÇO NUNCA TRAI
+113700 | E | [determinado] Se eu não tinha talento, com tempo e esforço eu ia superar tudo.
+129300 | E | [orgulhoso] Ganhei experiência. Ganhei força e resistência pra ser reconhecido por quem estava à minha volta.
+132200 | E | [jovem, animado] Estou ficando mais forte! Eu posso virar um cavaleiro!
+134700 | E | [baixo] Mas essa esperança...
+142400 | E | [triste] começou a desmoronar.
+145500 | E | [lembrando] Numa vila onde eu estava, um garoto me pediu um duelo.
+146200 | K | [arrogante, criança] Velho... você é fraco.
+148200 | E | [abalado] Ele tinha doze anos. Treinava esgrima havia só seis meses. | t=12 ANOS · 6 MESES;zo
+149000 | E | [amargo] E o imbecil que passou mais de uma década com a espada na mão, até destruir as palmas...
+151600 | E | [humilhado] foi infinitamente mais patético do que os seis meses de um gênio.
+152300 | E | [desolado] É como se todo o meu esforço tivesse sido em vão...
+154600 | E | [desesperado] Não tem... mesmo nenhum jeito?! | sh
+163200 | E | [firme, baixo] Eu quero me tornar um cavaleiro.
+165900 | E | [determinado] Então eu passei a comer menos, dormir menos do que todo mundo...
+168700 | E | [ritmado] balançando a espada, balançando... e balançando.
+189300 | E | [resignado] Mesmo que eu não possa virar um cavaleiro...
+199300 | E | [baixo] posso pelo menos ser... um soldado experiente.
+208800 | E | [narrando] Três anos depois. Hoje. | t=3 ANOS DEPOIS
+210000 | E | [narrando] Divisão Cyprus. Quatro companhias, quatro pelotões, e abaixo disso, quatro esquadrões.
+211900 | E | [irônico] Eu virei comandante de um esquadrão de segunda categoria.
+214600 | E | [cansado] Foi o melhor que eu consegui depois de anos de treino. Mas, ainda assim, soldado do reino é melhor que mercenário andarilho.
+215700 | E | [casual] Ei, Jaxon. Faz a minha ronda da manhã hoje. Me paga depois.
+223800 | R | [rindo] Putz, que bastardo maldoso. Parece um gato selvagem, olha como ele te encara! | zo
+225800 | E | [sério] Rem.
+226900 | R | [desconfiado] Hm? Também vai tentar empurrar alguma coisa pra mim?
+227500 | E | [firme] O Coração da Besta. Eu quero tentar aprender de novo. | t=CORAÇÃO DA BESTA
+232200 | R | [debochado] Você não desistiu da última vez? Acha que vai conseguir agora?
+238000 | E | [tenso] A batalha corpo a corpo começa de novo. E eu ainda não consigo ver a ponta da espada que me atravessa.
+240600 | E | [determinado, baixo] Hoje... | t=DIA 18
