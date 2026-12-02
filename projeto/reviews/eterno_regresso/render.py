@@ -174,13 +174,11 @@ def bubble_img(l, maxw, maxh):
     v = cv2.copyMakeBorder(v, 5, 5, 5, 5, cv2.BORDER_CONSTANT, value=(20, 20, 20))
     _tc[key] = v; return v
 
-def paste_bubble(fr, l, t, cx, y, maxw, maxh, vis):
-    """Balão recortado entra com um 'pop' no topo, se ele não estiver visível no plano."""
+def paste_bubble(fr, l, t, cx, cyb, maxw, maxh, vis):
+    """Balão recortado entra com um 'pop' numa área fora do desenho (centro em cx, cyb)."""
     if 'bub' not in l: return 0
-    cap, cy, vh, vw = vis
-    x0, y0, x1, y1 = l['bub']
-    if cap == l.get('vcap', l['cap']) and y0 > cy - vh / 2 and y1 < cy + vh / 2: return 0
     b = bubble_img(l, maxw, maxh); lt = t - l['start']
+    y = int(cyb - b.shape[0] / 2)
     k = Easing(min(1, lt / 0.22)); s = 0.8 + 0.2 * k
     bb = cv2.resize(b, None, fx=s, fy=s) if s < 0.999 else b
     h, w = bb.shape[:2]; X = cx - w // 2; Y = y + (b.shape[0] - h) // 2
@@ -223,34 +221,39 @@ def frame_yt(t):
     W, H = 1920, 1080; WW = 900; X0 = (W - WW) // 2
     i, l, win, vis, lt = scene(t, WW, H, H * 800 / WW, H / WW)
     bg = cv2.resize(cv2.resize(win[H // 4: H * 3 // 4], (32, 18), interpolation=cv2.INTER_AREA), (W, H), interpolation=cv2.INTER_CUBIC)
-    fr = (bg.astype(np.float32) * 0.33).astype(np.uint8)
+    fr = (bg.astype(np.float32) * 0.30).astype(np.uint8)
     sh = int(math.sin(t * 80) * 10 * (1 - lt / 0.5)) if l.get('sh') and lt < 0.5 else 0
     fr[:, X0 + sh:X0 + sh + WW] = win
     cv2.line(fr, (X0 - 3, 0), (X0 - 3, H), (60, 201, 255), 5); cv2.line(fr, (X0 + WW + 2, 0), (X0 + WW + 2, H), (60, 201, 255), 5)
-    bh = paste_bubble(fr, l, t, W // 2, 34, 1040, 360, vis)
-    draw_title(fr, l, lt, W // 2, 70 + (bh + 10 if bh else 0), WW + 200, 92)
-    draw_caption(fr, t, l, W // 2, 925, 1500, 64)
+    # balão na lateral esquerda, título na lateral direita: nada por cima do desenho
+    paste_bubble(fr, l, t, X0 // 2, 430, X0 - 50, 760, vis)
+    draw_title(fr, l, lt, W - X0 // 2, 120, X0 - 50, 66)
+    draw_caption(fr, t, l, W // 2, 990, 1500, 58)
     cv2.rectangle(fr, (0, 0), (int(W * t / TL['total']), 8), (60, 201, 255), -1)
     return fr
 
+TOPB, ARTH = 390, 1160   # vertical: faixa do balão (0..390), desenho (390..1550), legenda embaixo
 def frame_short(t):
     W, H = 1080, 1920
-    i, l, fr, vis, lt = scene(t, W, H, H * 800 / W, H / W)
-    if l.get('sh') and lt < 0.5:
-        d = int(math.sin(t * 80) * 12 * (1 - lt / 0.5)); fr = np.roll(fr, d, 1)
+    i, l, art, vis, lt = scene(t, W, ARTH, ARTH * 800 / W, ARTH / W)
+    bg = cv2.resize(cv2.resize(art, (18, 32), interpolation=cv2.INTER_AREA), (W, H), interpolation=cv2.INTER_CUBIC)
+    fr = (bg.astype(np.float32) * 0.30).astype(np.uint8)
+    d = int(math.sin(t * 80) * 12 * (1 - lt / 0.5)) if l.get('sh') and lt < 0.5 else 0
+    fr[TOPB:TOPB + ARTH] = np.roll(art, d, 1) if d else art
+    cv2.line(fr, (0, TOPB - 3), (W, TOPB - 3), (60, 201, 255), 5); cv2.line(fr, (0, TOPB + ARTH + 2), (W, TOPB + ARTH + 2), (60, 201, 255), 5)
     ht = t - SHORT[0] if SHORT else 99
-    bh = paste_bubble(fr, l, t, W // 2, 330 if (SHORT and ht < 3.4) else 140, 1000, 460, vis)
     if SHORT and ht < 3.4:
         k = min(1, ht / 0.2) * min(1, (3.4 - ht) / 0.3)
-        rgb, a = text_rgba([(SHORT[2], YEL)], 92, 10, 980)
-        blend(fr, rgb, a, W // 2 - rgb.shape[1] // 2, 120, k)
+        rgb, a = text_rgba([(SHORT[2], YEL)], 80, 9, 1000)
+        blend(fr, rgb, a, W // 2 - rgb.shape[1] // 2, TOPB // 2 - rgb.shape[0] // 2, k)
     else:
-        draw_title(fr, l, lt, W // 2, 170 + (bh + 10 if bh else 0), 1000, 104)
-    draw_caption(fr, t, l, W // 2, 1180, 960, 70)
+        paste_bubble(fr, l, t, W // 2, TOPB // 2 + 4, 1020, TOPB - 40, vis)
+    draw_title(fr, l, lt, W // 2, TOPB + ARTH + 14, 1000, 64)
+    draw_caption(fr, t, l, W // 2, 1710 if not l.get('title') or lt >= 3.2 else 1760, 1000, 62)
     if SHORT and SHORT[1] - t < 3.0:
         k = min(1, (3.0 - (SHORT[1] - t)) / 0.3)
-        prgb, pa = pill('SEGUE A PÁGINA · VÍDEO COMPLETO NO CANAL', YEL, 44)
-        blend(fr, prgb, pa, W // 2 - prgb.shape[1] // 2, 1700, k)
+        prgb, pa = pill('SEGUE A PÁGINA · VÍDEO COMPLETO NO CANAL', YEL, 40)
+        blend(fr, prgb, pa, W // 2 - prgb.shape[1] // 2, 1845, k)
     return fr
 
 def draw_caption(fr, t, l, cx, cy, maxw, sz):
