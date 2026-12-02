@@ -207,12 +207,12 @@ export const L6Bilhete: React.FC<P> = ({start}) => {
 };
 
 /** Celular recebendo/atendendo a ligação de um número desconhecido. */
-const Phone: React.FC<{talking?: number; secs?: number; buzz?: number}> = ({talking, secs = 0, buzz = 0}) => (
+export const Phone: React.FC<{talking?: number; secs?: number; buzz?: number; name?: string}> = ({talking, secs = 0, buzz = 0, name}) => (
   <div style={{position: 'absolute', left: 540 - 300, top: 380, width: 600, height: 1150, borderRadius: 70, background: '#111118', border: '14px solid #22232F', transform: `translateX(${buzz}px) rotate(${buzz * 0.2}deg)`, boxShadow: '0 40px 90px rgba(0,0,0,0.6)', overflow: 'hidden'}}>
     <div style={{position: 'absolute', inset: 0, background: 'linear-gradient(180deg, #2A2F45, #0F1220)'}} />
     <div style={{position: 'absolute', left: 0, right: 0, top: 130, textAlign: 'center', fontFamily: sans, color: C.cream}}>
-      <div style={{width: 170, height: 170, borderRadius: 85, background: '#3A3F55', margin: '0 auto', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 100, fontWeight: 700, color: '#8A90A8'}}>?</div>
-      <div style={{fontSize: 48, fontWeight: 700, marginTop: 30}}>Número desconhecido</div>
+      <div style={{width: 170, height: 170, borderRadius: 85, background: '#3A3F55', margin: '0 auto', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 100, fontWeight: 700, color: '#8A90A8'}}>{name ? name[0] : '?'}</div>
+      <div style={{fontSize: 48, fontWeight: 700, marginTop: 30}}>{name ?? 'Número desconhecido'}</div>
       <div style={{fontSize: 34, opacity: 0.7, marginTop: 10}}>{talking === undefined ? 'chamando…' : `00:${String(Math.floor(secs)).padStart(2, '0')}`}</div>
     </div>
     {talking !== undefined && (

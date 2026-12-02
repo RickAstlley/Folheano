@@ -15,7 +15,7 @@ import {OfficeScene} from '../../holerite01/three/Office3D';
 import {G5Projeto, G7Email} from '../../holerite02a/scenes/Scenes';
 
 type P = {dur: number; start: number};
-const CLOTH: Record<string, string> = {nar2: '#8E7CC3', bia: '#E07A5F', gerente: '#6E2337', paula: '#7FB3D5', arlindo: '#22232F'};
+const CLOTH: Record<string, string> = {nar2: '#8E7CC3', bia: '#E07A5F', gerente: '#6E2337', paula: '#7FB3D5', arlindo: '#22232F', cida: '#2F3B52'};
 
 /** Close de rosto com boca sincronizada (mesmo enquadramento do EP02-A). */
 export const CloseUp: React.FC<{who: Who; expr: Expr; look: {x: number; y: number}; mouth?: number; tears?: number; light?: string; zoom?: number; id: string; children?: React.ReactNode}> = ({who, expr, look, mouth = 0, tears = 0, light = '#5A6E90', zoom = 1, id, children}) => {
@@ -31,6 +31,7 @@ export const CloseUp: React.FC<{who: Who; expr: Expr; look: {x: number; y: numbe
           {who === 'gerente' && <path d="M 450 1292 L 540 1420 L 630 1292 Z" fill="#F2EDE4" />}
           {who === 'arlindo' && <path d="M 470 1292 L 540 1400 L 610 1292 Z" fill="#E8E6E0" />}
           {who === 'arlindo' && <path d="M 528 1310 L 552 1310 L 560 1460 L 540 1490 L 520 1460 Z" fill="#5A1F2B" />}
+          {who === 'cida' && <path d="M 470 1292 L 540 1390 L 610 1292 Z" fill="#F2EDE4" />}
           {who === 'bia' && <rect x={500} y={1330} width={80} height={110} rx={8} fill="#2F3B52" />}
           <g transform="translate(540 820) scale(2.6)">
             <Head who={who} expr={{...expr, mouthOpen: Math.max(expr.mouthOpen, mouth)}} look={look} blink={blink} id={id} light={0.5} />

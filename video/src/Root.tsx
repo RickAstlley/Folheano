@@ -15,6 +15,8 @@ import holerite03aTl from './holerite03a/timeline.json';
 import {Holerite04B} from './holerite04b/Holerite04B';
 import {Holerite05A} from './holerite05a/Holerite05A';
 import holerite05aTl from './holerite05a/timeline.json';
+import {Holerite05B} from './holerite05b/Holerite05B';
+import holerite05bTl from './holerite05b/timeline.json';
 import holerite04bTl from './holerite04b/timeline.json';
 
 export const RemotionRoot: React.FC = () => (
@@ -35,5 +37,6 @@ export const RemotionRoot: React.FC = () => (
   <Composition id="HOLERITE-EP03-A" component={Holerite03A} durationInFrames={holerite03aTl.durationInFrames} fps={30} width={1080} height={1920} />
   <Composition id="HOLERITE-EP04-B" component={Holerite04B} durationInFrames={holerite04bTl.durationInFrames} fps={30} width={1080} height={1920} />
     <Composition id="HOLERITE-EP05-A" component={Holerite05A} durationInFrames={holerite05aTl.durationInFrames} fps={30} width={1080} height={1920} />
+      <Composition id="HOLERITE-EP05-B" component={Holerite05B} durationInFrames={holerite05bTl.durationInFrames} fps={30} width={1080} height={1920} />
     </>
 );
