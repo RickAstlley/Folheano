@@ -47,6 +47,9 @@ Arquivos desta série: `Demitida_por_audio_EP01.mp4`, `Demitida_por_audio_EP02-A
 EP02-B (opção B: não assina, vai à advogada, Rita manda o áudio, a notificação extrajudicial com o áudio transcrito entrega tudo, Marcelo ameaça descobrir quem mandou, empresa oferece R$ 25 mil para desistir e Rita avisa que o celular dela é o próximo) em `roteiros/Demitida_por_audio_EP02-B.md`, código `video/src/demitida02b`. Dilema: A aceita os R$ 25 mil / B recusa e entra na justiça mesmo arriscando a Rita.
 EP03-B (opção B: recusa; o Marcelo recolhe os celulares, a Rita apaga tudo antes e ele não acha prova, só desconfia; o relógio da Rita gravou a ordem dele; ele viu o relógio piscando e ameaça levar a Rita à delegacia) em `roteiros/Demitida_por_audio_EP03-B.md`, código `video/src/demitida03b`. Dilema: A retira o processo para proteger a Rita / B mantém o processo e usa a gravação.
 
+## O Regressor (recap de mangá)
+Recap narrado de *Cavaleiro em Eterna Regressão* (오늘만 사는 기사), um capítulo por vídeo. Referência de formato: vídeo do cap. 1 na pasta "Eterno Regresso" do Drive (painel em tela cheia com câmera lenta, legenda palavra por palavra no meio, barra amarela no topo, títulos tipo "33ª VEZ", fim com "SEGUE A PÁGINA" + "TENTATIVA N"). Voz: ElevenLabs "Leo Antonio — Narrator" (`QyWUOLLpCqeUq1ZnuAup`), `eleven_v4`. Cap. 2: roteiro em `roteiros/O_regressor_CAP02.md`, código em `video/src/regressor02`, páginas em `video/public/regressor02/pages`. Arquivos: `O_Regressor_CAP02.mp4`, `O_Regressor_CAP03.mp4`…
+
 ## Validação (dia 8)
 Retenção > 40% (ótimo > 60%), taxa de voto > 0,5% (ótimo > 1%), retorno estável ou crescendo. Regras de decisão na seção 5 do PDF.
 
