@@ -2,3 +2,7 @@ node_modules/
 .DS_Store
 out/
 *.mp4
+projeto/curiosidades/*/chk/
+projeto/curiosidades/*/*.mp3
+projeto/curiosidades/*/*.wav
+projeto/curiosidades/*/w[0-9].json
