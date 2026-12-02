@@ -67,7 +67,7 @@ const SHOTS = [
   [3, 103, {y: 97300, w: 800, y2: 97000, sfx: 'batida'}],
   [3, 105, {y: 100100, w: 800, w2: 720}],
   [3, 118, {y: 102200, w: 800, w2: 720}],
-  [3, 125, {y: 103650, w: 620, w2: 560, title: '+10 VEZES', titleColor: 'yellow'}],
+  [3, 125, {y: 103740, w: 620, w2: 600, title: '+10 VEZES', titleColor: 'yellow'}],
   [3, 138, {y: 104289, w: 800, w2: 700}],
   [3, 150, {kind: 'end'}],
   [3, 168, {y: 9950, w: 800, w2: 640, title: 'TENTATIVA 34', titleColor: 'red', sfx: 'impacto'}],
