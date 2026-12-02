@@ -1,0 +1,264 @@
+{
+ "fps": 30,
+ "durationInFrames": 2581,
+ "events": [
+  {
+   "kind": "hook",
+   "audio": "hook_fast",
+   "start": 0,
+   "audioDur": 3.448163
+  },
+  {
+   "kind": "msg",
+   "from": "rafa",
+   "chat": "rafa",
+   "text": "Amor, vou ficar até mais tarde no trabalho hoje 😩",
+   "audio": "r1",
+   "scene": "rafa",
+   "expr": "neutral",
+   "typingDur": 1,
+   "typingStart": 2.598163,
+   "start": 3.598163,
+   "audioDur": 3.63102
+  },
+  {
+   "kind": "msg",
+   "from": "bia",
+   "chat": "rafa",
+   "text": "Poxa… tudo bem. Bom trabalho ❤️",
+   "audio": "b1",
+   "scene": "bia",
+   "expr": "sad",
+   "typingDur": 1.175,
+   "typingStart": 7.479183,
+   "start": 8.654183,
+   "audioDur": 3.395918
+  },
+  {
+   "kind": "msg",
+   "from": "rafa",
+   "chat": "rafa",
+   "text": "Te amo",
+   "audio": "r2",
+   "scene": "bia",
+   "expr": "helpful",
+   "typingDur": 0.7,
+   "typingStart": 12.300101,
+   "start": 13.000100999999999,
+   "audioDur": 1.227755
+  },
+  {
+   "kind": "msg",
+   "from": "rafa",
+   "chat": "rafa",
+   "text": "Já tô saindo. Ela acha que eu tô no trabalho 😂",
+   "audio": "r3",
+   "scene": "rafa",
+   "expr": "laugh",
+   "bomb": true,
+   "id": "bomba",
+   "typingDur": 0.7,
+   "typingStart": 14.477856,
+   "start": 15.177855999999998,
+   "audioDur": 4.04898
+  },
+  {
+   "kind": "think",
+   "text": "Ela… quem?",
+   "audio": "t1",
+   "scene": "bia",
+   "expr": "shock",
+   "start": 19.476836,
+   "audioDur": 1.724082
+  },
+  {
+   "kind": "think",
+   "text": "Ele apagou.",
+   "audio": "t2",
+   "scene": "bia",
+   "expr": "tense",
+   "deletes": "bomba",
+   "start": 21.400917999999997,
+   "audioDur": 1.306122
+  },
+  {
+   "kind": "msg",
+   "from": "rafa",
+   "chat": "rafa",
+   "text": "Ops, mandei errado kkkk era pro grupo do futebol ⚽",
+   "audio": "r4",
+   "scene": "rafa",
+   "expr": "nervous",
+   "typingDur": 0.7,
+   "typingStart": 22.90704,
+   "start": 23.607039999999998,
+   "audioDur": 5.250612
+  },
+  {
+   "kind": "think",
+   "text": "Futebol… às dez da noite?",
+   "audio": "t3",
+   "scene": "bia",
+   "expr": "serious",
+   "start": 29.107651999999998,
+   "audioDur": 2.847347
+  },
+  {
+   "kind": "think",
+   "text": "Ele não joga futebol há dois anos.",
+   "audio": "t6",
+   "scene": "bia",
+   "expr": "serious",
+   "start": 32.154999,
+   "audioDur": 2.690612
+  },
+  {
+   "kind": "msg",
+   "from": "bia",
+   "chat": "rafa",
+   "text": "Ah, tudo bem kkk. Bom trabalho, amor 😊",
+   "audio": "b2",
+   "scene": "bia",
+   "expr": "fake",
+   "typingDur": 1.3,
+   "typingStart": 35.045610999999994,
+   "start": 36.34561099999999,
+   "audioDur": 3.082449
+  },
+  {
+   "kind": "think",
+   "text": "Mentiroso.",
+   "audio": "t4",
+   "scene": "bia",
+   "expr": "angry",
+   "flash": true,
+   "start": 39.67805999999999,
+   "audioDur": 1.802449
+  },
+  {
+   "kind": "msg",
+   "from": "bia",
+   "chat": "rafa",
+   "text": "Amor, me manda uma foto do escritório? Tô com saudade 🥺",
+   "audio": "b4",
+   "scene": "bia",
+   "expr": "fake",
+   "typingDur": 1.3,
+   "typingStart": 41.68050899999999,
+   "start": 42.980508999999984,
+   "audioDur": 3.970612
+  },
+  {
+   "kind": "msg",
+   "from": "rafa",
+   "chat": "rafa",
+   "text": "Tô sem bateria, amor. Depois te ligo ❤️",
+   "audio": "r5",
+   "scene": "rafa",
+   "expr": "nervous",
+   "hesitate": true,
+   "typingDur": 2.8,
+   "typingStart": 47.201120999999986,
+   "start": 50.00112099999998,
+   "audioDur": 3.239184
+  },
+  {
+   "kind": "think",
+   "text": "Ele tá fugindo.",
+   "audio": "t7",
+   "scene": "bia",
+   "expr": "tense",
+   "start": 53.490304999999985,
+   "audioDur": 1.724082
+  },
+  {
+   "kind": "notify",
+   "chat": "outra",
+   "text": "Oi. Você é a namorada do Rafa?",
+   "start": 55.414386999999984
+  },
+  {
+   "kind": "msg",
+   "from": "outra",
+   "chat": "outra",
+   "split": [
+    "Oi. Você é a namorada do Rafa?",
+    "Acho que a gente namora o mesmo cara."
+   ],
+   "splitAt": 0.42,
+   "audio": "o1",
+   "scene": "outra",
+   "bomb": true,
+   "typingDur": 0.7,
+   "typingStart": 56.71438699999998,
+   "start": 57.414386999999984,
+   "audioDur": 6.347755
+  },
+  {
+   "kind": "msg",
+   "from": "outra",
+   "chat": "outra",
+   "text": "Você conhece essa camisa?",
+   "photo": true,
+   "audio": "o3",
+   "scene": "outra",
+   "typingDur": 1.2,
+   "typingStart": 64.01214199999998,
+   "start": 65.21214199999999,
+   "audioDur": 3.317551
+  },
+  {
+   "kind": "think",
+   "text": "Fui eu que dei essa camisa pra ele.",
+   "audio": "t8",
+   "scene": "bia",
+   "expr": "sad",
+   "start": 68.77969299999998,
+   "audioDur": 2.847347
+  },
+  {
+   "kind": "msg",
+   "from": "bia",
+   "chat": "outra",
+   "text": "Onde você tá?",
+   "audio": "b3",
+   "scene": "bia",
+   "expr": "shock",
+   "typingDur": 0.7250000000000001,
+   "typingStart": 71.82703999999998,
+   "start": 72.55203999999998,
+   "audioDur": 1.959184
+  },
+  {
+   "kind": "msg",
+   "from": "outra",
+   "chat": "outra",
+   "split": [
+    "No bar da esquina da sua casa.",
+    "Ele tá aqui comigo. Agora."
+   ],
+   "splitAt": 0.5,
+   "audio": "o2",
+   "scene": "outra",
+   "bomb": true,
+   "typingDur": 0.7,
+   "typingStart": 74.76122399999997,
+   "start": 75.46122399999997,
+   "audioDur": 4.91102
+  },
+  {
+   "kind": "think",
+   "text": "Eu vou até lá.",
+   "audio": "t5",
+   "scene": "bia",
+   "expr": "determined",
+   "standUp": true,
+   "start": 80.62224399999997,
+   "audioDur": 1.48898
+  },
+  {
+   "kind": "end",
+   "start": 82.51122399999997
+  }
+ ]
+}

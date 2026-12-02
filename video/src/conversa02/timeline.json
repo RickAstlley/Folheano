@@ -1,0 +1,257 @@
+{
+ "fps": 30,
+ "durationInFrames": 2390,
+ "events": [
+  {
+   "kind": "hook",
+   "start": 0,
+   "audioDur": 3.2
+  },
+  {
+   "kind": "msg",
+   "from": "sogra",
+   "chat": "sogra",
+   "text": "Boa noite, minha nora linda! Já provou o vestido? 👰🌻",
+   "scene": "sogra",
+   "expr": "helpful",
+   "typingDur": 0.8,
+   "typingStart": 3,
+   "start": 3.8,
+   "audioDur": 3.7079999999999997
+  },
+  {
+   "kind": "msg",
+   "from": "lu",
+   "chat": "sogra",
+   "text": "Provei hoje! Ficou perfeito ❤️",
+   "scene": "lu",
+   "expr": "helpful",
+   "typingDur": 1.2,
+   "typingStart": 7.507999999999999,
+   "start": 8.707999999999998,
+   "audioDur": 2.46
+  },
+  {
+   "kind": "msg",
+   "from": "sogra",
+   "chat": "sogra",
+   "text": "Filho, ela não pode descobrir antes de sábado.",
+   "scene": "sogra",
+   "expr": "serious",
+   "bomb": true,
+   "typingDur": 0.8,
+   "typingStart": 11.168,
+   "start": 11.968,
+   "audioDur": 3.292
+  },
+  {
+   "kind": "think",
+   "text": "Descobrir… o quê?",
+   "scene": "lu",
+   "expr": "shock",
+   "start": 15.26,
+   "audioDur": 1.884
+  },
+  {
+   "kind": "msg",
+   "from": "sogra",
+   "chat": "sogra",
+   "text": "Aiii, era pro Léo! É surpresa da festa 🥰",
+   "scene": "sogra",
+   "expr": "nervous",
+   "hesitate": true,
+   "typingDur": 2.8,
+   "typingStart": 17.294,
+   "start": 20.094,
+   "audioDur": 3.032
+  },
+  {
+   "kind": "think",
+   "text": "Ela digitou e apagou três vezes.",
+   "scene": "lu",
+   "expr": "serious",
+   "start": 23.126,
+   "audioDur": 2.6639999999999997
+  },
+  {
+   "kind": "switch",
+   "chat": "leo",
+   "start": 25.94
+  },
+  {
+   "kind": "msg",
+   "from": "lu",
+   "chat": "leo",
+   "text": "Amor, que surpresa é essa de sábado? 👀",
+   "scene": "lu",
+   "expr": "fake",
+   "typingDur": 1.4,
+   "typingStart": 26.44,
+   "start": 27.84,
+   "audioDur": 2.928
+  },
+  {
+   "kind": "msg",
+   "from": "leo",
+   "chat": "leo",
+   "text": "Que surpresa?",
+   "scene": "leo",
+   "expr": "neutral",
+   "typingDur": 0.8,
+   "typingStart": 30.768,
+   "start": 31.568,
+   "audioDur": 1.576
+  },
+  {
+   "kind": "think",
+   "text": "Ele não sabe de surpresa nenhuma.",
+   "scene": "lu",
+   "expr": "tense",
+   "start": 33.144,
+   "audioDur": 2.716
+  },
+  {
+   "kind": "msg",
+   "from": "lu",
+   "chat": "leo",
+   "text": "Sua mãe mandou isso pra mim. Era pra você.",
+   "photo": "print",
+   "scene": "lu",
+   "expr": "serious",
+   "typingDur": 1,
+   "typingStart": 36.01,
+   "start": 37.01,
+   "audioDur": 4.683999999999999
+  },
+  {
+   "kind": "msg",
+   "from": "leo",
+   "chat": "leo",
+   "text": "Apaga isso. AGORA.",
+   "scene": "leo",
+   "expr": "angry",
+   "bomb": true,
+   "typingDur": 0.8,
+   "typingStart": 41.693999999999996,
+   "start": 42.49399999999999,
+   "audioDur": 1.8359999999999999
+  },
+  {
+   "kind": "think",
+   "text": "Por que ele tá com medo?",
+   "scene": "lu",
+   "expr": "tense",
+   "start": 44.32999999999999,
+   "audioDur": 2.248
+  },
+  {
+   "kind": "msg",
+   "from": "leo",
+   "chat": "leo",
+   "text": "Tô dirigindo, amor. Depois te explico ❤️",
+   "scene": "leo",
+   "expr": "nervous",
+   "typingDur": 0.8,
+   "typingStart": 46.727999999999994,
+   "start": 47.52799999999999,
+   "audioDur": 2.98
+  },
+  {
+   "kind": "think",
+   "text": "Ele saiu do online. Na hora.",
+   "scene": "lu",
+   "expr": "worried",
+   "start": 50.50799999999999,
+   "audioDur": 2.456
+  },
+  {
+   "kind": "notify",
+   "chat": "marina",
+   "name": "+55 21 9•••-••03",
+   "text": "Não casa sábado.",
+   "switch": true,
+   "start": 53.11399999999999
+  },
+  {
+   "kind": "msg",
+   "from": "marina",
+   "chat": "marina",
+   "split": [
+    "Não casa sábado.",
+    "Ele não pode casar com você."
+   ],
+   "scene": "marina",
+   "bomb": true,
+   "typingDur": 0.8,
+   "typingStart": 54.71399999999999,
+   "start": 55.51399999999999,
+   "audioDur": 3.84
+  },
+  {
+   "kind": "msg",
+   "from": "lu",
+   "chat": "marina",
+   "text": "Quem é você?",
+   "scene": "lu",
+   "expr": "shock",
+   "typingDur": 0.75,
+   "typingStart": 59.353999999999985,
+   "start": 60.103999999999985,
+   "audioDur": 1.524
+  },
+  {
+   "kind": "msg",
+   "from": "marina",
+   "chat": "marina",
+   "text": "A esposa dele. Desde 2019.",
+   "photo": "certidao",
+   "scene": "marina",
+   "bomb": true,
+   "typingDur": 1,
+   "typingStart": 61.627999999999986,
+   "start": 62.627999999999986,
+   "audioDur": 3.852
+  },
+  {
+   "kind": "think",
+   "text": "Esposa?!",
+   "scene": "lu",
+   "expr": "shock",
+   "flash": true,
+   "start": 66.47999999999999,
+   "audioDur": 1.5
+  },
+  {
+   "kind": "msg",
+   "from": "marina",
+   "chat": "marina",
+   "text": "E a mãe dele sabe de tudo.",
+   "scene": "marina",
+   "bomb": true,
+   "typingDur": 0.8,
+   "typingStart": 68.13,
+   "start": 68.92999999999999,
+   "audioDur": 2.252
+  },
+  {
+   "kind": "notify",
+   "chat": "sogra",
+   "name": "Dona Célia 🌻",
+   "text": "Filho, ela já falou com a Lu? 😰",
+   "start": 71.18199999999999
+  },
+  {
+   "kind": "think",
+   "text": "Ela errou de número… de novo.",
+   "scene": "lu",
+   "expr": "determined",
+   "standUp": true,
+   "start": 72.78199999999998,
+   "audioDur": 2.508
+  },
+  {
+   "kind": "end",
+   "start": 75.63999999999999
+  }
+ ]
+}
