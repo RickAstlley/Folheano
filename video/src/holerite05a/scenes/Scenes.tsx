@@ -104,7 +104,7 @@ export const Q2Recap: React.FC<P> = ({dur}) => {
 };
 
 /** Estacionamento vazio, o carro preto de frente. */
-const Parking: React.FC<{lights: number; dim?: number}> = ({lights, dim = 0}) => (
+export const Parking: React.FC<{lights: number; dim?: number}> = ({lights, dim = 0}) => (
   <AbsoluteFill style={{background: '#070910'}}>
     <svg width={1080} height={1920}>
       <defs>
@@ -149,7 +149,7 @@ const Parking: React.FC<{lights: number; dim?: number}> = ({lights, dim = 0}) =>
 );
 
 /** Tela do gravador do celular. */
-const Recorder: React.FC<{secs: number; level: number}> = ({secs, level}) => (
+export const Recorder: React.FC<{secs: number; level: number}> = ({secs, level}) => (
   <div style={{position: 'absolute', left: 540 - 230, top: 300, width: 460, height: 820, borderRadius: 60, background: '#111118', border: '12px solid #22232F', overflow: 'hidden'}}>
     <div style={{position: 'absolute', inset: 0, background: 'linear-gradient(180deg, #1C1E2B, #0C0D14)'}} />
     <div style={{position: 'absolute', left: 0, right: 0, top: 110, textAlign: 'center', fontFamily: sans, color: C.cream}}>
@@ -170,7 +170,7 @@ const Recorder: React.FC<{secs: number; level: number}> = ({secs, level}) => (
 );
 
 /** Selo "● REC" no canto. */
-const Rec: React.FC<{secs: number}> = ({secs}) => (
+export const Rec: React.FC<{secs: number}> = ({secs}) => (
   <div style={{position: 'absolute', right: 1080 - SAFE.right, top: SAFE.top - 40, display: 'flex', alignItems: 'center', gap: 14, fontFamily: sans, fontWeight: 800, fontSize: 40, color: C.cream, background: 'rgba(0,0,0,0.5)', padding: '10px 22px', borderRadius: 14}}>
     <div style={{width: 26, height: 26, borderRadius: 13, background: '#E5484D', opacity: Math.floor(secs * 2) % 2 ? 0.25 : 1}} />
     REC {String(Math.floor(secs / 60)).padStart(2, '0')}:{String(Math.floor(secs % 60)).padStart(2, '0')}
