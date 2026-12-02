@@ -32,8 +32,19 @@ class Strip:
             self.off.append(y); self.hs.append(h); y += h
         self.H = y; self.cache = {}
         cj = os.path.join(D, 'crops', cap + '.json')
-        self.wm = json.load(open(cj)).get('wmrect', []) if os.path.exists(cj) else []
-    def page(self, i):
+        cj_ = json.load(open(cj)) if os.path.exists(cj) else {}
+        self.wm = cj_.get('wmrect', [])
+        used = USED_BUB.get(cap, set())   # balões que viram recorte ao lado: o texto sai do desenho
+        self.blank = [b for b in cj_.get('bubbles', []) if (b['x0'], b['by0']) in used]
+        self.bubs = cj_.get('bubbles', [])
+    def page(self, i, raw=False):
+        if raw:   # sem apagar o texto dos balões (para o recorte ao lado)
+            k = ('raw', i)
+            if k not in self.cache:
+                b = self.blank; self.blank = []; self.cache.pop(i, None)
+                self.cache[k] = self.page(i); self.cache.pop(i, None); self.blank = b
+                if len(self.cache) > 10: self.cache.pop(next(iter(self.cache)))
+            return self.cache[k]
         if i not in self.cache:
             im = cv2.imread(self.files[i])
             if im.shape[1] != 800: im = cv2.resize(im, (800, round(im.shape[0] * 800 / im.shape[1])), interpolation=cv2.INTER_AREA)
@@ -43,10 +54,12 @@ class Strip:
                     a, b = max(0, y0 - o - 8), min(im.shape[0], y1 - o + 8)
                     m = np.zeros((b - a, 800), np.uint8); m[max(0, y0 - o) - a:min(im.shape[0], y1 - o) - a, x0:x1] = 255
                     im[a:b] = cv2.inpaint(im[a:b], m, 6, cv2.INPAINT_TELEA)
+            for b in self.blank:
+                if b['by1'] > o and b['by0'] < o + im.shape[0]: blank_bubble(im, b, o)
             self.cache[i] = im
             if len(self.cache) > 8: self.cache.pop(next(iter(self.cache)))
         return self.cache[i]
-    def view(self, cy, vh, vw=800, cx=400):
+    def view(self, cy, vh, vw=800, cx=400, raw=False):
         vh = int(min(vh, self.H)); y0 = int(min(max(0, cy - vh / 2), self.H - vh))
         vw = int(min(vw, 800)); x0 = int(min(max(0, cx - vw / 2), 800 - vw))
         out = np.zeros((vh, vw, 3), np.uint8)
@@ -54,8 +67,47 @@ class Strip:
             ph = self.hs[i]
             if o >= y0 + vh or o + ph <= y0: continue
             a, b = max(y0, o), min(y0 + vh, o + ph)
-            out[a - y0:b - y0] = self.page(i)[a - o:b - o, x0:x0 + vw]
+            out[a - y0:b - y0] = self.page(i, raw)[a - o:b - o, x0:x0 + vw]
         return out
+def important(l): return 'bub' in l and bool(l.get('zo') or l.get('sh') or l.get('fl'))
+USED_BUB, KEEP_BUB = {}, {}   # USED: texto sai do desenho e vai pro recorte; KEEP: fala importante, fica no balão
+for _l in LINES:
+    if 'bub' in _l:
+        (KEEP_BUB if important(_l) else USED_BUB).setdefault(_l.get('vcap', _l['cap']), set()).add((_l['bub'][0], _l['bub'][1]))
+
+def blank_bubble(im, b, o):
+    """Pinta por dentro o texto do balão (fica só o balão branco). Caixa sem contorno: só se o fundo for claro."""
+    H = im.shape[0]
+    y0, y1 = max(0, b['by0'] - o), min(H, b['by1'] - o); x0, x1 = b['x0'], b['x1']
+    if y1 - y0 < 12 or x1 - x0 < 12: return
+    reg = im[y0:y1, x0:x1]; g = cv2.cvtColor(reg, cv2.COLOR_BGR2GRAY)
+    if b.get('closed'):
+        wh = (g > 205).astype(np.uint8)
+        n, lab, st, _ = cv2.connectedComponentsWithStats(wh, 4)
+        if n < 2: return
+        ty0, ty1 = max(0, b['y'] - o - y0), min(y1 - y0, b['y2'] - o - y0)
+        band = lab[ty0:ty1] if ty1 > ty0 else lab
+        cnt = np.bincount(band.ravel(), minlength=n); cnt[0] = 0
+        k = int(cnt.argmax())
+        if cnt[k] == 0: return
+        comp = (lab == k).astype(np.uint8)
+        # buracos do balão = letras
+        inv = (1 - comp).astype(np.uint8); ff = inv.copy(); h, w = ff.shape
+        mask = np.zeros((h + 2, w + 2), np.uint8)
+        for yy, xx in ((0, 0), (0, w - 1), (h - 1, 0), (h - 1, w - 1)):
+            if ff[yy, xx] == 1: cv2.floodFill(ff, mask, (xx, yy), 2)
+        holes = (ff == 1).astype(np.uint8)
+        if holes.sum() > 0.6 * comp.sum(): return
+        holes = cv2.dilate(holes, np.ones((3, 3), np.uint8)) & (1 - (ff == 2).astype(np.uint8))
+        col = np.median(reg[comp > 0], axis=0)
+        reg[holes > 0] = col
+    else:
+        ty0, ty1 = max(0, b['y'] - o - y0 - 6), min(y1 - y0, b['y2'] - o - y0 + 6)
+        r = reg[ty0:ty1, 14:-14]; gg = g[ty0:ty1, 14:-14]
+        if r.size == 0 or (gg > 200).mean() < 0.62: return
+        m = cv2.dilate((gg < 200).astype(np.uint8), np.ones((3, 3), np.uint8))
+        r[m > 0] = np.median(r[gg > 200], axis=0)
+
 STRIPS = {}
 def strip(cap):
     if cap not in STRIPS:
@@ -139,8 +191,55 @@ for l in LINES: l['blocks'] = cap_blocks(l)
 
 def ease(x): x = min(1, max(0, x)); return x * x * (3 - 2 * x)
 
-def view_of(l, t, vh0, aspect):
-    """Plano de uma fala: (cap, cy, vh, vw). Mostra o painel com desenho; se for alto, desce por ele."""
+SHOTS = TL.get('shots') or []
+SHOT_T = np.array([s[0] for s in SHOTS]) if SHOTS else None
+def shot_at(t):
+    return max(0, int(np.searchsorted(SHOT_T, t, 'right')) - 1)
+
+_focus = {}
+def focus(cap, y0, y1):
+    """Caixa do desenho dentro do quadro (sem papel branco e sem balões, menos os das falas importantes)."""
+    k = (cap, y0, y1)
+    if k in _focus: return _focus[k]
+    S = strip(cap); v = S.view((y0 + y1) / 2, y1 - y0)
+    hsv = cv2.cvtColor(v, cv2.COLOR_BGR2HSV)
+    m = ((hsv[..., 2] < 225) | (hsv[..., 1] > 45)).astype(np.uint8)
+    keep = KEEP_BUB.get(cap, set())
+    for b in S.bubs:
+        if b['by1'] > y0 and b['by0'] < y1 and (b['x0'], b['by0']) not in keep:
+            m[max(0, b['by0'] - y0):max(0, b['by1'] - y0), b['x0']:b['x1']] = 0
+    m = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((7, 7), np.uint8))
+    m[:, :6] = 0; m[:, -6:] = 0
+    r, c = m.sum(1).astype(float), m.sum(0).astype(float)
+    if r.sum() < 0.05 * m.size: _focus[k] = (0, 0, 800, y1 - y0); return _focus[k]
+    def span(p):
+        cs = np.cumsum(p) / p.sum(); return int(np.searchsorted(cs, 0.03)), int(np.searchsorted(cs, 0.97)) + 1
+    fy0, fy1 = span(r); fx0, fx1 = span(c)
+    pad = 0.05
+    fx0, fx1 = max(0, fx0 - (fx1 - fx0) * pad), min(800, fx1 + (fx1 - fx0) * pad)
+    fy0, fy1 = max(0, fy0 - (fy1 - fy0) * pad), min(y1 - y0, fy1 + (fy1 - fy0) * pad)
+    fy0 += y0; fy1 += y0
+    for b in S.bubs:   # fala importante: o balão inteiro fica no quadro
+        if (b['x0'], b['by0']) in keep and b['by1'] > y0 and b['by0'] < y1:
+            fx0, fx1 = min(fx0, b['x0']), max(fx1, b['x1']); fy0, fy1 = min(fy0, max(y0, b['by0'])), max(fy1, min(y1, b['by1']))
+    _focus[k] = (fx0, fy0, fx1, fy1)
+    if len(_focus) > 200: _focus.pop(next(iter(_focus)))
+    return _focus[k]
+
+def view_of(l, t, vh0, aspect, si=None):
+    """Plano: (cap, cy, vh, vw). Mostra o quadro com desenho; se for alto, desce por ele durante o plano."""
+    if si is not None:
+        s = SHOTS[si]; a = s[0]; b = SHOTS[si + 1][0] if si + 1 < len(SHOTS) else TL['total']
+        u = ease((t - a) / max(0.01, b - a)); cap = s[1]
+        fx0, fy0, fx1, fy1 = focus(cap, s[2], s[3]); fw, fh = fx1 - fx0, fy1 - fy0
+        vw0 = vh0 / aspect
+        z = min(vh0 / fh, vw0 / fw, 1.6) if fh > 0 and fw > 0 else 1.0
+        z = max(1.0, z)
+        vh = vh0 / z
+        if fh <= vh: cy = (fy0 + fy1) / 2
+        else: cy = fy0 + vh / 2 + (fh - vh) * u          # quadro alto: desce pelo desenho
+        z2 = z * (1 + 0.05 * u); vh = vh0 / z2
+        return cap, cy, vh, vh / aspect, (fx0 + fx1) / 2
     u = ease((t - l['start']) / max(0.01, l['end'] - l['start']))
     cap = l.get('vcap', l['cap'])
     if 'pan' in l:
@@ -155,9 +254,10 @@ def view_of(l, t, vh0, aspect):
     vh = vh0 / z
     return cap, cy, vh, vh / aspect
 
-def grab(l, t, vh0, aspect, W, H):
-    cap, cy, vh, vw = view_of(l, t, vh0, aspect)
-    v = strip(cap).view(cy, vh, min(800, vw), l.get('x', 400))
+def grab(l, t, vh0, aspect, W, H, si=None):
+    r = view_of(l, t, vh0, aspect, si)
+    cap, cy, vh, vw = r[:4]; cx = r[4] if len(r) > 4 else l.get('x', 400)
+    v = strip(cap).view(cy, vh, min(800, vw), cx)
     return cv2.resize(v, (W, H), interpolation=cv2.INTER_LINEAR), (cap, cy, vh, vw)
 
 def current(t):
@@ -168,7 +268,7 @@ def bubble_img(l, maxw, maxh):
     x0, y0, x1, y1 = l['bub']; cap = l.get('vcap', l['cap'])
     key = ('bub', l['id'], maxw)
     if key in _tc: return _tc[key]
-    v = strip(cap).view((y0 + y1) / 2, y1 - y0, x1 - x0, (x0 + x1) / 2)
+    v = strip(cap).view((y0 + y1) / 2, y1 - y0, x1 - x0, (x0 + x1) / 2, raw=True)
     sc = min(maxw / v.shape[1], maxh / v.shape[0], 1.6)
     v = cv2.resize(v, (max(2, int(v.shape[1] * sc)), max(2, int(v.shape[0] * sc))), interpolation=cv2.INTER_CUBIC)
     v = cv2.copyMakeBorder(v, 5, 5, 5, 5, cv2.BORDER_CONSTANT, value=(20, 20, 20))
@@ -176,7 +276,7 @@ def bubble_img(l, maxw, maxh):
 
 def paste_bubble(fr, l, t, cx, cyb, maxw, maxh, vis):
     """Balão recortado entra com um 'pop' numa área fora do desenho (centro em cx, cyb)."""
-    if 'bub' not in l: return 0
+    if 'bub' not in l or important(l): return 0
     b = bubble_img(l, maxw, maxh); lt = t - l['start']
     y = int(cyb - b.shape[0] / 2)
     k = Easing(min(1, lt / 0.22)); s = 0.8 + 0.2 * k
@@ -197,16 +297,27 @@ STARTS = np.array([l['start'] for l in LINES])
 SHORT = None  # (t0, t1, gancho) quando renderiza um corte vertical
 
 def scene(t, W, H, vh0, aspect):
-    """Imagem do plano atual, com troca suave (0,25 s) quando o plano muda."""
+    """Imagem do plano atual, com troca suave quando o quadro muda (mais curta em montagem rápida)."""
     i, l = current(t)
-    img, vis = grab(l, t, vh0, aspect, W, H)
     lt = t - l['start']
-    if i > 0 and lt < 0.25:
-        p = LINES[i - 1]
-        if ('pan' in p and 'pan' in l and p['pan'] != l['pan']) or p.get('vcap', p['cap']) != l.get('vcap', l['cap']):
-            prev, _ = grab(p, min(t, p['end']), vh0, aspect, W, H)
-            img = cv2.addWeighted(prev, 1 - lt / 0.25, img, lt / 0.25, 0)
-    if l.get('fl') and lt < 0.2: img = cv2.addWeighted(img, 1 - (0.2 - lt) * 3.5, np.full_like(img, 255), (0.2 - lt) * 3.5, 0)
+    if SHOTS:
+        si = shot_at(t); img, vis = grab(l, t, vh0, aspect, W, H, si)
+        st = t - SHOTS[si][0]
+        if si > 0:
+            plen = SHOTS[si][0] - SHOTS[si - 1][0]
+            nlen = (SHOTS[si + 1][0] if si + 1 < len(SHOTS) else TL['total']) - SHOTS[si][0]
+            xf = 0.18 if min(plen, nlen) > 0.9 else 0.08
+            if st < xf:
+                prev, _ = grab(l, SHOTS[si][0] - 0.001, vh0, aspect, W, H, si - 1)
+                img = cv2.addWeighted(prev, 1 - st / xf, img, st / xf, 0)
+    else:
+        img, vis = grab(l, t, vh0, aspect, W, H)
+        if i > 0 and lt < 0.25:
+            p = LINES[i - 1]
+            if ('pan' in p and 'pan' in l and p['pan'] != l['pan']) or p.get('vcap', p['cap']) != l.get('vcap', l['cap']):
+                prev, _ = grab(p, min(t, p['end']), vh0, aspect, W, H)
+                img = cv2.addWeighted(prev, 1 - lt / 0.25, img, lt / 0.25, 0)
+    if l.get('fl') and 0 <= lt < 0.2: img = cv2.addWeighted(img, 1 - (0.2 - lt) * 3.5, np.full_like(img, 255), (0.2 - lt) * 3.5, 0)
     return i, l, img, vis, lt
 
 def draw_title(fr, l, lt, cx, y, maxw, sz):
