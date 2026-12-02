@@ -10,17 +10,17 @@ Mais de cem mortes depois, ele aprende uma estocada com quem o matou, arranca a 
 Os 11 primeiros capítulos (do prólogo ao capítulo 10) de Cavaleiro em Eterna Regressão, narrados em primeira pessoa pelo Encrid, com uma voz pra cada personagem.
 
 00:00 Abertura
-00:24 Capítulo 0 — O dia que se repete
-02:22 Capítulo 1 — A 17ª morte e o barqueiro
-06:29 Capítulo 2 — O amuleto e a misericórdia
-10:27 Capítulo 3 — Os mortos não têm amanhã
-12:43 Capítulo 4 — O machado do Rem
-14:10 Capítulo 5 — A fada e o Krang
-16:43 Capítulo 6 — Os assassinos
-18:47 Capítulo 7 — Olhos na nuca
-20:35 Capítulo 8 — A morte sem rosto
-21:37 Capítulo 9 — O esquadrão
-22:48 Capítulo 10 — Enviado aos batedores
+00:30 Capítulo 0 — O dia que se repete
+02:31 Capítulo 1 — A 17ª morte e o barqueiro
+06:38 Capítulo 2 — O amuleto e a misericórdia
+10:36 Capítulo 3 — Os mortos não têm amanhã
+12:52 Capítulo 4 — O machado do Rem
+14:19 Capítulo 5 — A fada e o Krang
+16:51 Capítulo 6 — Os assassinos
+18:56 Capítulo 7 — Olhos na nuca
+20:44 Capítulo 8 — A morte sem rosto
+21:45 Capítulo 9 — O esquadrão
+22:57 Capítulo 10 — Enviado aos batedores
 
 Comenta aí: qual personagem ganhou o seu coração? Se inscreve pra não perder o próximo livro.
 
