@@ -1,0 +1,26 @@
+# one ElevenLabs take per voice turn (eleven_v4). D=Desir (Leonardo), B=Bridgette (Karine Janiques), R=Radoria (Betina), A=aluno (Mr. Horwards)
+VOICE=dict(D="4XmhZ74tBbUVCXIYNMMo",B="JGtej6zmb7gr7TwbIdRU",R="RqO9a86p7KIlAA8RMw0I",A="r4jY5hfuHMGDRJvImtRm")
+TAKES=[
+("D","[frio, pesado] Eu vi a humanidade inteira morrer. [sério] Eu derrotei o dragão que acabou com o mundo. [incrédulo, baixo] E agora... eu tô numa fila de prova de escola. Treze anos no passado."),
+("D","[sério] Meu nome é Desir Arman. No último capítulo, eu morri na explosão do coração do dragão. [misterioso] Só que eu acordei aqui."),
+("D","[confuso, ofegante] Hã?! Mas o que é isso? [baixo] Eu não estava morto...?"),
+("B","[confiante, elegante] É uma honra ver todos vocês aqui hoje. [sorrindo] Sou a professora Bridgette."),
+("A","[sussurrando, malicioso] Uma pessoa daquelas é professora? Ela é super sexy, né?"),
+("B","[gritando, irritada] Ei, vocês aí! Eu consigo ouvir tudo, sabia?! [firme] Sem conversas paralelas enquanto eu falo!"),
+("B","[sério, autoritário] Mas, infelizmente, nem todos vocês serão aceitos. Apenas os seiscentos melhores vão entrar na Academia Havrion. [pausa dramática] E o exame de admissão será... concluir as tarefas da missão dentro do Mundo das Sombras."),
+("D","[chocado, baixo] Mundo das Sombras... [palavrão contido] Puta que pariu..."),
+("D","[ofegante, crescente] Eu voltei para o exame de entrada da Academia Havrion?! A melhor academia mágica da nação. [baixo] Já fazem dez anos desde que eu me formei aqui."),
+("D","[sério, calculando] Se este é o ano três mil seiscentos e treze... eu entrei no Mundo das Sombras em três mil seiscentos e dezesseis. Fiquei dez anos preso nos labirintos, até o mundo ser destruído. [gritando, incrédulo] Então eu estou realmente treze anos no passado?!"),
+("D","[amargo, crescente] Se for esse o caso... qual foi o sentido do meu sofrimento nesses dez anos? E a angústia? E os sacrifícios que todos fizeram?! [gritando, desesperado] Tudo aquilo... não vale nada?!"),
+("D","[calmo, firme] Não. [baixo, intenso] Eu ainda lembro de tudo. Ainda lembro de todos."),
+("R","[gritando, brava] Te procurei por todo lugar! [desconfiada] Você é Desir Arman, certo?"),
+("R","[orgulhosa] Prazer. Meu nome é Radoria von Dorich, mas pode me chamar só de Radoria. Sou segundanista e fui designada pra ser sua mentora hoje."),
+("D","[sério, narrando] Uma maga prodígio do sexto círculo, primeiro lugar em todos os testes. [seco] E eu... no meu passado, nunca passei do terceiro."),
+("R","[surpresa] Hã? Espera... você é um plebeu? [sem graça] Bom... veja bem... ainda que seja aceito, um plebeu vai ser mandado automaticamente pra classe Beta."),
+("D","[frio] Os nobres vão pra classe Alfa. Os plebeus, pra Beta. Mesmo que você seja talentoso... vai ser discriminado pra sempre nessa academia. [seco] Nada mudou."),
+("R","[desafiadora] Ah, falando nisso... você sabe mesmo o que é o Mundo das Sombras?"),
+("D","[sombrio, narrando] O Mundo das Sombras. Uma calamidade extremamente perigosa, que se abre a cada ano. Mundos paralelos baseados na nossa história, classificados em dez níveis. [grave] E quanto maior o nível... maior a dificuldade."),
+("D","[sombrio] Qualquer terreno devorado pelas sombras não deixa nenhum traço de vida. [baixo, pesado] Eu sei. Eu vi isso acontecer com o mundo inteiro."),
+("D","[determinado, intenso] E é por isso que é crucial concluir os objetivos dentro do Mundo das Sombras. [frio, firme] Dessa vez... eu não vou deixar o mundo acabar."),
+("D","[confiante] Se você quer ver um mago de terceiro círculo virar o jogo, segue a página. [misterioso] No próximo... eu entro no Mundo das Sombras."),
+]
