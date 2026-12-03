@@ -197,12 +197,21 @@ if __name__ == '__main__':
         'base_tail.mp4' if TAIL else 'base.mp4'], stdin=subprocess.PIPE)
     for (t0, a, b), t1 in zip(SHOTS, ends):
         if t0 < TAIL - 0.01: continue
-        frames = read_range(a, b); assert len(frames) > 0, (t0, a, b)
         n = int(round(t1 * FPS)) - int(round(t0 * FPS))
-        for j in range(n):
-            t = t0 + j / FPS; u = j / max(1, n)
-            idx = min(len(frames) - 1, int(u * (len(frames) - 1)))
-            out.stdin.write(render(t, frames[idx], a + idx / SFPS).tobytes())
-        print('shot', round(t0, 2), len(frames), n, round((b - a) / (t1 - t0), 2), flush=True)
+        nsrc = int((b - a) * SFPS)
+        need = [min(nsrc - 1, int(j / max(1, n) * (nsrc - 1))) for j in range(n)]
+        # lê a fonte em fluxo e guarda só os quadros usados (60 fps em 1440x2560 não cabe na memória)
+        p = subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', str(a), '-t', str(b - a + 0.05), '-i', SRC,
+                              '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-'], stdout=subprocess.PIPE)
+        fsz = SW * SH * 3; cur = -1; fr = None; j = 0
+        while j < n:
+            while cur < need[j]:
+                buf = p.stdout.read(fsz)
+                if len(buf) < fsz: break
+                fr = np.frombuffer(buf, np.uint8).reshape(SH, SW, 3); cur += 1
+            assert fr is not None, (t0, a, b)
+            out.stdin.write(render(t0 + j / FPS, fr, a + cur / SFPS).tobytes()); j += 1
+        p.stdout.close(); p.wait()
+        print('shot', round(t0, 2), cur + 1, n, round((b - a) / (t1 - t0), 2), flush=True)
     out.stdin.close(); out.wait()
     print('TOTAL', TOTAL)
