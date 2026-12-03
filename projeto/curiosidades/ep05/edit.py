@@ -61,7 +61,8 @@ PLAN = [
  ('desce', 140.0, 145.5, 1.05, 1.20, .50, .50, 1),
  ('mesma', 145.7, 148.9, 1.00, 1.08, .50, .50, 1), # torno x fresa lado a lado
  ('Agora', 89.8, 92.0, 1.05, 1.20, .50, .50),    # rolos de novo
- ('Comenta', 173.6, 175.9, 1.00, 1.15, .50, .50),# parafuso e porca (depois disso a fonte fica preta)
+ ('Comenta', 170.6, 172.9, 1.00, 1.12, .50, .50),# parafuso no medidor
+ ('segue', 103.0, 105.2, 1.00, 1.15, .50, .50),  # parafuso e porca (a fonte fica preta a partir de 175,5 s)
 ]
 _pos = []; k = 0
 for w0, *r in PLAN:
@@ -207,10 +208,13 @@ if __name__ == '__main__':
                 if o0 <= t < o1: paste(out, im, oy, t, o0, o1)
             cv2.imwrite(f'chk/p{t:06.2f}.jpg', out)
         sys.exit()
+    import os; TAIL = float(os.environ.get('TAIL', 0))   # TAIL=t: refaz só os planos a partir de t -> base_tail.mp4
     out = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}',
-        '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-crf', '17', '-preset', 'medium', '-pix_fmt', 'yuv420p', 'base.mp4'],
+        '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-crf', '17', '-preset', 'medium', '-pix_fmt', 'yuv420p',
+        'base_tail.mp4' if TAIL else 'base.mp4'],
         stdin=subprocess.PIPE)
     for (t0, a, b, z0, z1, x0, x1, yp), t1 in zip(SHOTS, ends):
+        if t0 < TAIL - 0.01: continue
         frames = read_range(a, b); assert len(frames) > 0, (t0, a, b)
         n = int(round(t1*FPS)) - int(round(t0*FPS))
         for j in range(n):
