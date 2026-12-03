@@ -8,7 +8,8 @@
     "render:holerite01": "remotion render HOLERITE-EP01 out/O_holerite_EP01_raw.mp4 --codec=h264 --crf=18 --audio-bitrate=192k && ffmpeg -v error -y -i out/O_holerite_EP01_raw.mp4 -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 -c:a aac -b:a 192k -ar 48000 out/O_holerite_EP01.mp4 && rm out/O_holerite_EP01_raw.mp4",
     "render:ep02b": "remotion render EP02-B out/EP02-B_raw.mp4 --codec=h264 --crf=18 --audio-bitrate=192k && ffmpeg -v error -y -i out/EP02-B_raw.mp4 -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 -c:a aac -b:a 192k -ar 48000 out/EP02-B.mp4 && rm out/EP02-B_raw.mp4",
     "render:conversa01": "remotion render CONVERSA-01 out/Conversa01_Mensagem_errada_P1_raw.mp4 --codec=h264 --crf=18 --audio-bitrate=192k && ffmpeg -v error -y -i out/Conversa01_Mensagem_errada_P1_raw.mp4 -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 -c:a aac -b:a 192k -ar 48000 out/Conversa01_Mensagem_errada_P1.mp4 && rm out/Conversa01_Mensagem_errada_P1_raw.mp4",
-    "render:holerite02a": "remotion render HOLERITE-EP02-A out/O_holerite_EP02-A_raw.mp4 --codec=h264 --crf=18 --audio-bitrate=192k && ffmpeg -v error -y -i out/O_holerite_EP02-A_raw.mp4 -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 -c:a aac -b:a 192k -ar 48000 out/O_holerite_EP02-A.mp4 && rm out/O_holerite_EP02-A_raw.mp4"
+    "render:holerite02a": "remotion render HOLERITE-EP02-A out/O_holerite_EP02-A_raw.mp4 --codec=h264 --crf=18 --audio-bitrate=192k && ffmpeg -v error -y -i out/O_holerite_EP02-A_raw.mp4 -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 -c:a aac -b:a 192k -ar 48000 out/O_holerite_EP02-A.mp4 && rm out/O_holerite_EP02-A_raw.mp4",
+    "render:fatozonia01": "remotion render FATOZONIA-01 out/FatoZonia_01_Cana_raw.mp4 --codec=h264 --crf=18 --audio-bitrate=192k && ffmpeg -v error -y -i out/FatoZonia_01_Cana_raw.mp4 -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 -c:a aac -b:a 192k -ar 48000 out/FatoZonia_01_Cana.mp4 && rm out/FatoZonia_01_Cana_raw.mp4"
   },
   "dependencies": {
     "@react-three/fiber": "^8.18.0",

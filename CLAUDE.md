@@ -44,3 +44,7 @@ Ficam em `.agents/skills/` (link em `.claude/skills/`) e em `skills-lock.json`. 
 - Verificação: `playwright-cli`.
 
 Peça uma skill pelo nome quando quiser usar uma específica.
+
+## FatoZonia — canal de curiosidades
+Vídeos-base ficam no Drive, pasta "canal de curiosidade FatoZonia" (o dono tem os direitos). Fluxo: baixar o último upload → `video/scripts/ocr-fatozonia-base.py` (OCR) → `video/scripts/clean-fatozonia-base.py` (tira legendas/títulos chineses) → `public/fatozoniaXX/base.mp4` (fora do git) → narração PT-BR nova na ElevenLabs (voz "Lotus – Educacional e Cativante", `hzcQtaL2e6Qrqg03np6e`, `eleven_v4`) → Scribe → `scripts/build-timeline-fatozoniaXX.mjs` → Remotion. Sem trilha sonora. Tom brasileiro (referências daqui: garapa, rapadura, cachaça, etanol do posto).
+#01 "O que sai de uma cana?": roteiro `roteiros/FatoZonia_01_Cana.md`, código `video/src/fatozonia01`, arquivo `FatoZonia_01_Cana.mp4`.
