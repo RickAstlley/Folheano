@@ -19,3 +19,5 @@ projeto/reviews/eterno_regresso/urls.txt
 projeto/reviews/eterno_regresso/wurls.txt
 projeto/reviews/eterno_regresso/*sessions.txt
 projeto/reviews/eterno_regresso/__pycache__/
+projeto/curiosidades/*/__pycache__/
+projeto/curiosidades/*/*.log
