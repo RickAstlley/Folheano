@@ -113,6 +113,9 @@ def draw_txt(f, txt, box, color=(255, 255, 255), stroke=(20, 20, 30), bg=None, h
            stroke_width=0 if bg else max(1, h // 14), stroke_fill=stroke)
     f[Y0:Y1, X0:X1] = cv2.cvtColor(np.array(im), cv2.COLOR_RGB2BGR)
 
+_c = cv2.VideoCapture(SRC); _c.set(cv2.CAP_PROP_POS_MSEC, 73500); REF = _c.read()[1]; _c.release()
+FIXB = [(394, 662, 558, 708, 'BUSINESS', 1), (878, 660, 1048, 706, 'BUSINESS', 1),
+        (438, 710, 508, 740, 'LOOP', 1), (928, 706, 1006, 740, 'SPUR', 1)]
 def clean(f, t):
     g = cv2.cvtColor(f, cv2.COLOR_BGR2GRAY)
     m = np.zeros(g.shape, np.uint8); draws = []
@@ -123,23 +126,37 @@ def clean(f, t):
             th = cv2.morphologyEx(r, cv2.MORPH_TOPHAT, K); bh = cv2.morphologyEx(r, cv2.MORPH_BLACKHAT, K)
             mm = ((th > 22) | (bh > 28)).astype(np.uint8) * 255
             m[ya:yb, xa:xb] |= cv2.dilate(mm, np.ones((9, 9), np.uint8))   # sombra das letras também
-    for x0, y0, x1, y1, tx, s in near(t, BT, RAW, 0.21):
+    fills = []
+    if 74.2 <= t <= 80.95:          # "LOOP = 环线 / SPUR = 支线" (aparece digitado): fundo limpo de 73,5 s + texto PT fixo
+        f[370:640, 380:1070] = REF[370:640, 380:1070]
+        if t >= 75.3:
+            draws.append(('ANEL = VOLTA', (410, 392, 1038, 492), None, 0.85))
+            draws.append(('RAMAL = TERMINA', (418, 524, 1034, 616), None, 0.85))
+    hits = list(near(t, BT, RAW, 0.21))
+    if 72.9 <= t <= 80.5:           # placas paradas: caixas fixas (o OCR falha em alguns quadros e o BUSINESS piscava)
+        hits = [h for h in hits if not (h[1] > 640 and h[3] < 760)] + FIXB
+    for x0, y0, x1, y1, tx, s in hits:
         if CJK.search(tx) and 0.6 * SH < y0 < 0.85 * SH and (x1 - x0) > 120: continue
+        if 74.2 <= t <= 80.95 and y0 < 640 and y1 > 370 and x0 > 370: continue
         u = tx.upper().replace(' ', '')
-        if '环线' in tx or u.startswith('LOOP='):
-            m[max(0, y0 - 10):y1 + 10, max(0, x0 - 16):x1 + 16] = 255; draws.append(('ANEL = VOLTA', (x0, y0, x1, y1), None, 0.85))
-        elif '支线' in tx or u.startswith('SPUR='):
-            m[max(0, y0 - 10):y1 + 10, max(0, x0 - 16):x1 + 16] = 255; draws.append(('RAMAL = TERMINA', (x0, y0, x1, y1), None, 0.85))
-        elif '市区' in tx or tx in ('市', '区'):
+        if '市区' in tx or tx in ('市', '区'):
             draws.append(('CENTRO', (x0, y0, x1, y1), (255, 255, 255), 0.62))
         elif CJK.search(tx):
             m[max(0, y0 - 8):y1 + 8, max(0, x0 - 8):x1 + 8] = 255
-        elif u in ('LOOP', 'L00P') or u.startswith('LOO'):
-            m[max(0, y0 - 3):y1 + 3, max(0, x0 - 4):x1 + 4] = 255; draws.append(('ANEL', (x0, y0, x1, y1), None, 1.0))
-        elif u.startswith('SPU'):
-            m[max(0, y0 - 3):y1 + 3, max(0, x0 - 4):x1 + 4] = 255; draws.append(('RAMAL', (x0, y0, x1, y1), None, 1.0))
+        elif (u in ('LOOP', 'L00P') or u.startswith('LOO')) and (y1 - y0) < 60:
+            fills.append((x0, y0, x1, y1)); draws.append(('ANEL', (x0, y0, x1, y1), None, 1.0))
+        elif u.startswith('SPU') and (y1 - y0) < 60:
+            fills.append((x0, y0, x1, y1)); draws.append(('RAMAL', (x0, y0, x1, y1), None, 1.0))
         elif LAT.search(u) and (y1 - y0) >= 14:                                       # INTERSTATE / BUSINESS (placa grande)
-            m[max(0, y0 - 3):y1 + 3, max(0, x0 - 4):x1 + 4] = 255
+            fills.append((x0, y0, x1, y1))
+    # placas grandes: a palavra sai pintando a caixa com a cor da faixa (mediana dos pixels não brancos)
+    for x0, y0, x1, y1 in fills:
+        xa, ya, xb, yb = max(0, x0 - 4), max(0, y0 - 3), min(SW, x1 + 4), min(SH, y1 + 3)
+        reg = f[ya:yb, xa:xb].reshape(-1, 3); band = reg[reg.min(1) < 150]
+        if len(band) < 10: continue
+        bb, gg, rr = np.median(band, 0)
+        red = rr > 130 and gg < 100 and bb < 120; green = gg > 80 and rr < 90 and bb < 140
+        if red or green: f[ya:yb, xa:xb] = (bb, gg, rr)      # só pinta se a caixa caiu mesmo na faixa da placa
     # placas pequenas: branco cercado de vermelho
     b_, g_, r_ = [f[..., i].astype(np.int16) for i in range(3)]
     Rm = ((r_ > 140) & (g_ < 100) & (b_ < 120) & (r_ - g_ > 80)).astype(np.uint8)
