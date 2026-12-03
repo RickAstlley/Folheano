@@ -1,6 +1,6 @@
 # FatoZonia #01 — Tudo que sai de uma cana
 
-Canal de curiosidades **FatoZonia**. Vídeo base: último upload da pasta do Drive "canal de curiosidade FatoZonia" (2 min 7 s, 9:16), com as legendas chinesas removidas.
+Canal de curiosidades **FatoZonia**. Vídeo base: último upload da pasta do Drive "canal de curiosidade FatoZonia" (2 min 7 s, 9:16), com as legendas chinesas removidas. Os trechos com letreiro grande foram refeitos sem texto na ElevenLabs (FLUX 3 Video Edit, 23 trechos de ~3,2 s) e colados só na área do texto.
 Narração nova em português do Brasil, voz ElevenLabs "Lotus – Educacional e Cativante" (`hzcQtaL2e6Qrqg03np6e`), modelo `eleven_v4`.
 Arquivo final: `FatoZonia_01_Cana.mp4`.
 

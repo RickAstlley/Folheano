@@ -4,8 +4,9 @@ import {SAFE} from '../components/SafeZone';
 import {sans} from '../theme';
 import tl from './timeline.json';
 
-// FatoZonia #01 — "O que sai de uma cana?". Vídeo base sem as legendas chinesas (scripts/clean-fatozonia-base.py),
-// narração nova em português e títulos novos no lugar dos antigos.
+// FatoZonia #01 — "O que sai de uma cana?". Vídeo base sem as legendas chinesas (scripts/clean-fatozonia-base.py
+// + trechos dos letreiros refeitos na ElevenLabs, scripts/splice-fatozonia-gen.py), narração nova em português
+// e títulos novos no lugar dos antigos.
 
 const FPS = 30;
 const YELLOW = '#FFD23F';
@@ -14,37 +15,20 @@ const cl = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 
 type Seg = (typeof tl.segs)[number];
 
-/** Título do trecho: vidro fosco sobre a área do título antigo (esconde o retoque) e o nome em amarelo por cima. */
+/** Título do trecho, em amarelo, na altura do título antigo (que foi apagado nos trechos refeitos na ElevenLabs). */
 const Title: React.FC<{seg: Seg; dur: number}> = ({seg, dur}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
-  const [x0, y0, x1, y1] = seg.box;
+  const [, y0, , y1] = seg.box;
   const cy = (y0 + y1) / 2;
   const lines = seg.title.split('\n');
   const longest = Math.max(...lines.map((l) => l.length));
   const size = Math.min(150, Math.floor((SAFE.right - SAFE.left) / (longest * 0.7)));
   const pop = spring({frame, fps, config: {damping: 12, stiffness: 180, mass: 0.6}});
   const out = interpolate(frame, [dur - 6, dur], [1, 0], cl);
-  const glassIn = interpolate(frame, [0, 4], [0, 1], cl);
   const brand = seg.title === 'FatoZonia';
   return (
     <AbsoluteFill style={{pointerEvents: 'none'}}>
-      <div
-        style={{
-          position: 'absolute',
-          left: x0 - 50,
-          top: y0 - 50,
-          width: x1 - x0 + 100,
-          height: y1 - y0 + 100,
-          backdropFilter: 'blur(22px) saturate(1.1)',
-          WebkitBackdropFilter: 'blur(22px) saturate(1.1)',
-          background: 'rgba(8,8,18,0.28)',
-          borderRadius: 60,
-          maskImage: 'radial-gradient(closest-side, #000 72%, transparent 100%)',
-          WebkitMaskImage: 'radial-gradient(closest-side, #000 72%, transparent 100%)',
-          opacity: glassIn * out,
-        }}
-      />
       <div
         style={{
           position: 'absolute',
