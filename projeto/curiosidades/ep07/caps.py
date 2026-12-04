@@ -24,6 +24,6 @@ for bi, b in enumerate(blocks):
         s = x['s']; e = b[k+1]['s'] if k+1 < len(b) else min(nxt, b[-1]['e']+0.6)
         txt = ' '.join(('{\\c&H3CC9FF&}' + y['w'].upper().rstrip('.,') + '{\\c&HFFFFFF&}') if j == k else y['w'].upper().rstrip('.,') for j, y in enumerate(b))
         pop = '{\\fscx112\\fscy112\\t(0,90,\\fscx100\\fscy100)}' if k == 0 else ''
-        out.append(f"Dialogue: 0,{ts(s)},{ts(max(e, s+0.05))},C,,0,0,0,,{{\\pos(540,1296)}}{pop}{txt}")
+        out.append(f"Dialogue: 0,{ts(s)},{ts(max(e, s+0.05))},C,,0,0,0,,{{\\pos(540,1600)}}{pop}{txt}")
 open('caps.ass', 'w').write('\n'.join(out) + '\n')
 print(len(blocks), 'blocos')
