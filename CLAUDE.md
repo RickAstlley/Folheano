@@ -53,6 +53,9 @@ Recap narrado de *Cavaleiro em Eterna Regressão* (오늘만 사는 기사), um 
 ## Validação (dia 8)
 Retenção > 40% (ótimo > 60%), taxa de voto > 0,5% (ótimo > 1%), retorno estável ou crescendo. Regras de decisão na seção 5 do PDF.
 
+## Editor de vídeo (OpenChatCut)
+Para editar vídeo com a LLM no computador da nuvem, use **só o OpenChatCut** (editor web + MCP). Guia, testes e armadilhas em `docs/OpenChatCut.md`; instalação em `scripts/openchatcut/setup.sh`; exemplo de edição pelo MCP em `scripts/openchatcut/exemplo.mjs`.
+
 ## Skills instaladas
 Ficam em `.agents/skills/` (link em `.claude/skills/`) e em `skills-lock.json`. Plugins em `.claude/settings.json`.
 - Vídeo por código: `remotion-*` (melhor para montar episódios 9:16 com legenda e tela de dilema), `whiteboard-video`, `huashu-art-motion`, `manim-*`; plugins `anidoodle` e `javascript-animation-skills`.
