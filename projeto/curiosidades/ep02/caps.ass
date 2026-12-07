@@ -1,0 +1,251 @@
+[Script Info]
+PlayResX: 1080
+PlayResY: 1920
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: C,Poppins ExtraBold,100,&H00FFFFFF,&H00FFFFFF,&H00140A0A,&H64000000,1,0,0,0,100,100,0,0,1,7,3,5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.12,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}A{\c&HFFFFFF&} CHINA CAVOU
+Dialogue: 0,0:00:00.12,0:00:00.40,C,,0,0,0,,{\pos(540,1600)}A {\c&H3CC9FF&}CHINA{\c&HFFFFFF&} CAVOU
+Dialogue: 0,0:00:00.40,0:00:00.78,C,,0,0,0,,{\pos(540,1600)}A CHINA {\c&H3CC9FF&}CAVOU{\c&HFFFFFF&}
+Dialogue: 0,0:00:00.78,0:00:00.86,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}UM{\c&HFFFFFF&} BURACO COM
+Dialogue: 0,0:00:00.86,0:00:01.16,C,,0,0,0,,{\pos(540,1600)}UM {\c&H3CC9FF&}BURACO{\c&HFFFFFF&} COM
+Dialogue: 0,0:00:01.16,0:00:01.36,C,,0,0,0,,{\pos(540,1600)}UM BURACO {\c&H3CC9FF&}COM{\c&HFFFFFF&}
+Dialogue: 0,0:00:01.36,0:00:01.56,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}MAIS{\c&HFFFFFF&} DE 10
+Dialogue: 0,0:00:01.56,0:00:01.72,C,,0,0,0,,{\pos(540,1600)}MAIS {\c&H3CC9FF&}DE{\c&HFFFFFF&} 10
+Dialogue: 0,0:00:01.72,0:00:02.12,C,,0,0,0,,{\pos(540,1600)}MAIS DE {\c&H3CC9FF&}10{\c&HFFFFFF&}
+Dialogue: 0,0:00:02.12,0:00:02.72,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}QUILÔMETROS{\c&HFFFFFF&} DE PROFUNDIDADE
+Dialogue: 0,0:00:02.72,0:00:02.84,C,,0,0,0,,{\pos(540,1600)}QUILÔMETROS {\c&H3CC9FF&}DE{\c&HFFFFFF&} PROFUNDIDADE
+Dialogue: 0,0:00:02.84,0:00:03.94,C,,0,0,0,,{\pos(540,1600)}QUILÔMETROS DE {\c&H3CC9FF&}PROFUNDIDADE{\c&HFFFFFF&}
+Dialogue: 0,0:00:03.94,0:00:04.18,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}E{\c&HFFFFFF&} NÃO FOI
+Dialogue: 0,0:00:04.18,0:00:04.42,C,,0,0,0,,{\pos(540,1600)}E {\c&H3CC9FF&}NÃO{\c&HFFFFFF&} FOI
+Dialogue: 0,0:00:04.42,0:00:04.72,C,,0,0,0,,{\pos(540,1600)}E NÃO {\c&H3CC9FF&}FOI{\c&HFFFFFF&}
+Dialogue: 0,0:00:04.72,0:00:04.88,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}PRA{\c&HFFFFFF&} TIRAR PETRÓLEO
+Dialogue: 0,0:00:04.88,0:00:05.06,C,,0,0,0,,{\pos(540,1600)}PRA {\c&H3CC9FF&}TIRAR{\c&HFFFFFF&} PETRÓLEO
+Dialogue: 0,0:00:05.06,0:00:05.94,C,,0,0,0,,{\pos(540,1600)}PRA TIRAR {\c&H3CC9FF&}PETRÓLEO{\c&HFFFFFF&}
+Dialogue: 0,0:00:05.94,0:00:06.16,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}FICA{\c&HFFFFFF&} NO DESERTO
+Dialogue: 0,0:00:06.16,0:00:06.28,C,,0,0,0,,{\pos(540,1600)}FICA {\c&H3CC9FF&}NO{\c&HFFFFFF&} DESERTO
+Dialogue: 0,0:00:06.28,0:00:06.98,C,,0,0,0,,{\pos(540,1600)}FICA NO {\c&H3CC9FF&}DESERTO{\c&HFFFFFF&}
+Dialogue: 0,0:00:06.98,0:00:07.04,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}NA{\c&HFFFFFF&} BACIA DE
+Dialogue: 0,0:00:07.04,0:00:07.34,C,,0,0,0,,{\pos(540,1600)}NA {\c&H3CC9FF&}BACIA{\c&HFFFFFF&} DE
+Dialogue: 0,0:00:07.34,0:00:07.46,C,,0,0,0,,{\pos(540,1600)}NA BACIA {\c&H3CC9FF&}DE{\c&HFFFFFF&}
+Dialogue: 0,0:00:07.46,0:00:08.18,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}TARIM{\c&HFFFFFF&}
+Dialogue: 0,0:00:08.18,0:00:08.42,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}SÓ{\c&HFFFFFF&} A COLUNA
+Dialogue: 0,0:00:08.42,0:00:08.52,C,,0,0,0,,{\pos(540,1600)}SÓ {\c&H3CC9FF&}A{\c&HFFFFFF&} COLUNA
+Dialogue: 0,0:00:08.52,0:00:08.78,C,,0,0,0,,{\pos(540,1600)}SÓ A {\c&H3CC9FF&}COLUNA{\c&HFFFFFF&}
+Dialogue: 0,0:00:08.78,0:00:08.88,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}DE{\c&HFFFFFF&} PERFURAÇÃO PESA
+Dialogue: 0,0:00:08.88,0:00:09.48,C,,0,0,0,,{\pos(540,1600)}DE {\c&H3CC9FF&}PERFURAÇÃO{\c&HFFFFFF&} PESA
+Dialogue: 0,0:00:09.48,0:00:09.80,C,,0,0,0,,{\pos(540,1600)}DE PERFURAÇÃO {\c&H3CC9FF&}PESA{\c&HFFFFFF&}
+Dialogue: 0,0:00:09.80,0:00:10.52,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}660{\c&HFFFFFF&} TONELADAS
+Dialogue: 0,0:00:10.52,0:00:12.06,C,,0,0,0,,{\pos(540,1600)}660 {\c&H3CC9FF&}TONELADAS{\c&HFFFFFF&}
+Dialogue: 0,0:00:12.06,0:00:12.22,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}E{\c&HFFFFFF&} A TORRE
+Dialogue: 0,0:00:12.22,0:00:12.34,C,,0,0,0,,{\pos(540,1600)}E {\c&H3CC9FF&}A{\c&HFFFFFF&} TORRE
+Dialogue: 0,0:00:12.34,0:00:12.62,C,,0,0,0,,{\pos(540,1600)}E A {\c&H3CC9FF&}TORRE{\c&HFFFFFF&}
+Dialogue: 0,0:00:12.62,0:00:12.78,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}TEM{\c&HFFFFFF&} 82 METROS
+Dialogue: 0,0:00:12.78,0:00:13.38,C,,0,0,0,,{\pos(540,1600)}TEM {\c&H3CC9FF&}82{\c&HFFFFFF&} METROS
+Dialogue: 0,0:00:13.38,0:00:13.90,C,,0,0,0,,{\pos(540,1600)}TEM 82 {\c&H3CC9FF&}METROS{\c&HFFFFFF&}
+Dialogue: 0,0:00:13.90,0:00:14.04,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}DE{\c&HFFFFFF&} ALTURA
+Dialogue: 0,0:00:14.04,0:00:14.76,C,,0,0,0,,{\pos(540,1600)}DE {\c&H3CC9FF&}ALTURA{\c&HFFFFFF&}
+Dialogue: 0,0:00:14.76,0:00:14.92,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}ESSA{\c&HFFFFFF&} COLUNA NÃO
+Dialogue: 0,0:00:14.92,0:00:15.28,C,,0,0,0,,{\pos(540,1600)}ESSA {\c&H3CC9FF&}COLUNA{\c&HFFFFFF&} NÃO
+Dialogue: 0,0:00:15.28,0:00:15.42,C,,0,0,0,,{\pos(540,1600)}ESSA COLUNA {\c&H3CC9FF&}NÃO{\c&HFFFFFF&}
+Dialogue: 0,0:00:15.42,0:00:15.56,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}É{\c&HFFFFFF&} UMA PEÇA
+Dialogue: 0,0:00:15.56,0:00:15.68,C,,0,0,0,,{\pos(540,1600)}É {\c&H3CC9FF&}UMA{\c&HFFFFFF&} PEÇA
+Dialogue: 0,0:00:15.68,0:00:15.96,C,,0,0,0,,{\pos(540,1600)}É UMA {\c&H3CC9FF&}PEÇA{\c&HFFFFFF&}
+Dialogue: 0,0:00:15.96,0:00:16.48,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}SÓ{\c&HFFFFFF&}
+Dialogue: 0,0:00:16.48,0:00:16.64,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}SÃO{\c&HFFFFFF&} MAIS DE
+Dialogue: 0,0:00:16.64,0:00:16.82,C,,0,0,0,,{\pos(540,1600)}SÃO {\c&H3CC9FF&}MAIS{\c&HFFFFFF&} DE
+Dialogue: 0,0:00:16.82,0:00:16.98,C,,0,0,0,,{\pos(540,1600)}SÃO MAIS {\c&H3CC9FF&}DE{\c&HFFFFFF&}
+Dialogue: 0,0:00:16.98,0:00:17.28,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}MIL{\c&HFFFFFF&} TUBOS DE
+Dialogue: 0,0:00:17.28,0:00:17.68,C,,0,0,0,,{\pos(540,1600)}MIL {\c&H3CC9FF&}TUBOS{\c&HFFFFFF&} DE
+Dialogue: 0,0:00:17.68,0:00:17.84,C,,0,0,0,,{\pos(540,1600)}MIL TUBOS {\c&H3CC9FF&}DE{\c&HFFFFFF&}
+Dialogue: 0,0:00:17.84,0:00:18.42,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}AÇO{\c&HFFFFFF&}
+Dialogue: 0,0:00:18.42,0:00:18.60,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}UMA{\c&HFFFFFF&} MÁQUINA PEGA
+Dialogue: 0,0:00:18.60,0:00:18.94,C,,0,0,0,,{\pos(540,1600)}UMA {\c&H3CC9FF&}MÁQUINA{\c&HFFFFFF&} PEGA
+Dialogue: 0,0:00:18.94,0:00:19.22,C,,0,0,0,,{\pos(540,1600)}UMA MÁQUINA {\c&H3CC9FF&}PEGA{\c&HFFFFFF&}
+Dialogue: 0,0:00:19.22,0:00:19.52,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}CADA{\c&HFFFFFF&} TUBO
+Dialogue: 0,0:00:19.52,0:00:20.20,C,,0,0,0,,{\pos(540,1600)}CADA {\c&H3CC9FF&}TUBO{\c&HFFFFFF&}
+Dialogue: 0,0:00:20.20,0:00:20.74,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}LEVANTA{\c&HFFFFFF&} E ROSQUEIA
+Dialogue: 0,0:00:20.74,0:00:20.94,C,,0,0,0,,{\pos(540,1600)}LEVANTA {\c&H3CC9FF&}E{\c&HFFFFFF&} ROSQUEIA
+Dialogue: 0,0:00:20.94,0:00:21.42,C,,0,0,0,,{\pos(540,1600)}LEVANTA E {\c&H3CC9FF&}ROSQUEIA{\c&HFFFFFF&}
+Dialogue: 0,0:00:21.42,0:00:21.50,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}NO{\c&HFFFFFF&} ANTERIOR
+Dialogue: 0,0:00:21.50,0:00:22.22,C,,0,0,0,,{\pos(540,1600)}NO {\c&H3CC9FF&}ANTERIOR{\c&HFFFFFF&}
+Dialogue: 0,0:00:22.22,0:00:22.40,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}UM{\c&HFFFFFF&} POR UM
+Dialogue: 0,0:00:22.40,0:00:22.60,C,,0,0,0,,{\pos(540,1600)}UM {\c&H3CC9FF&}POR{\c&HFFFFFF&} UM
+Dialogue: 0,0:00:22.60,0:00:23.10,C,,0,0,0,,{\pos(540,1600)}UM POR {\c&H3CC9FF&}UM{\c&HFFFFFF&}
+Dialogue: 0,0:00:23.10,0:00:23.24,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}QUANDO{\c&HFFFFFF&} A BROCA
+Dialogue: 0,0:00:23.24,0:00:23.38,C,,0,0,0,,{\pos(540,1600)}QUANDO {\c&H3CC9FF&}A{\c&HFFFFFF&} BROCA
+Dialogue: 0,0:00:23.38,0:00:23.56,C,,0,0,0,,{\pos(540,1600)}QUANDO A {\c&H3CC9FF&}BROCA{\c&HFFFFFF&}
+Dialogue: 0,0:00:23.56,0:00:24.18,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}GIRA{\c&HFFFFFF&}
+Dialogue: 0,0:00:24.18,0:00:24.24,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}ELA{\c&HFFFFFF&} TRITURA A
+Dialogue: 0,0:00:24.24,0:00:24.68,C,,0,0,0,,{\pos(540,1600)}ELA {\c&H3CC9FF&}TRITURA{\c&HFFFFFF&} A
+Dialogue: 0,0:00:24.68,0:00:24.84,C,,0,0,0,,{\pos(540,1600)}ELA TRITURA {\c&H3CC9FF&}A{\c&HFFFFFF&}
+Dialogue: 0,0:00:24.84,0:00:25.36,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}ROCHA{\c&HFFFFFF&}
+Dialogue: 0,0:00:25.36,0:00:25.50,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}SÓ{\c&HFFFFFF&} QUE OS
+Dialogue: 0,0:00:25.50,0:00:25.58,C,,0,0,0,,{\pos(540,1600)}SÓ {\c&H3CC9FF&}QUE{\c&HFFFFFF&} OS
+Dialogue: 0,0:00:25.58,0:00:25.70,C,,0,0,0,,{\pos(540,1600)}SÓ QUE {\c&H3CC9FF&}OS{\c&HFFFFFF&}
+Dialogue: 0,0:00:25.70,0:00:26.02,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}PEDAÇOS{\c&HFFFFFF&} PODEM TRAVAR
+Dialogue: 0,0:00:26.02,0:00:26.26,C,,0,0,0,,{\pos(540,1600)}PEDAÇOS {\c&H3CC9FF&}PODEM{\c&HFFFFFF&} TRAVAR
+Dialogue: 0,0:00:26.26,0:00:26.52,C,,0,0,0,,{\pos(540,1600)}PEDAÇOS PODEM {\c&H3CC9FF&}TRAVAR{\c&HFFFFFF&}
+Dialogue: 0,0:00:26.52,0:00:27.28,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}TUDO{\c&HFFFFFF&}
+Dialogue: 0,0:00:27.28,0:00:27.36,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}A{\c&HFFFFFF&} SOLUÇÃO?
+Dialogue: 0,0:00:27.36,0:00:28.32,C,,0,0,0,,{\pos(540,1600)}A {\c&H3CC9FF&}SOLUÇÃO?{\c&HFFFFFF&}
+Dialogue: 0,0:00:28.32,0:00:28.52,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}LAMA{\c&HFFFFFF&}
+Dialogue: 0,0:00:28.52,0:00:29.02,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}ELES{\c&HFFFFFF&} INJETAM A
+Dialogue: 0,0:00:29.02,0:00:29.48,C,,0,0,0,,{\pos(540,1600)}ELES {\c&H3CC9FF&}INJETAM{\c&HFFFFFF&} A
+Dialogue: 0,0:00:29.48,0:00:29.64,C,,0,0,0,,{\pos(540,1600)}ELES INJETAM {\c&H3CC9FF&}A{\c&HFFFFFF&}
+Dialogue: 0,0:00:29.64,0:00:29.78,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}LAMA{\c&HFFFFFF&} PELO MEIO
+Dialogue: 0,0:00:29.78,0:00:30.00,C,,0,0,0,,{\pos(540,1600)}LAMA {\c&H3CC9FF&}PELO{\c&HFFFFFF&} MEIO
+Dialogue: 0,0:00:30.00,0:00:30.20,C,,0,0,0,,{\pos(540,1600)}LAMA PELO {\c&H3CC9FF&}MEIO{\c&HFFFFFF&}
+Dialogue: 0,0:00:30.20,0:00:30.34,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}DO{\c&HFFFFFF&} TUBO
+Dialogue: 0,0:00:30.34,0:00:30.92,C,,0,0,0,,{\pos(540,1600)}DO {\c&H3CC9FF&}TUBO{\c&HFFFFFF&}
+Dialogue: 0,0:00:30.92,0:00:31.04,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}ELA{\c&HFFFFFF&} LAVA A
+Dialogue: 0,0:00:31.04,0:00:31.36,C,,0,0,0,,{\pos(540,1600)}ELA {\c&H3CC9FF&}LAVA{\c&HFFFFFF&} A
+Dialogue: 0,0:00:31.36,0:00:31.60,C,,0,0,0,,{\pos(540,1600)}ELA LAVA {\c&H3CC9FF&}A{\c&HFFFFFF&}
+Dialogue: 0,0:00:31.60,0:00:31.88,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}BROCA{\c&HFFFFFF&} E SOBE
+Dialogue: 0,0:00:31.88,0:00:32.18,C,,0,0,0,,{\pos(540,1600)}BROCA {\c&H3CC9FF&}E{\c&HFFFFFF&} SOBE
+Dialogue: 0,0:00:32.18,0:00:32.54,C,,0,0,0,,{\pos(540,1600)}BROCA E {\c&H3CC9FF&}SOBE{\c&HFFFFFF&}
+Dialogue: 0,0:00:32.54,0:00:32.94,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}CARREGANDO{\c&HFFFFFF&} AS PEDRAS
+Dialogue: 0,0:00:32.94,0:00:33.08,C,,0,0,0,,{\pos(540,1600)}CARREGANDO {\c&H3CC9FF&}AS{\c&HFFFFFF&} PEDRAS
+Dialogue: 0,0:00:33.08,0:00:33.82,C,,0,0,0,,{\pos(540,1600)}CARREGANDO AS {\c&H3CC9FF&}PEDRAS{\c&HFFFFFF&}
+Dialogue: 0,0:00:33.82,0:00:34.00,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}MAS{\c&HFFFFFF&} LÁ NO
+Dialogue: 0,0:00:34.00,0:00:34.22,C,,0,0,0,,{\pos(540,1600)}MAS {\c&H3CC9FF&}LÁ{\c&HFFFFFF&} NO
+Dialogue: 0,0:00:34.22,0:00:34.34,C,,0,0,0,,{\pos(540,1600)}MAS LÁ {\c&H3CC9FF&}NO{\c&HFFFFFF&}
+Dialogue: 0,0:00:34.34,0:00:35.16,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}FUNDO{\c&HFFFFFF&}
+Dialogue: 0,0:00:35.16,0:00:35.38,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}GIRAR{\c&HFFFFFF&} 10 QUILÔMETROS
+Dialogue: 0,0:00:35.38,0:00:35.76,C,,0,0,0,,{\pos(540,1600)}GIRAR {\c&H3CC9FF&}10{\c&HFFFFFF&} QUILÔMETROS
+Dialogue: 0,0:00:35.76,0:00:36.26,C,,0,0,0,,{\pos(540,1600)}GIRAR 10 {\c&H3CC9FF&}QUILÔMETROS{\c&HFFFFFF&}
+Dialogue: 0,0:00:36.26,0:00:36.42,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}DE{\c&HFFFFFF&} TUBO FICA
+Dialogue: 0,0:00:36.42,0:00:36.70,C,,0,0,0,,{\pos(540,1600)}DE {\c&H3CC9FF&}TUBO{\c&HFFFFFF&} FICA
+Dialogue: 0,0:00:36.70,0:00:36.84,C,,0,0,0,,{\pos(540,1600)}DE TUBO {\c&H3CC9FF&}FICA{\c&HFFFFFF&}
+Dialogue: 0,0:00:36.84,0:00:37.98,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}IMPOSSÍVEL{\c&HFFFFFF&}
+Dialogue: 0,0:00:37.98,0:00:38.22,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}ENTÃO{\c&HFFFFFF&} O TUBO
+Dialogue: 0,0:00:38.22,0:00:38.40,C,,0,0,0,,{\pos(540,1600)}ENTÃO {\c&H3CC9FF&}O{\c&HFFFFFF&} TUBO
+Dialogue: 0,0:00:38.40,0:00:38.58,C,,0,0,0,,{\pos(540,1600)}ENTÃO O {\c&H3CC9FF&}TUBO{\c&HFFFFFF&}
+Dialogue: 0,0:00:38.58,0:00:39.20,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}PRA{\c&HFFFFFF&}
+Dialogue: 0,0:00:39.20,0:00:39.28,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}E{\c&HFFFFFF&} SÓ A
+Dialogue: 0,0:00:39.28,0:00:39.52,C,,0,0,0,,{\pos(540,1600)}E {\c&H3CC9FF&}SÓ{\c&HFFFFFF&} A
+Dialogue: 0,0:00:39.52,0:00:39.66,C,,0,0,0,,{\pos(540,1600)}E SÓ {\c&H3CC9FF&}A{\c&HFFFFFF&}
+Dialogue: 0,0:00:39.66,0:00:39.90,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}BROCA{\c&HFFFFFF&} GIRA
+Dialogue: 0,0:00:39.90,0:00:40.40,C,,0,0,0,,{\pos(540,1600)}BROCA {\c&H3CC9FF&}GIRA{\c&HFFFFFF&}
+Dialogue: 0,0:00:40.40,0:00:40.74,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}EMPURRADA{\c&HFFFFFF&} POR UMA
+Dialogue: 0,0:00:40.74,0:00:40.94,C,,0,0,0,,{\pos(540,1600)}EMPURRADA {\c&H3CC9FF&}POR{\c&HFFFFFF&} UMA
+Dialogue: 0,0:00:40.94,0:00:41.06,C,,0,0,0,,{\pos(540,1600)}EMPURRADA POR {\c&H3CC9FF&}UMA{\c&HFFFFFF&}
+Dialogue: 0,0:00:41.06,0:00:41.50,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}TURBINA{\c&HFFFFFF&} MOVIDA PELA
+Dialogue: 0,0:00:41.50,0:00:41.84,C,,0,0,0,,{\pos(540,1600)}TURBINA {\c&H3CC9FF&}MOVIDA{\c&HFFFFFF&} PELA
+Dialogue: 0,0:00:41.84,0:00:42.04,C,,0,0,0,,{\pos(540,1600)}TURBINA MOVIDA {\c&H3CC9FF&}PELA{\c&HFFFFFF&}
+Dialogue: 0,0:00:42.04,0:00:42.42,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}PRÓPRIA{\c&HFFFFFF&} LAMA
+Dialogue: 0,0:00:42.42,0:00:43.16,C,,0,0,0,,{\pos(540,1600)}PRÓPRIA {\c&H3CC9FF&}LAMA{\c&HFFFFFF&}
+Dialogue: 0,0:00:43.16,0:00:43.30,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}NA{\c&HFFFFFF&} SUPERFÍCIE
+Dialogue: 0,0:00:43.30,0:00:44.12,C,,0,0,0,,{\pos(540,1600)}NA {\c&H3CC9FF&}SUPERFÍCIE{\c&HFFFFFF&}
+Dialogue: 0,0:00:44.12,0:00:44.42,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}BOMBAS{\c&HFFFFFF&} GIGANTES MANDAM
+Dialogue: 0,0:00:44.42,0:00:44.96,C,,0,0,0,,{\pos(540,1600)}BOMBAS {\c&H3CC9FF&}GIGANTES{\c&HFFFFFF&} MANDAM
+Dialogue: 0,0:00:44.96,0:00:45.34,C,,0,0,0,,{\pos(540,1600)}BOMBAS GIGANTES {\c&H3CC9FF&}MANDAM{\c&HFFFFFF&}
+Dialogue: 0,0:00:45.34,0:00:45.44,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}A{\c&HFFFFFF&} LAMA DE
+Dialogue: 0,0:00:45.44,0:00:45.62,C,,0,0,0,,{\pos(540,1600)}A {\c&H3CC9FF&}LAMA{\c&HFFFFFF&} DE
+Dialogue: 0,0:00:45.62,0:00:45.78,C,,0,0,0,,{\pos(540,1600)}A LAMA {\c&H3CC9FF&}DE{\c&HFFFFFF&}
+Dialogue: 0,0:00:45.78,0:00:46.02,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}VOLTA{\c&HFFFFFF&} PRA BAIXO
+Dialogue: 0,0:00:46.02,0:00:46.22,C,,0,0,0,,{\pos(540,1600)}VOLTA {\c&H3CC9FF&}PRA{\c&HFFFFFF&} BAIXO
+Dialogue: 0,0:00:46.22,0:00:46.76,C,,0,0,0,,{\pos(540,1600)}VOLTA PRA {\c&H3CC9FF&}BAIXO{\c&HFFFFFF&}
+Dialogue: 0,0:00:46.76,0:00:46.90,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}E{\c&HFFFFFF&} UMA MÁQUINA
+Dialogue: 0,0:00:46.90,0:00:47.02,C,,0,0,0,,{\pos(540,1600)}E {\c&H3CC9FF&}UMA{\c&HFFFFFF&} MÁQUINA
+Dialogue: 0,0:00:47.02,0:00:47.34,C,,0,0,0,,{\pos(540,1600)}E UMA {\c&H3CC9FF&}MÁQUINA{\c&HFFFFFF&}
+Dialogue: 0,0:00:47.34,0:00:47.82,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}SEPARA{\c&HFFFFFF&} AS PEDRAS
+Dialogue: 0,0:00:47.82,0:00:47.92,C,,0,0,0,,{\pos(540,1600)}SEPARA {\c&H3CC9FF&}AS{\c&HFFFFFF&} PEDRAS
+Dialogue: 0,0:00:47.92,0:00:48.26,C,,0,0,0,,{\pos(540,1600)}SEPARA AS {\c&H3CC9FF&}PEDRAS{\c&HFFFFFF&}
+Dialogue: 0,0:00:48.26,0:00:48.50,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}PRA{\c&HFFFFFF&} A LAMA
+Dialogue: 0,0:00:48.50,0:00:48.56,C,,0,0,0,,{\pos(540,1600)}PRA {\c&H3CC9FF&}A{\c&HFFFFFF&} LAMA
+Dialogue: 0,0:00:48.56,0:00:48.72,C,,0,0,0,,{\pos(540,1600)}PRA A {\c&H3CC9FF&}LAMA{\c&HFFFFFF&}
+Dialogue: 0,0:00:48.72,0:00:48.86,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}SER{\c&HFFFFFF&} USADA DE
+Dialogue: 0,0:00:48.86,0:00:49.12,C,,0,0,0,,{\pos(540,1600)}SER {\c&H3CC9FF&}USADA{\c&HFFFFFF&} DE
+Dialogue: 0,0:00:49.12,0:00:49.24,C,,0,0,0,,{\pos(540,1600)}SER USADA {\c&H3CC9FF&}DE{\c&HFFFFFF&}
+Dialogue: 0,0:00:49.24,0:00:49.80,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}NOVO{\c&HFFFFFF&}
+Dialogue: 0,0:00:49.80,0:00:49.98,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}MAS{\c&HFFFFFF&} SE TIRAR
+Dialogue: 0,0:00:49.98,0:00:50.06,C,,0,0,0,,{\pos(540,1600)}MAS {\c&H3CC9FF&}SE{\c&HFFFFFF&} TIRAR
+Dialogue: 0,0:00:50.06,0:00:50.26,C,,0,0,0,,{\pos(540,1600)}MAS SE {\c&H3CC9FF&}TIRAR{\c&HFFFFFF&}
+Dialogue: 0,0:00:50.26,0:00:50.74,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}PETRÓLEO{\c&HFFFFFF&} DESSA PROFUNDIDADE
+Dialogue: 0,0:00:50.74,0:00:50.94,C,,0,0,0,,{\pos(540,1600)}PETRÓLEO {\c&H3CC9FF&}DESSA{\c&HFFFFFF&} PROFUNDIDADE
+Dialogue: 0,0:00:50.94,0:00:51.52,C,,0,0,0,,{\pos(540,1600)}PETRÓLEO DESSA {\c&H3CC9FF&}PROFUNDIDADE{\c&HFFFFFF&}
+Dialogue: 0,0:00:51.52,0:00:51.70,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}NÃO{\c&HFFFFFF&} COMPENSA?
+Dialogue: 0,0:00:51.70,0:00:52.66,C,,0,0,0,,{\pos(540,1600)}NÃO {\c&H3CC9FF&}COMPENSA?{\c&HFFFFFF&}
+Dialogue: 0,0:00:52.66,0:00:52.84,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}PRA{\c&HFFFFFF&} QUÊ CAVAR
+Dialogue: 0,0:00:52.84,0:00:53.02,C,,0,0,0,,{\pos(540,1600)}PRA {\c&H3CC9FF&}QUÊ{\c&HFFFFFF&} CAVAR
+Dialogue: 0,0:00:53.02,0:00:53.32,C,,0,0,0,,{\pos(540,1600)}PRA QUÊ {\c&H3CC9FF&}CAVAR{\c&HFFFFFF&}
+Dialogue: 0,0:00:53.32,0:00:54.10,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}TANTO?{\c&HFFFFFF&}
+Dialogue: 0,0:00:54.10,0:00:54.24,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}PRA{\c&HFFFFFF&} BUSCAR ISSO
+Dialogue: 0,0:00:54.24,0:00:54.58,C,,0,0,0,,{\pos(540,1600)}PRA {\c&H3CC9FF&}BUSCAR{\c&HFFFFFF&} ISSO
+Dialogue: 0,0:00:54.58,0:00:55.06,C,,0,0,0,,{\pos(540,1600)}PRA BUSCAR {\c&H3CC9FF&}ISSO{\c&HFFFFFF&}
+Dialogue: 0,0:00:55.06,0:00:55.76,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}AQUI{\c&HFFFFFF&}
+Dialogue: 0,0:00:55.76,0:00:55.86,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}UM{\c&HFFFFFF&} CILINDRO DE
+Dialogue: 0,0:00:55.86,0:00:56.40,C,,0,0,0,,{\pos(540,1600)}UM {\c&H3CC9FF&}CILINDRO{\c&HFFFFFF&} DE
+Dialogue: 0,0:00:56.40,0:00:56.54,C,,0,0,0,,{\pos(540,1600)}UM CILINDRO {\c&H3CC9FF&}DE{\c&HFFFFFF&}
+Dialogue: 0,0:00:56.54,0:00:56.92,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}ROCHA{\c&HFFFFFF&} LÁ DO
+Dialogue: 0,0:00:56.92,0:00:57.26,C,,0,0,0,,{\pos(540,1600)}ROCHA {\c&H3CC9FF&}LÁ{\c&HFFFFFF&} DO
+Dialogue: 0,0:00:57.26,0:00:57.44,C,,0,0,0,,{\pos(540,1600)}ROCHA LÁ {\c&H3CC9FF&}DO{\c&HFFFFFF&}
+Dialogue: 0,0:00:57.44,0:00:57.78,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}FUNDO{\c&HFFFFFF&}
+Dialogue: 0,0:00:57.78,0:00:58.26,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}ELES{\c&HFFFFFF&} TROCAM A
+Dialogue: 0,0:00:58.26,0:00:58.64,C,,0,0,0,,{\pos(540,1600)}ELES {\c&H3CC9FF&}TROCAM{\c&HFFFFFF&} A
+Dialogue: 0,0:00:58.64,0:00:58.74,C,,0,0,0,,{\pos(540,1600)}ELES TROCAM {\c&H3CC9FF&}A{\c&HFFFFFF&}
+Dialogue: 0,0:00:58.74,0:00:59.08,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}BROCA{\c&HFFFFFF&} POR UMA
+Dialogue: 0,0:00:59.08,0:00:59.24,C,,0,0,0,,{\pos(540,1600)}BROCA {\c&H3CC9FF&}POR{\c&HFFFFFF&} UMA
+Dialogue: 0,0:00:59.24,0:00:59.40,C,,0,0,0,,{\pos(540,1600)}BROCA POR {\c&H3CC9FF&}UMA{\c&HFFFFFF&}
+Dialogue: 0,0:00:59.40,0:00:59.92,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}OCA{\c&HFFFFFF&}
+Dialogue: 0,0:00:59.92,0:00:59.98,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}QUE{\c&HFFFFFF&} CORTA UM
+Dialogue: 0,0:00:59.98,0:01:00.30,C,,0,0,0,,{\pos(540,1600)}QUE {\c&H3CC9FF&}CORTA{\c&HFFFFFF&} UM
+Dialogue: 0,0:01:00.30,0:01:00.36,C,,0,0,0,,{\pos(540,1600)}QUE CORTA {\c&H3CC9FF&}UM{\c&HFFFFFF&}
+Dialogue: 0,0:01:00.36,0:01:00.70,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}ANEL{\c&HFFFFFF&} NA ROCHA
+Dialogue: 0,0:01:00.70,0:01:00.82,C,,0,0,0,,{\pos(540,1600)}ANEL {\c&H3CC9FF&}NA{\c&HFFFFFF&} ROCHA
+Dialogue: 0,0:01:00.82,0:01:01.22,C,,0,0,0,,{\pos(540,1600)}ANEL NA {\c&H3CC9FF&}ROCHA{\c&HFFFFFF&}
+Dialogue: 0,0:01:01.22,0:01:01.40,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}E{\c&HFFFFFF&} GUARDA O
+Dialogue: 0,0:01:01.40,0:01:01.76,C,,0,0,0,,{\pos(540,1600)}E {\c&H3CC9FF&}GUARDA{\c&HFFFFFF&} O
+Dialogue: 0,0:01:01.76,0:01:01.81,C,,0,0,0,,{\pos(540,1600)}E GUARDA {\c&H3CC9FF&}O{\c&HFFFFFF&}
+Dialogue: 0,0:01:01.78,0:01:02.00,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}MIOLO{\c&HFFFFFF&} DENTRO
+Dialogue: 0,0:01:02.00,0:01:02.68,C,,0,0,0,,{\pos(540,1600)}MIOLO {\c&H3CC9FF&}DENTRO{\c&HFFFFFF&}
+Dialogue: 0,0:01:02.68,0:01:02.78,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}EM{\c&HFFFFFF&} 2025
+Dialogue: 0,0:01:02.78,0:01:03.80,C,,0,0,0,,{\pos(540,1600)}EM {\c&H3CC9FF&}2025{\c&HFFFFFF&}
+Dialogue: 0,0:01:03.80,0:01:03.98,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}ESSA{\c&HFFFFFF&} AMOSTRA PROVOU
+Dialogue: 0,0:01:03.98,0:01:04.36,C,,0,0,0,,{\pos(540,1600)}ESSA {\c&H3CC9FF&}AMOSTRA{\c&HFFFFFF&} PROVOU
+Dialogue: 0,0:01:04.36,0:01:05.06,C,,0,0,0,,{\pos(540,1600)}ESSA AMOSTRA {\c&H3CC9FF&}PROVOU{\c&HFFFFFF&}
+Dialogue: 0,0:01:05.06,0:01:05.28,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}LÁ{\c&HFFFFFF&} EMBAIXO TEM
+Dialogue: 0,0:01:05.28,0:01:05.68,C,,0,0,0,,{\pos(540,1600)}LÁ {\c&H3CC9FF&}EMBAIXO{\c&HFFFFFF&} TEM
+Dialogue: 0,0:01:05.68,0:01:05.96,C,,0,0,0,,{\pos(540,1600)}LÁ EMBAIXO {\c&H3CC9FF&}TEM{\c&HFFFFFF&}
+Dialogue: 0,0:01:05.96,0:01:06.44,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}MUITO{\c&HFFFFFF&} PETRÓLEO
+Dialogue: 0,0:01:06.44,0:01:07.30,C,,0,0,0,,{\pos(540,1600)}MUITO {\c&H3CC9FF&}PETRÓLEO{\c&HFFFFFF&}
+Dialogue: 0,0:01:07.30,0:01:07.82,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}HOJE{\c&HFFFFFF&}
+Dialogue: 0,0:01:07.82,0:01:07.87,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}A{\c&HFFFFFF&} MAIORIA DOS
+Dialogue: 0,0:01:07.86,0:01:08.12,C,,0,0,0,,{\pos(540,1600)}A {\c&H3CC9FF&}MAIORIA{\c&HFFFFFF&} DOS
+Dialogue: 0,0:01:08.12,0:01:08.34,C,,0,0,0,,{\pos(540,1600)}A MAIORIA {\c&H3CC9FF&}DOS{\c&HFFFFFF&}
+Dialogue: 0,0:01:08.34,0:01:08.72,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}POÇOS{\c&HFFFFFF&} DE LÁ
+Dialogue: 0,0:01:08.72,0:01:08.86,C,,0,0,0,,{\pos(540,1600)}POÇOS {\c&H3CC9FF&}DE{\c&HFFFFFF&} LÁ
+Dialogue: 0,0:01:08.86,0:01:09.04,C,,0,0,0,,{\pos(540,1600)}POÇOS DE {\c&H3CC9FF&}LÁ{\c&HFFFFFF&}
+Dialogue: 0,0:01:09.04,0:01:09.20,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}NÃO{\c&HFFFFFF&} PASSA DE
+Dialogue: 0,0:01:09.20,0:01:09.48,C,,0,0,0,,{\pos(540,1600)}NÃO {\c&H3CC9FF&}PASSA{\c&HFFFFFF&} DE
+Dialogue: 0,0:01:09.48,0:01:09.64,C,,0,0,0,,{\pos(540,1600)}NÃO PASSA {\c&H3CC9FF&}DE{\c&HFFFFFF&}
+Dialogue: 0,0:01:09.64,0:01:09.96,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}6{\c&HFFFFFF&} MIL METROS
+Dialogue: 0,0:01:09.96,0:01:10.10,C,,0,0,0,,{\pos(540,1600)}6 {\c&H3CC9FF&}MIL{\c&HFFFFFF&} METROS
+Dialogue: 0,0:01:10.10,0:01:10.88,C,,0,0,0,,{\pos(540,1600)}6 MIL {\c&H3CC9FF&}METROS{\c&HFFFFFF&}
+Dialogue: 0,0:01:10.88,0:01:11.06,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}ESSE{\c&HFFFFFF&} BURACO DE
+Dialogue: 0,0:01:11.06,0:01:11.40,C,,0,0,0,,{\pos(540,1600)}ESSE {\c&H3CC9FF&}BURACO{\c&HFFFFFF&} DE
+Dialogue: 0,0:01:11.40,0:01:11.52,C,,0,0,0,,{\pos(540,1600)}ESSE BURACO {\c&H3CC9FF&}DE{\c&HFFFFFF&}
+Dialogue: 0,0:01:11.52,0:01:11.82,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}10{\c&HFFFFFF&} MIL É
+Dialogue: 0,0:01:11.82,0:01:12.10,C,,0,0,0,,{\pos(540,1600)}10 {\c&H3CC9FF&}MIL{\c&HFFFFFF&} É
+Dialogue: 0,0:01:12.10,0:01:12.34,C,,0,0,0,,{\pos(540,1600)}10 MIL {\c&H3CC9FF&}É{\c&HFFFFFF&}
+Dialogue: 0,0:01:12.34,0:01:12.48,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}UM{\c&HFFFFFF&} MAPA DO
+Dialogue: 0,0:01:12.48,0:01:12.78,C,,0,0,0,,{\pos(540,1600)}UM {\c&H3CC9FF&}MAPA{\c&HFFFFFF&} DO
+Dialogue: 0,0:01:12.78,0:01:12.92,C,,0,0,0,,{\pos(540,1600)}UM MAPA {\c&H3CC9FF&}DO{\c&HFFFFFF&}
+Dialogue: 0,0:01:12.92,0:01:13.06,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}QUE{\c&HFFFFFF&} A CHINA
+Dialogue: 0,0:01:13.06,0:01:13.12,C,,0,0,0,,{\pos(540,1600)}QUE {\c&H3CC9FF&}A{\c&HFFFFFF&} CHINA
+Dialogue: 0,0:01:13.12,0:01:13.38,C,,0,0,0,,{\pos(540,1600)}QUE A {\c&H3CC9FF&}CHINA{\c&HFFFFFF&}
+Dialogue: 0,0:01:13.38,0:01:13.84,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}AINDA{\c&HFFFFFF&} VAI BUSCAR
+Dialogue: 0,0:01:13.84,0:01:14.12,C,,0,0,0,,{\pos(540,1600)}AINDA {\c&H3CC9FF&}VAI{\c&HFFFFFF&} BUSCAR
+Dialogue: 0,0:01:14.12,0:01:14.76,C,,0,0,0,,{\pos(540,1600)}AINDA VAI {\c&H3CC9FF&}BUSCAR{\c&HFFFFFF&}
+Dialogue: 0,0:01:14.76,0:01:15.04,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}SEGUE{\c&HFFFFFF&} A PÁGINA
+Dialogue: 0,0:01:15.04,0:01:15.12,C,,0,0,0,,{\pos(540,1600)}SEGUE {\c&H3CC9FF&}A{\c&HFFFFFF&} PÁGINA
+Dialogue: 0,0:01:15.12,0:01:15.40,C,,0,0,0,,{\pos(540,1600)}SEGUE A {\c&H3CC9FF&}PÁGINA{\c&HFFFFFF&}
+Dialogue: 0,0:01:15.40,0:01:15.60,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}PRA{\c&HFFFFFF&} MAIS CURIOSIDADES
+Dialogue: 0,0:01:15.60,0:01:15.78,C,,0,0,0,,{\pos(540,1600)}PRA {\c&H3CC9FF&}MAIS{\c&HFFFFFF&} CURIOSIDADES
+Dialogue: 0,0:01:15.78,0:01:16.34,C,,0,0,0,,{\pos(540,1600)}PRA MAIS {\c&H3CC9FF&}CURIOSIDADES{\c&HFFFFFF&}
+Dialogue: 0,0:01:16.34,0:01:17.20,C,,0,0,0,,{\pos(540,1600)}{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}{\c&H3CC9FF&}ASSIM{\c&HFFFFFF&}
