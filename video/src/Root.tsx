@@ -12,6 +12,8 @@ import {Holerite02A} from './holerite02a/Holerite02A';
 import holerite02aTl from './holerite02a/timeline.json';
 import {FatoZonia01} from './fatozonia01/FatoZonia01';
 import fatozonia01Tl from './fatozonia01/timeline.json';
+import {FatoZonia02} from './fatozonia02/FatoZonia02';
+import fatozonia02Tl from './fatozonia02/timeline.json';
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -29,5 +31,6 @@ export const RemotionRoot: React.FC = () => (
   <Composition id="CONVERSA-01" component={Conversa01} durationInFrames={conversa01Tl.durationInFrames} fps={30} width={1080} height={1920} />
   <Composition id="HOLERITE-EP02-A" component={Holerite02A} durationInFrames={holerite02aTl.durationInFrames} fps={30} width={1080} height={1920} />
   <Composition id="FATOZONIA-01" component={FatoZonia01} durationInFrames={fatozonia01Tl.durationInFrames} fps={30} width={1080} height={1920} />
+      <Composition id="FATOZONIA-02" component={FatoZonia02} durationInFrames={fatozonia02Tl.durationInFrames} fps={30} width={1080} height={1920} />
   </>
 );
