@@ -2,7 +2,7 @@
 
 Canal de curiosidades **FatoZonia**. Base: último upload da pasta do Drive "canal de curiosidade FatoZonia" (2 min 40 s, explicação em 3D de como funciona a tela touch capacitiva).
 Mesmas informações do original, mas o vídeo é nosso: cenário em 2D e 2,5D (fundos chapados, camadas com paralaxe, etiquetas e legendas em 2D) e só os itens em 3D (placas de cobre, cargas, campo elétrico, dedo, grade, celular, camadas de vidro).
-Narração nova em português do Brasil, com uma voz caricata da ElevenLabs. Sem trilha sonora.
+Narração nova em português do Brasil, com uma voz caricata da ElevenLabs: "Jonas – Empathetic and Calm" (antes listada como "Stitchu – Ohana Storyweaver"; voz jovem, de desenho animado), `IGmfzACCDHYu8YfQJuVi`, modelo `eleven_v4`, com as marcas [excited] e [laughs]. Tempos das palavras pelo Scribe (`eleven_scribe_v1`). Sem trilha sonora.
 Arquivo final: `FatoZonia_02_Touch.mp4`.
 
 O tom é o do original: quem assiste "inventa" a tela, passo a passo, resolvendo um problema de cada vez.
