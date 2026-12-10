@@ -19,6 +19,7 @@ export const C = {
   BR: {id: '076', c: [-53, -11] as [number, number]},
   UK: {id: '826', c: [-2.5, 54] as [number, number]},
   IN: {id: '356', c: [79, 22] as [number, number]},
+  NL: {id: '528', c: [5.3, 52.2] as [number, number]},
 };
 
 /** Chave de câmera: em `t` (s, tempo local) o globo está centrado em `c` com escala `s` (raio em px). */

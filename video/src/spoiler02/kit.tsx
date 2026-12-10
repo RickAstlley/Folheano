@@ -47,8 +47,8 @@ if (typeof document !== 'undefined') {
 
 // ───────────────────────── tempo ─────────────────────────
 
-type Sc = (typeof tl.scenes)[number];
-export const SC = Object.fromEntries(tl.scenes.map((s) => [s.id, s])) as Record<string, Sc>;
+type Sc = {id: string; start: number; end: number; pauseEnd: number};
+export type TL = {end: number; scenes: Sc[]; stings: {n: number; title: string; from: number; to: number}[]; words: {text: string; raw: string; start: number; end: number}[]};
 
 const norm = (s: string) =>
   s
@@ -56,34 +56,65 @@ const norm = (s: string) =>
     .normalize('NFD')
     .replace(/[̀-ͯ]/g, '')
     .replace(/[^a-z0-9]/g, '');
-const tokens = tl.words.flatMap((w) => w.raw.split(/\s+/).map((r) => ({n: norm(r), start: w.start})));
 
-/** Tempo absoluto (s) em que a frase começa dentro da cena `id`. Falha o render se não achar. */
-export const mk = (id: string, phrase: string, nth = 0): number => {
-  const sc = SC[id];
-  if (!sc) throw new Error(`cena ${id}?`);
-  const p = phrase.split(/\s+/).map(norm);
-  let hits = 0;
-  for (let i = 0; i < tokens.length; i++) {
-    if (tokens[i].start < sc.start - 0.01 || tokens[i].start > sc.end) continue;
-    if (p.every((x, k) => tokens[i + k] && tokens[i + k].n.startsWith(x))) {
-      if (hits === nth) return tokens[i].start;
-      hits++;
+type W = {text: string; start: number; end: number};
+/** Tempo de uma linha do tempo: cenas, busca de frase e blocos de legenda. */
+export const makeTime = (T: TL) => {
+  const SC = Object.fromEntries(T.scenes.map((s) => [s.id, s])) as Record<string, Sc>;
+  const tokens = T.words.flatMap((w) => w.raw.split(/\s+/).map((r) => ({n: norm(r), start: w.start})));
+  /** Tempo absoluto (s) em que a frase começa dentro da cena `id`. Falha o render se não achar. */
+  const mk = (id: string, phrase: string, nth = 0): number => {
+    const sc = SC[id];
+    if (!sc) throw new Error(`cena ${id}?`);
+    const p = phrase.split(/\s+/).map(norm);
+    let hits = 0;
+    for (let i = 0; i < tokens.length; i++) {
+      if (tokens[i].start < sc.start - 0.01 || tokens[i].start > sc.end) continue;
+      if (p.every((x, k) => tokens[i + k] && tokens[i + k].n.startsWith(x))) {
+        if (hits === nth) return tokens[i].start;
+        hits++;
+      }
     }
-  }
-  throw new Error(`Não achei "${phrase}" em ${id}`);
+    throw new Error(`Não achei "${phrase}" em ${id}`);
+  };
+  const chunks: W[][] = [];
+  let cur: W[] = [];
+  let chars = 0;
+  T.words.forEach((w, i) => {
+    const prev = T.words[i - 1];
+    const gap = prev ? w.start - prev.end : 0;
+    if (cur.length && (cur.length >= 5 || chars + w.text.length > 30 || /[.?!:,;]$/.test(prev.text) || gap > 0.4)) {
+      chunks.push(cur);
+      cur = [];
+      chars = 0;
+    }
+    cur.push(w);
+    chars += w.text.length + 1;
+  });
+  if (cur.length) chunks.push(cur);
+  return {SC, mk, chunks, T};
 };
+type Time = ReturnType<typeof makeTime>;
+const PREV = makeTime(tl as unknown as TL);
+export const SC = PREV.SC;
+export const mk = PREV.mk;
+const TimeCtx = createContext<Time>(PREV);
+export const TimeProvider: React.FC<{time: Time; children: React.ReactNode}> = ({time, children}) => <TimeCtx.Provider value={time}>{children}</TimeCtx.Provider>;
+/** Cenas da linha do tempo em uso (prévia ou episódio). */
+export const useSC = () => useContext(TimeCtx).SC;
 
 const ShotCtx = createContext<{t0: number; dur: number}>({t0: 0, dur: 1});
 /** Marca no tempo local do plano atual. */
 export const useAt = () => {
   const {t0} = useContext(ShotCtx);
-  return (id: string, phrase: string, nth = 0) => mk(id, phrase, nth) - t0;
+  const {mk: m} = useContext(TimeCtx);
+  return (id: string, phrase: string, nth = 0) => m(id, phrase, nth) - t0;
 };
 export const useShot = () => useContext(ShotCtx);
 /** Início/fim de uma cena em tempo local. */
 export const useScene = () => {
   const {t0} = useContext(ShotCtx);
+  const {SC} = useContext(TimeCtx);
   return (id: string) => ({start: SC[id].start - t0, end: SC[id].end - t0, pauseEnd: SC[id].pauseEnd - t0});
 };
 
@@ -267,8 +298,8 @@ export const RedBox: React.FC<{children: React.ReactNode; size?: number; at?: nu
         color: fg,
         fontFamily: HEAD,
         fontSize: size,
-        lineHeight: 1.05,
-        padding: `${size * 0.08}px ${size * 0.28}px ${size * 0.04}px`,
+        lineHeight: 1.14,
+        padding: `${size * 0.1}px ${size * 0.28}px ${size * 0.04}px`,
         transform: `skewX(-6deg) scaleX(${p})`,
         transformOrigin: 'left center',
         boxShadow: '0 12px 30px rgba(0,0,0,0.45)',
@@ -296,7 +327,8 @@ export const BigLine: React.FC<{children: React.ReactNode; size?: number; at?: n
       style={{
         fontFamily: font,
         fontSize: size,
-        lineHeight: 1.02,
+        // Anton: o acento da maiúscula sobe além da altura da caixa; 1.16 dá folga entre linhas empilhadas
+        lineHeight: 1.16,
         color,
         textShadow: '0 8px 28px rgba(0,0,0,0.7)',
         opacity: Math.min(1, k * 1.25),
@@ -400,7 +432,7 @@ export const Item: React.FC<{at: number; mark?: React.ReactNode; children: React
       >
         {mark}
       </div>
-      <div style={{fontFamily: HEAD, fontSize: size, color, lineHeight: 1.05, textShadow: '0 6px 18px rgba(0,0,0,0.6)'}}>{children}</div>
+      <div style={{fontFamily: HEAD, fontSize: size, color, lineHeight: 1.14, textShadow: '0 6px 18px rgba(0,0,0,0.6)'}}>{children}</div>
     </div>
   );
 };
@@ -675,27 +707,8 @@ export const Sting: React.FC<{n: number; title: string; dur: number}> = ({n, tit
 
 // ───────────────────────── legenda ─────────────────────────
 
-type W = {text: string; start: number; end: number};
-const chunks: W[][] = (() => {
-  const res: W[][] = [];
-  let cur: W[] = [];
-  let chars = 0;
-  tl.words.forEach((w, i) => {
-    const prev = tl.words[i - 1];
-    const gap = prev ? w.start - prev.end : 0;
-    if (cur.length && (cur.length >= 5 || chars + w.text.length > 30 || /[.?!:,;]$/.test(prev.text) || gap > 0.4)) {
-      res.push(cur);
-      cur = [];
-      chars = 0;
-    }
-    cur.push(w);
-    chars += w.text.length + 1;
-  });
-  if (cur.length) res.push(cur);
-  return res;
-})();
-
 export const Captions: React.FC<{hide: [number, number][]}> = ({hide}) => {
+  const {chunks} = useContext(TimeCtx);
   const frame = useCurrentFrame();
   const t = frame / FPS;
   if (hide.some(([a, b]) => t >= a && t < b)) return null;
@@ -728,7 +741,8 @@ export const Captions: React.FC<{hide: [number, number][]}> = ({hide}) => {
         fontFamily: SANS,
         fontWeight: 800,
         fontSize: 56,
-        lineHeight: 1.25,
+        // entrelinha folgada: acento de maiúscula (Ã, É, Í) não encosta na linha de cima
+        lineHeight: 1.5,
         textTransform: 'uppercase',
         transform: `translateY(${(1 - k) * 12}px)`,
         opacity: k,

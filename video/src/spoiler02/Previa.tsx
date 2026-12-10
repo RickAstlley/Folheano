@@ -36,6 +36,7 @@ import {
   tl,
   useAt,
   usePop,
+  useSC,
   useShot,
   useT,
 } from './kit';
@@ -56,7 +57,7 @@ const useW = () => {
 /** Some (1→0) no intervalo [a, a+d]. */
 const gone = (t: number, a: number, d = 0.35) => out(t, a, d);
 
-const IndiaFlag: React.FC<{w: number}> = ({w}) => {
+export const IndiaFlag: React.FC<{w: number}> = ({w}) => {
   const h = w * (2 / 3);
   const r = h / 6;
   return (
@@ -74,7 +75,7 @@ const IndiaFlag: React.FC<{w: number}> = ({w}) => {
   );
 };
 
-const Flag: React.FC<{at: number; children: React.ReactNode; style?: React.CSSProperties}> = ({at, children, style}) => {
+export const Flag: React.FC<{at: number; children: React.ReactNode; style?: React.CSSProperties}> = ({at, children, style}) => {
   const t = useT();
   const k = ez(t, at, 0.7);
   return (
@@ -105,7 +106,7 @@ const GloboAbertura: React.FC = () => {
   const br = w('S01', 'Brasil');
   const uk = w('S01', 'Reino');
   const sei = w('S01', 'E eu sei');
-  const s02 = SC.S02.start;
+  const s02 = useSC().S02.start;
   const naoFoi = w('S02', 'não foi');
   const agosto = w('S02', 'Em agosto');
   const india = w('S02', 'Índia');
@@ -204,7 +205,7 @@ const GloboAbertura: React.FC = () => {
 };
 
 /** A lei, como documento (nome oficial em inglês). */
-const LawChip: React.FC<{at: number}> = ({at}) => {
+export const LawChip: React.FC<{at: number}> = ({at}) => {
   const t = useT();
   const k = ez(t, at, 0.8);
   const fade = interpolate(t, [at, at + 0.3], [0, 1], {...cl, easing: (x) => x * x * (3 - 2 * x)});
@@ -289,7 +290,7 @@ const Card: React.FC<{suit: string; color: string; rot?: number; dx?: number}> =
   </div>
 );
 
-const Celular: React.FC = () => {
+export const Celular: React.FC = () => {
   const t = useT();
   const w = useW();
   const tudo = w('S02', 'Foi tudo');
@@ -361,7 +362,7 @@ const Celular: React.FC = () => {
 
 // ───────────── S02c — quem a lei pune ─────────────
 
-const QuemPune: React.FC = () => {
+export const QuemPune: React.FC = () => {
   const t = useT();
   const w = useW();
   const naoPune = w('S02', 'não pune');
@@ -426,7 +427,7 @@ const PuneItem: React.FC<{at: number; txt: string; i: number}> = ({at, txt, i}) 
 
 // ───────────── S03 — 79 → 0 em 30 dias ─────────────
 
-const Calendario: React.FC<{a: number; b: number}> = ({a, b}) => {
+export const Calendario: React.FC<{a: number; b: number}> = ({a, b}) => {
   const t = useT();
   const k = interpolate(t, [a, b], [0, 30], {...cl, easing: (x) => x * x * (3 - 2 * x)});
   const n = Math.floor(k);
@@ -467,7 +468,7 @@ const Calendario: React.FC<{a: number; b: number}> = ({a, b}) => {
   );
 };
 
-const SetentaENove: React.FC = () => {
+export const SetentaENove: React.FC = () => {
   const t = useT();
   const w = useW();
   const {dur} = useShot();
@@ -515,7 +516,7 @@ const SetentaENove: React.FC = () => {
 
 // ───────────── S04 — a proibição ─────────────
 
-const Proibicao: React.FC = () => {
+export const Proibicao: React.FC = () => {
   const t = useT();
   const w = useW();
   const op = w('S04', 'Operar');
@@ -550,7 +551,7 @@ const Proibicao: React.FC = () => {
   );
 };
 
-const Proibido: React.FC<{txt: string; at: number; i: number}> = ({txt, at, i}) => {
+export const Proibido: React.FC<{txt: string; at: number; i: number}> = ({txt, at, i}) => {
   const t = useT();
   const k = ez(t, at - 0.05, 0.6);
   return (
@@ -583,7 +584,7 @@ const Proibido: React.FC<{txt: string; at: number; i: number}> = ({txt, at, i}) 
 
 // ───────────── S05 — Reino Unido limitou ─────────────
 
-const GloboUK: React.FC = () => {
+export const GloboUK: React.FC = () => {
   const t = useT();
   const w = useW();
   const ru = w('S05', 'Reino');
@@ -611,7 +612,7 @@ const GloboUK: React.FC = () => {
   );
 };
 
-const TarjaUK: React.FC = () => {
+export const TarjaUK: React.FC = () => {
   const t = useT();
   const w = useW();
   const frame = useCurrentFrame();
@@ -674,7 +675,7 @@ const TarjaUK: React.FC = () => {
 
 // ───────────── S06 — o preço (modelo preco-bc-bolsa-familia-16x9) ─────────────
 
-const PixRecibo: React.FC<{at: number; leave: number}> = ({at, leave}) => {
+export const PixRecibo: React.FC<{at: number; leave: number}> = ({at, leave}) => {
   const t = useT();
   const k = ez(t, at, 0.7);
   const o = gone(t, leave, 0.35);
@@ -715,7 +716,7 @@ const PixRecibo: React.FC<{at: number; leave: number}> = ({at, leave}) => {
   );
 };
 
-const Pessoas: React.FC<{at: number}> = ({at}) => {
+export const Pessoas: React.FC<{at: number}> = ({at}) => {
   const t = useT();
   return (
     <div style={{display: 'flex', gap: 14}}>
@@ -732,7 +733,7 @@ const Pessoas: React.FC<{at: number}> = ({at}) => {
   );
 };
 
-const Preco: React.FC = () => {
+export const Preco: React.FC = () => {
   const t = useT();
   const w = useW();
   const ago = w('S06', 'Em agosto');

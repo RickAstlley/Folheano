@@ -20,6 +20,7 @@ import {Spoiler01Ep} from './spoiler01/ep/Episode';
 import {Spoiler01Corte, corteFrames} from './spoiler01/ep/Cortes';
 import {Spoiler01Capa} from './spoiler01/ep/Capa';
 import {Spoiler02Previa, previaFrames as spoiler02PreviaFrames} from './spoiler02/Previa';
+import {Spoiler02Ep, epFrames as spoiler02EpFrames} from './spoiler02/ep/Episode';
 import spoiler01EpTl from './spoiler01/ep/timeline.json';
 
 export const RemotionRoot: React.FC = () => (
@@ -46,5 +47,6 @@ export const RemotionRoot: React.FC = () => (
   <Composition id="SPOILER-01-CORTE3" component={Spoiler01Corte} defaultProps={{id: '3'}} durationInFrames={corteFrames('3')} fps={30} width={1080} height={1920} />
   <Composition id="SPOILER-01-CAPA" component={Spoiler01Capa} durationInFrames={1} fps={30} width={1920} height={1080} />
   <Composition id="SPOILER-02-PREVIA" component={Spoiler02Previa} durationInFrames={spoiler02PreviaFrames} fps={60} width={1920} height={1080} />
+  <Composition id="SPOILER-02" component={Spoiler02Ep} durationInFrames={spoiler02EpFrames} fps={60} width={1920} height={1080} />
   </>
 );
