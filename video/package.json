@@ -13,7 +13,8 @@
     "render:fatozonia02": "remotion render FATOZONIA-02 out/FatoZonia_02_Touch_raw.mp4 --codec=h264 --crf=18 --audio-bitrate=192k && ffmpeg -v error -y -i out/FatoZonia_02_Touch_raw.mp4 -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 -c:a aac -b:a 192k -ar 48000 out/FatoZonia_02_Touch.mp4 && rm out/FatoZonia_02_Touch_raw.mp4",
     "render:spoiler01ep": "node scripts/build-spoiler01-ep.mjs && remotion render SPOILER-01 out/Spoiler_do_Brasil_EP01_raw.mp4 --codec=h264 --crf=18 --audio-bitrate=192k && ffmpeg -v error -y -i out/Spoiler_do_Brasil_EP01_raw.mp4 -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 -c:a aac -b:a 192k -ar 48000 out/Spoiler_do_Brasil_EP01.mp4 && rm out/Spoiler_do_Brasil_EP01_raw.mp4",
     "render:spoiler01cortes": "for n in 1 2 3; do remotion render SPOILER-01-CORTE$n out/Spoiler_do_Brasil_EP01_corte$n.raw.mp4 --codec=h264 --crf=18 --audio-bitrate=192k && ffmpeg -v error -y -i out/Spoiler_do_Brasil_EP01_corte$n.raw.mp4 -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 -c:a aac -b:a 192k -ar 48000 out/Spoiler_do_Brasil_EP01_corte$n.mp4 && rm out/Spoiler_do_Brasil_EP01_corte$n.raw.mp4 || exit 1; done",
-    "render:spoiler01": "remotion render SPOILER-01-PREVIA out/Spoiler_do_Brasil_EP01_previa_raw.mp4 --codec=h264 --crf=18 --audio-bitrate=192k && ffmpeg -v error -y -i out/Spoiler_do_Brasil_EP01_previa_raw.mp4 -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 -c:a aac -b:a 192k -ar 48000 out/Spoiler_do_Brasil_EP01_previa.mp4 && rm out/Spoiler_do_Brasil_EP01_previa_raw.mp4"
+    "render:spoiler01": "remotion render SPOILER-01-PREVIA out/Spoiler_do_Brasil_EP01_previa_raw.mp4 --codec=h264 --crf=18 --audio-bitrate=192k && ffmpeg -v error -y -i out/Spoiler_do_Brasil_EP01_previa_raw.mp4 -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 -c:a aac -b:a 192k -ar 48000 out/Spoiler_do_Brasil_EP01_previa.mp4 && rm out/Spoiler_do_Brasil_EP01_previa_raw.mp4",
+    "render:spoiler02previa": "node scripts/build-spoiler02.mjs && remotion render SPOILER-02-PREVIA out/Spoiler_do_Brasil_EP02_previa_raw.mp4 --codec=h264 --crf=18 --audio-bitrate=192k && ffmpeg -v error -y -i out/Spoiler_do_Brasil_EP02_previa_raw.mp4 -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 -c:a aac -b:a 192k -ar 48000 out/Spoiler_do_Brasil_EP02_previa.mp4 && rm out/Spoiler_do_Brasil_EP02_previa_raw.mp4"
   },
   "dependencies": {
     "@react-three/fiber": "^8.18.0",
@@ -24,10 +25,17 @@
     "@remotion/three": "^4.0.547",
     "@types/react": "^18.3.12",
     "@types/three": "^0.170.0",
+    "d3-geo": "^3.1.2",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "remotion": "^4.0.547",
     "three": "^0.170.0",
-    "typescript": "^5.6.3"
+    "topojson-client": "^3.1.0",
+    "typescript": "^5.6.3",
+    "world-atlas": "^2.0.2"
+  },
+  "devDependencies": {
+    "@types/d3-geo": "^3.1.1",
+    "@types/topojson-client": "^3.1.5"
   }
 }

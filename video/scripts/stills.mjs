@@ -12,7 +12,7 @@ const opts = {
 };
 const composition = await selectComposition({...opts, id: comp});
 for (const t of times) {
-  const frame = Math.min(composition.durationInFrames - 1, Math.round(+t * 30));
+  const frame = Math.min(composition.durationInFrames - 1, Math.round(+t * composition.fps));
   const output = path.join(dir, `t${(+t).toFixed(1).padStart(6, '0')}.jpg`);
   await renderStill({...opts, composition, frame, output, imageFormat: 'jpeg', jpegQuality: 80, scale: 0.5});
   console.log(output);
