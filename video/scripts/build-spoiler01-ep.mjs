@@ -204,19 +204,19 @@ const gen = (name, src, af, d) => sh(['-f', 'lavfi', '-i', src, ...(af ? ['-af',
 // impacto grave da tarja
 gen('impacto', "aevalsrc='0.9*sin(2*PI*(38+70*exp(-12*t))*t)*exp(-5*t)+0.35*(random(0)-0.5)*exp(-28*t)':s=44100:d=1.2", 'lowpass=f=900,volume=1.6');
 // whoosh (troca de bloco / cortina). t=h: largura em Hz (sem isso o ffmpeg lê w como Q e o som some)
-gen('whoosh', 'anoisesrc=d=0.7:c=pink:a=0.6', "bandpass=f=1800:t=h:w=1600,volume='2.4*if(lt(t,0.45),t/0.45,(0.7-t)/0.25)':eval=frame,afade=t=out:st=0.55:d=0.15");
+gen('whoosh', 'anoisesrc=d=0.7:c=pink:a=0.6:seed=7', "bandpass=f=1800:t=h:w=1600,volume='2.4*if(lt(t,0.45),t/0.45,(0.7-t)/0.25)':eval=frame,afade=t=out:st=0.55:d=0.15");
 // whoosh curto e suave (entrada de cartão)
-gen('swish', 'anoisesrc=d=0.35:c=pink:a=0.5', "highpass=f=900,lowpass=f=5000,volume='1.8*if(lt(t,0.2),t/0.2,(0.35-t)/0.15)':eval=frame,afade=t=out:st=0.28:d=0.07");
+gen('swish', 'anoisesrc=d=0.35:c=pink:a=0.5:seed=7', "highpass=f=900,lowpass=f=5000,volume='1.8*if(lt(t,0.2),t/0.2,(0.35-t)/0.15)':eval=frame,afade=t=out:st=0.28:d=0.07");
 // toque seco de interface (item entrando na lista)
 gen('tick', "aevalsrc='0.6*sin(2*PI*1320*t)*exp(-60*t)+0.25*sin(2*PI*2640*t)*exp(-90*t)':s=44100:d=0.12", 'afade=t=in:d=0.002');
 // carimbo (thud abafado + estalo de papel)
 gen('carimbo', "aevalsrc='0.9*sin(2*PI*(70+90*exp(-30*t))*t)*exp(-14*t)+0.5*(random(0)-0.5)*exp(-45*t)':s=44100:d=0.4", 'lowpass=f=2200,volume=1.4');
 // risco de caneta (riscar 15/12, 44h)
-gen('risco', 'anoisesrc=d=0.32:c=white:a=0.5', "bandpass=f=3200:t=h:w=2400,tremolo=f=38:d=0.7,afade=t=in:d=0.02,afade=t=out:st=0.22:d=0.1");
+gen('risco', 'anoisesrc=d=0.32:c=white:a=0.5:seed=7', "bandpass=f=3200:t=h:w=2400,tremolo=f=38:d=0.7,afade=t=in:d=0.02,afade=t=out:st=0.22:d=0.1");
 // alerta: dois pulsos graves (S25, S32)
 gen('alerta', "aevalsrc='0.55*sin(2*PI*220*t)*(lt(mod(t,0.42),0.2))*exp(-1.6*t)+0.3*sin(2*PI*330*t)*(lt(mod(t,0.42),0.2))*exp(-1.6*t)':s=44100:d=0.95", 'lowpass=f=1400,afade=t=out:st=0.8:d=0.15');
 // tensão subindo antes do rasgo (S28)
-gen('tensao', 'anoisesrc=d=3.0:c=brown:a=0.7', "lowpass=f=600,volume='0.05+0.95*pow(t/3,2)':eval=frame,afade=t=in:d=0.5,afade=t=out:st=2.85:d=0.15");
+gen('tensao', 'anoisesrc=d=3.0:c=brown:a=0.7:seed=7', "lowpass=f=600,volume='0.05+0.95*pow(t/3,2)':eval=frame,afade=t=in:d=0.5,afade=t=out:st=2.85:d=0.15");
 // rasgo de papel (tarja arrancada): rajadas de ruído com textura de fibra
 gen('rasgo', "aevalsrc='(random(0)-0.5)*(0.6+0.4*sin(2*PI*55*t)*sin(2*PI*13*t))*if(lt(t,0.08),t/0.08,exp(-2.2*(t-0.08)))':s=44100:d=1.1", 'highpass=f=700,lowpass=f=7000,acrusher=bits=10:mix=0.25,volume=1.3');
 // pulso de contador (números subindo)
