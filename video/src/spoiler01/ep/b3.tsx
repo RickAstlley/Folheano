@@ -122,8 +122,8 @@ const OrgCard: React.FC<{at: number; name: string; tag: string; hot?: boolean; w
 /** Quadro dos organizadores (S17 e S35). */
 export const Orgs: React.FC<{a: number; b: number; c: number; hi?: number; dim?: number}> = ({a, b, c, hi, dim = 1}) => (
   <div style={{display: 'flex', gap: 34, opacity: dim}}>
-    <OrgCard at={a} name="4 DAY WEEK GLOBAL" tag="SEM FINS LUCRATIVOS • DEFENDE A IDEIA" hot hi={hi} />
-    <OrgCard at={b} name="AUTONOMY" tag="THINK TANK BRITÂNICO" w={420} />
+    <OrgCard at={a} name="4 DAY WEEK GLOBAL" tag="SEM FINS LUCRATIVOS • DEFENDE A IDEIA" hot hi={hi} w={720} />
+    <OrgCard at={b} name="AUTONOMY" tag="THINK TANK BRITÂNICO" w={400} />
     <OrgCard at={c} name="4 DAY WEEK CAMPAIGN" tag="CAMPANHA NO REINO UNIDO" w={520} />
   </div>
 );
@@ -151,11 +151,10 @@ export const S17: React.FC = () => {
           <OrgCard at={at('S17', 'Boston')} name="BOSTON COLLEGE" tag="ESTADOS UNIDOS" w={480} />
         </div>
       </div>
-      <div style={{position: 'absolute', left: 1240, top: 540}}>
-        <Stamp at={guarda} size={58} rot={-8}>
-          GUARDA ESSA
-          <br />
-          INFORMAÇÃO
+      {/* Carimbo junto de quem organizou (é sobre isso que a fala pede para guardar). */}
+      <div style={{position: 'absolute', left: 560, top: 166}}>
+        <Stamp at={guarda} size={46} rot={-4}>
+          GUARDA ESSA INFORMAÇÃO
         </Stamp>
       </div>
       <Footer text="Autonomy, relatório fev/2023" />
@@ -266,6 +265,9 @@ export const S19: React.FC = () => {
     <AbsoluteFill>
       <DarkBg />
       <div style={{position: 'absolute', left: 0, right: 0, top: 140, textAlign: 'center'}}>
+        <Kicker at={0.15} color={RED} style={{marginBottom: 28}}>
+          O DETALHE QUE POUCA GENTE CONTA
+        </Kicker>
         <BigLine size={120} at={at('S19', 'não existia') - 0.1}>
           NÃO HAVIA <span style={{color: RED}}>MODELO ÚNICO</span>
         </BigLine>
@@ -304,7 +306,6 @@ export const S19: React.FC = () => {
 export const S20: React.FC = () => {
   const at = useAt();
   const t = useT();
-  const m = at('S20', 'Um modelo');
   const l1 = at('S21', 'Cem por cento do');
   const l2 = at('S21', 'Oitenta');
   const l3 = at('S21', 'E a meta');
@@ -326,7 +327,7 @@ export const S20: React.FC = () => {
       <Vignette k={0.5} />
       <div style={{position: 'absolute', left: 0, right: 0, top: interpolate(up, [0, 1], [300, 120]), textAlign: 'center'}}>
         <Kicker at={0.1}>A REGRA DO JOGO</Kicker>
-        <BigLine size={interpolate(up, [0, 1], [170, 96])} at={m - 0.1}>
+        <BigLine size={interpolate(up, [0, 1], [170, 96])} at={at('S20', 'regra do jogo') - 0.1}>
           O MODELO <span style={{color: RED}}>100-80-100</span>
         </BigLine>
       </div>
@@ -340,8 +341,8 @@ export const S20: React.FC = () => {
                 {c.meta && <span style={{color: RED, opacity: blink}}>META </span>}
                 {c.lab}
                 {c.meta && ring > 0 && (
-                  <svg width={190} height={100} style={{position: 'absolute', left: -38, top: -18, opacity: blink}}>
-                    <ellipse cx={95} cy={50} rx={86} ry={40} fill="none" stroke={RED} strokeWidth={6} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - ring} transform="rotate(-5 95 50)" />
+                  <svg width={130} height={90} style={{position: 'absolute', left: -18, top: -14, opacity: blink}}>
+                    <ellipse cx={65} cy={45} rx={58} ry={36} fill="none" stroke={RED} strokeWidth={6} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - ring} transform="rotate(-5 65 45)" />
                   </svg>
                 )}
               </div>

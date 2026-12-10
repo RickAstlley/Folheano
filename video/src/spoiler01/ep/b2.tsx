@@ -487,7 +487,7 @@ export const S13: React.FC = () => {
           {[90, 70, 84, 60, 76].map((w, i) => (
             <div key={i} style={{height: 12, borderRadius: 6, background: 'rgba(0,0,0,0.13)', marginTop: 22, width: `${w}%`}} />
           ))}
-          <div style={{position: 'absolute', bottom: 34, left: 40, fontFamily: COND, fontSize: 22, letterSpacing: 2, color: '#77777e'}}>CAPA ILUSTRATIVA</div>
+          <div style={{position: 'absolute', bottom: 34, left: 40, fontFamily: COND, fontWeight: 700, fontSize: 30, letterSpacing: 3, color: RED}}>ILUSTRAÇÃO DO CANAL</div>
         </div>
       </div>
       <div style={{position: 'absolute', left: 180, top: 150, opacity: left}}>
@@ -601,6 +601,7 @@ export const S15: React.FC = () => {
   const {dur} = useShot();
   const pais = at('S15', 'Outro país');
   const sw = ez(t, pais - 0.2, 0.8);
+  const sai = ez(t, pais - 0.25, 0.3); // texto antigo sai antes de "OUTRO PAÍS" entrar (sem texto sobre texto)
   return (
     <AbsoluteFill>
       <BRoll file="v02-londres-rua.mp4" dim={interpolate(sw, [0, 1], [0.12, 0.35])} sat={0.6} />
@@ -608,7 +609,7 @@ export const S15: React.FC = () => {
       <div style={{position: 'absolute', left: 260 - sw * 900, top: 230, opacity: 1 - sw}}>
         <FlagCard file="bandeira-br.png" w={460} />
       </div>
-      <div style={{position: 'absolute', left: 820, top: 300, width: 900, opacity: 1 - sw}}>
+      <div style={{position: 'absolute', left: 820, top: 300, width: 900, opacity: 1 - sai}}>
         <BigLine size={110} at={0.1}>
           ESSA PERGUNTA
         </BigLine>
