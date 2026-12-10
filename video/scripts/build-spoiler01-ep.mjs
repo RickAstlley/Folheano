@@ -93,16 +93,63 @@ const segs = SEGS.map(([id, tk, phrase, pause, sting]) => {
   cursor[tk] = i + 1;
   return {id, tk, i, pause, sting};
 });
+// O início das palavras do Scribe chega 0,1–0,2 s atrasado: cortar no meio do intervalo caía dentro da
+// primeira sílaba (fala "travada"). Agora o corte vai para o centro do trecho mais silencioso de verdade,
+// medido no áudio (RMS em janelas de 10 ms) entre o fim da palavra anterior e o início da primeira.
+const ENV = {};
+const envOf = (tk) => {
+  if (!ENV[tk]) {
+    const pcm = execFileSync('ffmpeg', ['-v', 'error', '-i', take[tk].file, '-ar', '16000', '-ac', '1', '-f', 's16le', '-'], {maxBuffer: 1 << 30});
+    const n = 160;
+    const m = Math.floor(pcm.length / 2 / n);
+    const e = new Float32Array(m);
+    for (let j = 0; j < m; j++) {
+      let acc = 0;
+      for (let q = 0; q < n; q++) {
+        const v = pcm.readInt16LE((j * n + q) * 2) / 32768;
+        acc += v * v;
+      }
+      e[j] = 10 * Math.log10(acc / n + 1e-12);
+    }
+    ENV[tk] = e;
+  }
+  return ENV[tk];
+};
+const quietCut = (tk, prevEnd, start) => {
+  const e = envOf(tk);
+  const lo = Math.max(0, Math.round((prevEnd - 0.2) * 100));
+  const hi = Math.min(e.length - 1, Math.round((start + 0.1) * 100));
+  let min = Infinity;
+  for (let j = lo; j <= hi; j++) min = Math.min(min, e[j]);
+  const thr = Math.max(min + 12, -62);
+  let best = [lo, lo];
+  let run = null;
+  for (let j = lo; j <= hi + 1; j++) {
+    if (j <= hi && e[j] <= thr) run = run ? [run[0], j] : [j, j];
+    else if (run) {
+      if (run[1] - run[0] > best[1] - best[0]) best = run;
+      run = null;
+    }
+  }
+  return ((best[0] + best[1]) / 2) * 0.01 + 0.005;
+};
+segs.forEach((s) => {
+  const W = take[s.tk].words;
+  s.from = s.i === 0 ? 0 : quietCut(s.tk, W[s.i - 1].end, W[s.i].start);
+});
 segs.forEach((s, k) => {
   const W = take[s.tk].words;
-  s.from = s.i === 0 ? 0 : (W[s.i - 1].end + W[s.i].start) / 2;
   const next = segs[k + 1];
-  if (next && next.tk === s.tk) {
-    const Wn = take[next.tk].words;
-    s.to = (Wn[next.i - 1].end + Wn[next.i].start) / 2;
-  } else s.to = Math.min(take[s.tk].len, W[W.length - 1].end + 0.25);
+  if (next && next.tk === s.tk) s.to = next.from;
+  else s.to = Math.min(take[s.tk].len, W[W.length - 1].end + 0.25);
 });
 
+if (process.env.DUMP_CUTS) {
+  fs.writeFileSync(process.env.DUMP_CUTS, JSON.stringify(segs.map((s) => {
+    const W = take[s.tk].words;
+    return {id: s.id, tk: s.tk, from: s.from, to: s.to, prevEnd: s.i ? W[s.i - 1].end : 0, start: W[s.i].start, first: W[s.i].text};
+  }), null, 1));
+}
 let t = 0;
 const parts = [];
 const scenes = [];
@@ -110,7 +157,7 @@ const stings = [];
 const words = [];
 segs.forEach((s, i) => {
   const part = `${TMP}/p${i}.wav`;
-  sh(['-ss', s.from.toFixed(3), '-to', s.to.toFixed(3), '-i', take[s.tk].file, '-ar', '44100', '-ac', '1', '-af', 'afade=t=in:d=0.02', part]);
+  sh(['-ss', s.from.toFixed(3), '-to', s.to.toFixed(3), '-i', take[s.tk].file, '-ar', '44100', '-ac', '1', '-af', `afade=t=in:d=0.012,afade=t=out:st=${Math.max(0, s.to - s.from - 0.015).toFixed(3)}:d=0.015`, part]);
   const len = dur(part);
   for (const w of take[s.tk].words) {
     if (w.start >= s.from && w.start < s.to) words.push({text: w.text, raw: w.text, start: +(t + w.start - s.from).toFixed(3), end: +(t + w.end - s.from).toFixed(3)});
