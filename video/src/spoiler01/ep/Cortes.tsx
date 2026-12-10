@@ -9,7 +9,7 @@ import {COND, FPS, HEAD, INK, LogoMark, PAPER, RED, SANS, SC, YEL, cl, ez, tl} f
 
 const W = 1080;
 const H = 1920;
-const CW = 1800; // largura do quadro 16:9 que aparece (corta 60 px de cada lado)
+const CW = 1920; // largura do quadro 16:9 que aparece (inteiro: com corte nas bordas, datas e números encostados sumiam)
 const K = W / CW;
 const STAGE_H = 1080 * K;
 const STAGE_TOP = 500;
