@@ -610,7 +610,7 @@ const S75: React.FC = () => {
             page={
               <>
                 <div style={{fontFamily: COND, fontWeight: 700, fontSize: 28, letterSpacing: 2, color: '#777', opacity: ez(t, mp, 0.4)}}>MP 1.394/2026</div>
-                <div style={{fontFamily: HEAD, fontSize: 64, color: INK, lineHeight: 1.2, marginTop: 20, opacity: ez(t, qu, 0.4)}}>04/03/2027</div>
+                <div style={{fontFamily: HEAD, fontSize: 50, color: INK, lineHeight: 1.2, marginTop: 20, opacity: ez(t, qu, 0.4)}}>04/03/2027</div>
                 <div style={{fontFamily: COND, fontWeight: 600, fontSize: 26, letterSpacing: 2, color: '#999', marginTop: 10, opacity: ez(t, qu + 0.5, 0.4)}}>(EM BRANCO)</div>
               </>
             }
