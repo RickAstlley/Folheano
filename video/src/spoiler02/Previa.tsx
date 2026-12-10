@@ -25,7 +25,6 @@ import {
   SC,
   Shot,
   Stamp,
-  Sting,
   Vignette,
   blurIn,
   cl,
@@ -207,26 +206,28 @@ const GloboAbertura: React.FC = () => {
 /** A lei, como documento (nome oficial em inglês). */
 const LawChip: React.FC<{at: number}> = ({at}) => {
   const t = useT();
-  const k = ez(t, at, 0.7);
+  const k = ez(t, at, 0.8);
+  const fade = interpolate(t, [at, at + 0.3], [0, 1], {...cl, easing: (x) => x * x * (3 - 2 * x)});
   return (
     <div
       style={{
         position: 'absolute',
         left: 1080,
-        top: 720,
+        top: 700,
         width: 720,
         background: PAPER,
         color: INK,
         borderLeft: `14px solid ${RED}`,
         padding: '16px 26px 14px',
         boxShadow: '0 18px 40px rgba(0,0,0,0.6)',
-        opacity: Math.min(1, k * 1.3),
+        opacity: fade,
         filter: blurIn(k, 10),
-        transform: `translateX(${(1 - k) * 80}px)`,
+        transform: `translateX(${(1 - k) * 60}px)`,
       }}
     >
       <div style={{fontFamily: COND, fontWeight: 600, fontSize: 22, letterSpacing: 4, color: '#66666d'}}>A LEI · ÍNDIA · 22/08/2025</div>
       <div style={{fontFamily: 'Georgia, "Times New Roman", serif', fontWeight: 700, fontSize: 32, lineHeight: 1.15, marginTop: 4}}>Promotion and Regulation of Online Gaming Act, 2025</div>
+      <div style={{fontFamily: COND, fontWeight: 500, fontSize: 18, letterSpacing: 3, color: '#99999f', marginTop: 8}}>RESUMO DO CANAL — NÃO É PRINT</div>
     </div>
   );
 };
@@ -533,7 +534,7 @@ const Proibicao: React.FC = () => {
       <Vignette k={0.8} />
       <Cam>
         <div style={{position: 'absolute', left: 0, top: 0, transform: `translate(${-up * 120}px, ${-up * 70}px) scale(${1 - 0.32 * up})`, transformOrigin: '160px 140px'}}>
-          <CiteCard source="DIÁRIO OFICIAL DA UNIÃO" date="25/09/2026" headline="MP 1.394 proíbe as apostas de quota fixa em todo o país" at={0.05} w={1080} style={{left: 160, top: 150}} note="RESUMO DO CANAL — NÃO É PRINT" />
+          <CiteCard source="DIÁRIO OFICIAL DA UNIÃO" date="25/09/2026" headline="MP 1.394 proíbe as apostas de quota fixa em todo o país" at={0.3} w={1080} style={{left: 160, top: 150}} note="RESUMO DO CANAL — NÃO É PRINT" />
         </div>
         <div style={{position: 'absolute', left: 110, top: 470, width: 1700, display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 26}}>
           {items.map(([txt, a], i) => (
@@ -591,7 +592,7 @@ const GloboUK: React.FC = () => {
   return (
     <AbsoluteFill>
       <DarkBg tint="#16202e" />
-      <Globe cx={1300} keys={[{t: 0, c: [-40, -5], s: 560}, {t: 1.4, c: C.UK.c, s: 700}, {t: 6, c: [-1, 54.5], s: 900}]} lit={[{id: C.BR.id, color: GREEN, at: -1, out: 0.6}, {id: C.UK.id, color: BLUE, at: ru}]} pins={[{c: [-0.12, 51.5], label: 'LONDRES', at: ru + 0.8}]} spin={0.5} />
+      <Globe cx={1300} keys={[{t: 0, c: [-40, -5], s: 560}, {t: 0.9, c: C.UK.c, s: 700}, {t: 6, c: [-1, 54.5], s: 900}]} lit={[{id: C.BR.id, color: GREEN, at: -1, out: 0.6}, {id: C.UK.id, color: BLUE, at: ru}]} pins={[{c: [-0.12, 51.5], label: 'LONDRES', at: ru + 0.8}]} spin={0.5} />
       <Vignette k={0.6} />
       <Cam>
         <div style={{position: 'absolute', left: 110, top: 280}}>
@@ -617,12 +618,11 @@ const TarjaUK: React.FC = () => {
   const {fps} = useVideoConfig();
   const spoil = w('S05', 'spoiler');
   const tarja = w('S05', 'tarja');
-  const frente = w('S05', 'só sai');
   const card = ez(t, 0, 0.8);
   const hit = spring({frame: frame - Math.round(spoil * fps), fps, config: {damping: 9, stiffness: 260, mass: 0.6}});
   const since = t - spoil;
   const slamShake = since > 0 && since < 0.45 ? Math.sin(since * 90) * 14 * (1 - since / 0.45) : 0;
-  const flash = since > 0 ? interpolate(since, [0, 0.1, 0.4], [0, 0.45, 0], cl) : 0;
+  const flash = since > 0 ? interpolate(since, [0, 0.08, 0.4], [0, 0.16, 0], {...cl, easing: (x) => x * x * (3 - 2 * x)}) : 0;
   const wob = t > tarja ? Math.sin((t - tarja) * 22) * 2.5 * Math.exp(-(t - tarja) * 3) : 0;
   // Atrás da tarja só interrogações (nem dígito, nem sinal: nada que sugira o valor).
   const pulse = 0.75 + 0.25 * Math.sin(t * 5);
@@ -665,11 +665,6 @@ const TarjaUK: React.FC = () => {
             filter: 'drop-shadow(0 30px 40px rgba(0,0,0,0.75))',
           }}
         />
-        <div style={{position: 'absolute', left: 0, right: 0, top: 750, display: 'flex', justifyContent: 'center'}}>
-          <Kicker at={frente} color={PAPER} style={{fontSize: 44}}>
-            SÓ SAI LÁ NA FRENTE
-          </Kicker>
-        </div>
       </Cam>
       <AbsoluteFill style={{background: '#fff', opacity: flash}} />
       <Footer text="Dado da Gambling Commission · revelado mais à frente no episódio" at={0.4} />
@@ -849,7 +844,7 @@ export const SFX: [string, number, number][] = [
   ['tick', A('S05', 'Reino'), 0.28],
   ['carimbo', A('S05', 'limitaram'), 0.4],
   ['swish', b6 + 0.05, 0.26],
-  ['impacto', A('S05', 'spoiler'), 0.65],
+  ['impacto', A('S05', 'spoiler', -0.05), 0.5],
   ['whoosh', STING.from - 0.12, 0.45],
   ['tick', A('S06', 'Em agosto'), 0.26],
   ['swish', A('S06', 'mandaram', -0.2), 0.28],
@@ -859,7 +854,7 @@ export const SFX: [string, number, number][] = [
 ];
 
 // Prévia pedida: só o primeiro minuto (bloco 1 inteiro). Termina logo depois de "lá na frente", com fade.
-export const PREVIA_END = +(SC.S05.end + 0.7).toFixed(3);
+export const PREVIA_END = +(SC.S05.end + 0.6).toFixed(3);
 export const previaFrames = Math.ceil(PREVIA_END * FPS);
 
 export const Spoiler02Previa: React.FC = () => {
@@ -877,13 +872,10 @@ export const Spoiler02Previa: React.FC = () => {
         <Bug />
       </AbsoluteFill>
       <Captions hide={[[STING.from - 0.05, STING.to]]} />
-      <Shot name="Vinheta 2" from={STING.from - 0.05} to={STING.to} fadeIn={0}>
-        <Sting n={STING.n} title={STING.title} dur={STING.to - STING.from + 0.05} />
-      </Shot>
       <Grain />
       <AbsoluteFill style={{background: '#000', opacity: endFade}} />
       <Audio src={staticFile('spoiler02/previa_narracao.mp3')} />
-      {SFX.map(([f, at, v], i) => (
+      {SFX.filter(([, at]) => at < SC.S05.end).map(([f, at, v], i) => (
         <Sequence key={i} from={Math.max(0, Math.round(at * FPS))} durationInFrames={Math.round(3.2 * FPS)} name={`sfx ${f}`}>
           <Audio src={staticFile(`spoiler02/sfx/${f}.wav`)} volume={v} />
         </Sequence>

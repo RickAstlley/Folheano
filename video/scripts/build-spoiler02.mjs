@@ -187,7 +187,7 @@ for (let i = 0; i < words.length; i++) {
 const FX = `${OUT}/sfx`;
 fs.mkdirSync(FX, {recursive: true});
 const gen = (name, src0, af, d) => sh(['-f', 'lavfi', '-i', src0, ...(af ? ['-af', af] : []), ...(d ? ['-t', `${d}`] : []), '-ar', '44100', '-ac', '1', `${FX}/${name}.wav`]);
-gen('impacto', "aevalsrc='0.9*sin(2*PI*(38+70*exp(-12*t))*t)*exp(-5*t)+0.35*(random(0)-0.5)*exp(-28*t)':s=44100:d=1.2", 'lowpass=f=900,volume=1.6');
+gen('impacto', "aevalsrc='0.9*sin(2*PI*(38+70*exp(-12*t))*t)*exp(-7*t)+0.35*(random(0)-0.5)*exp(-28*t)':s=44100:d=0.8", 'lowpass=f=900,volume=1.6');
 gen('whoosh', 'anoisesrc=d=0.7:c=pink:a=0.6:seed=7', "bandpass=f=1800:t=h:w=1600,volume='2.4*if(lt(t,0.45),t/0.45,(0.7-t)/0.25)':eval=frame,afade=t=out:st=0.55:d=0.15");
 gen('swish', 'anoisesrc=d=0.35:c=pink:a=0.5:seed=7', "highpass=f=900,lowpass=f=5000,volume='1.8*if(lt(t,0.2),t/0.2,(0.35-t)/0.15)':eval=frame,afade=t=out:st=0.28:d=0.07");
 gen('tick', "aevalsrc='0.6*sin(2*PI*1320*t)*exp(-60*t)+0.25*sin(2*PI*2640*t)*exp(-90*t)':s=44100:d=0.12", 'afade=t=in:d=0.002');

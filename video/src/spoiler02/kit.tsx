@@ -154,8 +154,10 @@ export const Vignette: React.FC<{k?: number}> = ({k = 0.75}) => (
 
 export const DarkBg: React.FC<{tint?: string}> = ({tint = '#232327'}) => {
   const t = useT();
+  const drift = useDrift([1.04, 1.12], tint.length + tint.charCodeAt(1), 30);
   return (
-    <AbsoluteFill style={{background: `radial-gradient(ellipse at 50% 40%, ${tint} 0%, ${INK} 70%)`}}>
+    <AbsoluteFill style={{background: INK, overflow: 'hidden'}}>
+     <AbsoluteFill style={{transform: drift, background: `radial-gradient(ellipse at 50% 40%, ${tint} 0%, ${INK} 70%)`}}>
       <AbsoluteFill
         style={{
           opacity: 0.06,
@@ -164,6 +166,7 @@ export const DarkBg: React.FC<{tint?: string}> = ({tint = '#232327'}) => {
         }}
       />
     </AbsoluteFill>
+     </AbsoluteFill>
   );
 };
 
