@@ -51,7 +51,7 @@ sh(['-f', 'concat', '-safe', '0', '-i', `${TMP}/list.txt`, '-c:a', 'libmp3lame',
 // Efeitos: impacto grave (tarja) e whoosh (troca de bloco), feitos com ffmpeg.
 fs.mkdirSync(`${OUT}/sfx`, {recursive: true});
 sh(['-f', 'lavfi', '-i', "aevalsrc='0.9*sin(2*PI*(38+70*exp(-12*t))*t)*exp(-5*t)+0.35*(random(0)-0.5)*exp(-28*t)':s=44100:d=1.2", '-af', 'lowpass=f=900,volume=1.6', `${OUT}/sfx/impacto.wav`]);
-sh(['-f', 'lavfi', '-i', 'anoisesrc=d=0.7:c=pink:a=0.6', '-af', "bandpass=f=1800:w=1600,volume='if(lt(t,0.45),t/0.45,(0.7-t)/0.25)':eval=frame,afade=t=out:st=0.55:d=0.15", `${OUT}/sfx/whoosh.wav`]);
+sh(['-f', 'lavfi', '-i', 'anoisesrc=d=0.7:c=pink:a=0.6', '-af', "bandpass=f=1800:t=h:w=1600,volume='2.4*if(lt(t,0.45),t/0.45,(0.7-t)/0.25)':eval=frame,afade=t=out:st=0.55:d=0.15", `${OUT}/sfx/whoosh.wav`]);
 
 // Marcas: começo de uma frase dentro de uma cena.
 const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]/g, '');

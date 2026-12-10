@@ -97,9 +97,10 @@ export const S02: React.FC = () => {
   const t = useT();
   const at = useAt();
   const {dur} = useShot();
-  const cont = at('S02', 'decidiram');
+  // A contagem fecha em 56 enquanto a voz diz "56 de 61" (não no fim da frase).
+  const cont = at('S02', 'empresas');
   const prova = at('S02', 'Mas será');
-  const lit = Math.round(interpolate(t, [0.4, cont + 0.3], [0, 56], cl));
+  const lit = Math.round(interpolate(t, [0.15, cont], [0, 56], {...cl, easing: (x) => 1 - Math.pow(1 - x, 2)}));
   const pan = interpolate(t, [0.3, dur - 0.5], [0, -1240], {...cl, easing: (x) => x * x * (3 - 2 * x)});
   const card = ez(t, 0.05, 0.5);
   const q = usePop(prova, 11);
@@ -262,8 +263,10 @@ export const S04a: React.FC = () => {
   const circle = ez(t, dez - 0.1, 0.6);
   const flag = ez(t, 0.05, 0.6);
   const cells = [...Array(2).fill(0), ...Array.from({length: 31}, (_, i) => i + 1)]; // dez/2026 começa numa terça
+  const {dur} = useShot();
+  const push = interpolate(t, [0, dur], [1, 1.05], cl); // aproximação lenta: o plano dura ~9 s
   return (
-    <AbsoluteFill>
+    <AbsoluteFill style={{transform: `scale(${push})`, transformOrigin: '55% 40%'}}>
       <BRoll file="v05-paulista.mp4" dim={0.33} sat={0.8} />
       <Vignette />
       <div style={{position: 'absolute', left: 150, top: 170, transform: `translateX(${(1 - flag) * -80}px)`, opacity: flag}}>

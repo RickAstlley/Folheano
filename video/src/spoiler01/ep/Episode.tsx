@@ -67,7 +67,7 @@ const ORDER: Item[] = [
 ];
 
 const shots = (() => {
-  const res: {name: string; C: React.FC; from: number; to: number; fadeIn: number}[] = [];
+  const res: {name: string; C: React.FC; from: number; to: number; fadeIn: number; fadeOut: boolean}[] = [];
   ORDER.forEach((it, i) => {
     if ('sting' in it) return;
     const prev = ORDER[i - 1];
@@ -76,7 +76,9 @@ const shots = (() => {
     let to = tl.end;
     if (next && 'sting' in next) to = tl.stings[next.sting].from + 0.35;
     else if (next) to = SC[next.id].start - (next.lead ?? 0.15) + 0.35;
-    res.push({name: it.id, C: it.C, from, to, fadeIn: it.fadeIn ?? 0.3});
+    // Sai com fade só quando o próximo plano entra com fade (corte seco e vinheta cobrem a troca sozinhos).
+    const fadeOut = !!next && !('sting' in next) && (next.fadeIn ?? 0.3) > 0;
+    res.push({name: it.id, C: it.C, from, to, fadeIn: it.fadeIn ?? 0.3, fadeOut});
   });
   return res;
 })();
@@ -85,7 +87,7 @@ const shots = (() => {
 const at = (id: string, phrase: string, d = 0, nth = 0) => mk(id, phrase, nth) + d;
 export const SFX: [string, number, number][] = [
   ...tl.stings.map((s) => ['whoosh', s.from - 0.12, 0.45] as [string, number, number]),
-  ['impacto', at('S03', 'tarja', -0.1), 0.85],
+  ['impacto', at('S03', 'tarja', 0.02), 0.65], // cai quando a tarja assenta (mola começa 0,1 s antes da palavra)
   ['swish', at('S04b', 'No Reino', 0.05), 0.3],
   ['carimbo', at('S05', 'publicada no', 0.1), 0.45],
   ['tick', at('S06', 'Primeira'), 0.3],
@@ -93,12 +95,12 @@ export const SFX: [string, number, number][] = [
   ['swish', at('S06', 'tudo isso'), 0.28],
   ['tick', at('S07', 'Passo um'), 0.32],
   ['tick', at('S07', 'Passo dois'), 0.32],
-  ['risco', at('S07', 'É dia'), 0.4],
+  ['risco', at('S07', 'É dia', 0.03, 1), 0.4], // 2º "é dia" (o 1º está dentro de "Não é dia")
   ['risco', at('S08', 'para quarenta e duas'), 0.4],
   ['tick', at('S08', 'quarenta e duas'), 0.32],
   ['tick', at('S09', 'Passo três'), 0.32],
   ['carimbo', at('S09', 'Agora o limite'), 0.45],
-  ['swish', at('S10', 'Em doze', -0.3), 0.28],
+  ['swish', SC.S10.start + 0.05, 0.28], // entrada do card do STF
   ['carimbo', at('S10', 'continua de pé'), 0.45],
   ['tick', at('S11', 'você sabe'), 0.3],
   ['pulso', at('S13', 'catorze vírgula oito', 0.6), 0.3],
@@ -167,7 +169,7 @@ export const Spoiler01Ep: React.FC = () => {
   return (
     <AbsoluteFill style={{background: INK}}>
       {shots.map((s) => (
-        <Shot key={s.name} name={s.name} from={s.from} to={s.to} fadeIn={s.fadeIn}>
+        <Shot key={s.name} name={s.name} from={s.from} to={s.to} fadeIn={s.fadeIn} fadeOut={s.fadeOut}>
           <s.C />
         </Shot>
       ))}

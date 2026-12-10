@@ -43,25 +43,20 @@ export const S05: React.FC = () => {
   const at = useAt();
   const art = at('S05', 'Ela mexe') - 0.2;
   const toCard = ez(t, art, 0.5);
-  const zoom = interpolate(t, [0, art], [1.0, 1.16], cl);
+  const zoom = interpolate(t, [0, art], [1.0, 1.06], cl);
   return (
     <AbsoluteFill style={{background: INK}}>
       <AbsoluteFill style={{opacity: 1 - toCard}}>
         <BRoll file="v10-timelapse.mp4" dim={0.25} sat={0.5} />
-        <div
-          style={{
-            position: 'absolute',
-            left: 340,
-            top: 110,
-            width: 1240,
-            height: 698,
-            overflow: 'hidden',
-            borderRadius: 12,
-            boxShadow: '0 40px 90px rgba(0,0,0,0.7)',
-            transform: `rotate(-1deg) translateY(${(1 - ez(t, 0, 0.5)) * 50}px)`,
-          }}
-        >
-          <Img src={src('manchete-g1.jpg')} style={{width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${zoom})`, transformOrigin: '30% 45%'}} />
+        {/* Manchete resumida pelo canal (não é print de site): fonte oficial, como no card do STF. */}
+        <div style={{position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, transform: `scale(${zoom})`, transformOrigin: '42% 40%'}}>
+          <CiteCard
+            source="DOU • DIÁRIO OFICIAL DA UNIÃO"
+            date="16/10/2026"
+            headline="Promulgada a Emenda Constitucional 141: dois dias de descanso por semana e jornada menor, sem corte de salário"
+            style={{left: 360, top: 170}}
+            w={1200}
+          />
         </div>
         <div style={{position: 'absolute', left: 1310, top: 755, transform: 'rotate(-3deg)'}}>
           <RedBox size={60} at={at('S05', 'Em dezesseis')}>
@@ -113,7 +108,7 @@ export const S05: React.FC = () => {
           </div>
         </div>
       </AbsoluteFill>
-      <Footer text={t < art ? 'G1, 16/10/2026' : 'DOU, 16/10/2026'} />
+      <Footer text="DOU, 16/10/2026" />
     </AbsoluteFill>
   );
 };
@@ -259,7 +254,7 @@ export const S07: React.FC = () => {
   return (
     <AbsoluteFill>
       <DarkBg />
-      <div style={{position: 'absolute', left: 0, right: 0, top: 140, textAlign: 'center', opacity: out(t, at('S07', 'Passo um') - 0.3, 0.4)}}>
+      <div style={{position: 'absolute', left: 0, right: 0, top: 140, textAlign: 'center', opacity: out(t, at('S07', 'Passo um') - 1.05, 0.35)}}>
         <Kicker at={0.1} color={RED}>
           PRESTA ATENÇÃO
         </Kicker>
@@ -272,7 +267,7 @@ export const S07: React.FC = () => {
         p2={at('S07', 'Passo dois')}
         p3={9999}
         gap={at('S07', 'dois meses depois da')}
-        fake={[at('S07', 'Não é dia'), at('S07', 'É dia')]}
+        fake={[at('S07', 'Não é dia'), at('S07', 'É dia', 1)]}
         focus={[[at('S07', 'Não é dia') - 0.3, 960]]}
       />
       <Footer text="EC 141/2026, art. 10, I" />
@@ -293,7 +288,7 @@ export const S08: React.FC = () => {
         <Kicker at={0.1}>A PARTIR DE 16/12/2026</Kicker>
       </div>
       <div style={{position: 'absolute', left: 170, top: 290, width: 700}}>
-        <Panel at={at('S08', 'Os dois dias') - 0.2} style={{position: 'relative', padding: '40px 50px'}}>
+        <Panel at={at('S08', 'nesse dia')} style={{position: 'relative', padding: '40px 50px'}}>
           <div style={{fontFamily: HEAD, fontSize: 230, color: RED, lineHeight: 0.9}}>2</div>
           <div style={{fontFamily: HEAD, fontSize: 70, color: PAPER, lineHeight: 1.05}}>DIAS DE REPOUSO POR SEMANA</div>
         </Panel>
@@ -348,7 +343,7 @@ export const S10: React.FC = () => {
         source="STF • SUPREMO TRIBUNAL FEDERAL"
         date="12/11/2026"
         headline="Liminar mantém o início da nova jornada em 16 de dezembro"
-        at={at('S10', 'Em doze') - 0.3}
+        at={0.2}
         style={{left: 230, top: 150}}
         w={1060}
       />
@@ -449,7 +444,7 @@ export const S12: React.FC = () => {
           </BigLine>
         </div>
         <BigLine size={96} at={q - 0.1} style={{marginTop: 30}}>
-          VOCÊ ESTÁ NA <span style={{color: RED}}>6x1</span> HOJE?
+          VOCÊ TRABALHA NA <span style={{color: RED}}>6x1</span> HOJE?
         </BigLine>
       </div>
       <Panel at={q + 0.3} light style={{left: 1080, top: 520, width: 680, padding: '26px 32px', borderTop: `10px solid ${RED}`}}>

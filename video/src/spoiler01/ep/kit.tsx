@@ -97,10 +97,13 @@ export const usePop = (at: number, damping = 13) => {
 };
 
 /** Plano: Sequence com fade de entrada e contexto de tempo. */
-export const Shot: React.FC<{from: number; to: number; fadeIn?: number; name: string; children: React.ReactNode}> = ({
+// Troca de plano: o plano que sai some antes de o novo aparecer por inteiro (sem texto sobre texto).
+// fadeOut = o plano termina com saída rápida (≈0,2 s) dentro dos 0,35 s de sobreposição.
+export const Shot: React.FC<{from: number; to: number; fadeIn?: number; fadeOut?: boolean; name: string; children: React.ReactNode}> = ({
   from,
   to,
   fadeIn = 0.3,
+  fadeOut = false,
   name,
   children,
 }) => {
@@ -109,14 +112,21 @@ export const Shot: React.FC<{from: number; to: number; fadeIn?: number; name: st
   return (
     <Sequence from={f0} durationInFrames={d} name={name}>
       <ShotCtx.Provider value={{t0: f0 / FPS, dur: d / FPS}}>
-        <FadeIn d={fadeIn}>{children}</FadeIn>
+        <FadeIn d={fadeIn} out={fadeOut ? d / FPS : 0}>
+          {children}
+        </FadeIn>
       </ShotCtx.Provider>
     </Sequence>
   );
 };
-const FadeIn: React.FC<{d: number; children: React.ReactNode}> = ({d, children}) => {
+const FadeIn: React.FC<{d: number; out: number; children: React.ReactNode}> = ({d, out: dur, children}) => {
   const t = useT();
-  return <AbsoluteFill style={{opacity: d <= 0 ? 1 : interpolate(t, [0, d], [0, 1], cl)}}>{children}</AbsoluteFill>;
+  // Entrada curta (≤0,3 s) começa 0,1 s depois, quando o plano anterior já está saindo.
+  const delay = d > 0 && d <= 0.3 ? 0.1 : 0;
+  const len = d <= 0.3 ? Math.min(d, 0.24) : d;
+  const inn = d <= 0 ? 1 : interpolate(t, [delay, delay + len], [0, 1], cl);
+  const o = dur > 0 ? interpolate(t, [dur - 0.35, dur - 0.16], [1, 0], cl) : 1;
+  return <AbsoluteFill style={{opacity: inn * o}}>{children}</AbsoluteFill>;
 };
 
 // ───────────────────────── fundos ─────────────────────────

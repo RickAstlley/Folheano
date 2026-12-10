@@ -26,10 +26,10 @@ const take = Object.fromEntries(
 // Pausas: as do roteiro (S03, S09, S15, S21, S24–S26, S28, S29, S32, S33, S38, S43, S47, S50, S51) + respiros curtos.
 const SEGS = [
   ['S01', 's01', 'O fim da', 0.5],
-  ['S02', 'bloco1', 'Cinquenta e seis', 0.3],
+  ['S02', 'bloco1', 'Cinquenta e seis', 0.6],
   ['S03', 'bloco1', 'Porque esse', 1.3],
-  ['S04a', 'bloco1', 'No Brasil, a', 0.4],
-  ['S04b', 'bloco1', 'No Reino Unido, um', 1.5, {n: 2, title: 'BRASIL AGORA'}],
+  ['S04a', 'bloco1', 'No Brasil, a', 0.6],
+  ['S04b', 'bloco1', 'No Reino Unido, um', 1.9, {n: 2, title: 'BRASIL AGORA'}],
   ['S05', 's05', 'Vamos começar', 0.4],
   ['S06', 'b2', 'E o que ela', 0.4],
   ['S07', 'b2', 'Agora presta', 0.4],
@@ -156,16 +156,16 @@ fs.mkdirSync(FX, {recursive: true});
 const gen = (name, src, af, d) => sh(['-f', 'lavfi', '-i', src, ...(af ? ['-af', af] : []), ...(d ? ['-t', `${d}`] : []), '-ar', '44100', '-ac', '1', `${FX}/${name}.wav`]);
 // impacto grave da tarja
 gen('impacto', "aevalsrc='0.9*sin(2*PI*(38+70*exp(-12*t))*t)*exp(-5*t)+0.35*(random(0)-0.5)*exp(-28*t)':s=44100:d=1.2", 'lowpass=f=900,volume=1.6');
-// whoosh (troca de bloco / cortina)
-gen('whoosh', 'anoisesrc=d=0.7:c=pink:a=0.6', "bandpass=f=1800:w=1600,volume='if(lt(t,0.45),t/0.45,(0.7-t)/0.25)':eval=frame,afade=t=out:st=0.55:d=0.15");
+// whoosh (troca de bloco / cortina). t=h: largura em Hz (sem isso o ffmpeg lê w como Q e o som some)
+gen('whoosh', 'anoisesrc=d=0.7:c=pink:a=0.6', "bandpass=f=1800:t=h:w=1600,volume='2.4*if(lt(t,0.45),t/0.45,(0.7-t)/0.25)':eval=frame,afade=t=out:st=0.55:d=0.15");
 // whoosh curto e suave (entrada de cartão)
-gen('swish', 'anoisesrc=d=0.35:c=pink:a=0.5', "highpass=f=900,lowpass=f=5000,volume='if(lt(t,0.2),t/0.2,(0.35-t)/0.15)':eval=frame,afade=t=out:st=0.28:d=0.07");
+gen('swish', 'anoisesrc=d=0.35:c=pink:a=0.5', "highpass=f=900,lowpass=f=5000,volume='1.8*if(lt(t,0.2),t/0.2,(0.35-t)/0.15)':eval=frame,afade=t=out:st=0.28:d=0.07");
 // toque seco de interface (item entrando na lista)
 gen('tick', "aevalsrc='0.6*sin(2*PI*1320*t)*exp(-60*t)+0.25*sin(2*PI*2640*t)*exp(-90*t)':s=44100:d=0.12", 'afade=t=in:d=0.002');
 // carimbo (thud abafado + estalo de papel)
 gen('carimbo', "aevalsrc='0.9*sin(2*PI*(70+90*exp(-30*t))*t)*exp(-14*t)+0.5*(random(0)-0.5)*exp(-45*t)':s=44100:d=0.4", 'lowpass=f=2200,volume=1.4');
 // risco de caneta (riscar 15/12, 44h)
-gen('risco', 'anoisesrc=d=0.32:c=white:a=0.5', "bandpass=f=3200:w=2400,tremolo=f=38:d=0.7,afade=t=in:d=0.02,afade=t=out:st=0.22:d=0.1");
+gen('risco', 'anoisesrc=d=0.32:c=white:a=0.5', "bandpass=f=3200:t=h:w=2400,tremolo=f=38:d=0.7,afade=t=in:d=0.02,afade=t=out:st=0.22:d=0.1");
 // alerta: dois pulsos graves (S25, S32)
 gen('alerta', "aevalsrc='0.55*sin(2*PI*220*t)*(lt(mod(t,0.42),0.2))*exp(-1.6*t)+0.3*sin(2*PI*330*t)*(lt(mod(t,0.42),0.2))*exp(-1.6*t)':s=44100:d=0.95", 'lowpass=f=1400,afade=t=out:st=0.8:d=0.15');
 // tensão subindo antes do rasgo (S28)
