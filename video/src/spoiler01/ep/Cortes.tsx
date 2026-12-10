@@ -17,11 +17,16 @@ const STAGE_TOP = 500;
 type Clip = {a: number; b: number; faixa?: boolean; extra?: 'jornada'};
 type Corte = {id: string; title: React.ReactNode; clips: Clip[]; endCard?: string};
 
-const clip = (from: string, to: string, opt: Partial<Clip> = {}, pad = 0.5): Clip => ({
-  a: Math.max(0, SC[from].start - 0.08),
-  b: SC[to].end + pad,
-  ...opt,
-});
+// Trecho não pode encostar numa vinheta de bloco: corta antes dela começar / depois dela sair.
+const clip = (from: string, to: string, opt: Partial<Clip> = {}, pad = 0.5): Clip => {
+  let a = Math.max(0, SC[from].start - 0.08);
+  let b = SC[to].end + pad;
+  for (const s of tl.stings) {
+    if (s.from >= SC[to].end - 0.01 && s.from < b) b = s.from - 0.05;
+    if (s.to <= SC[from].start + 0.01 && s.to > a) a = s.to;
+  }
+  return {a, b, ...opt};
+};
 
 export const CORTES: Corte[] = [
   {
