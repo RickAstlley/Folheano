@@ -876,10 +876,10 @@ const S80: React.FC = () => {
     <AbsoluteFill>
       <DarkBg tint="#141418" />
       <Globe
-        cx={1340}
+        cx={1480}
         keys={[
-          {t: 0, c: C.BR.c, s: 520},
-          {t: br + 0.3, c: C.BR.c, s: 560},
+          {t: 0, c: C.BR.c, s: 500},
+          {t: br + 0.3, c: C.BR.c, s: 520},
           {t: hol + 0.4, c: C.NL.c, s: 900},
           {t: hol + 4, c: [6, 52.4], s: 1000},
         ]}
@@ -906,7 +906,7 @@ const S80: React.FC = () => {
         <div style={{position: 'absolute', left: 200, top: 520}}>
           <PhoneLock at={cel + 0.3} />
         </div>
-        <div style={{position: 'absolute', left: 1180, top: 700, opacity: ez(t, hol + 0.3, 0.5)}}>
+        <div style={{position: 'absolute', left: 1300, top: 700, opacity: ez(t, hol + 0.3, 0.5)}}>
           <span style={{fontFamily: HEAD, fontSize: 64, color: PAPER, lineHeight: 1.2}}>HOLANDA: ???</span>
         </div>
       </Cam>
@@ -930,9 +930,9 @@ const S81: React.FC = () => {
           <LogoMark scale={1.6} style={{transformOrigin: 'center top'}} />
         </div>
         <Box at={la} x={0} y={420} w={1920} center>
-          <div style={{position: 'relative', display: 'inline-block'}}>
-            <span style={{fontFamily: HEAD, fontSize: 90, color: PAPER, lineHeight: 1.2}}>HOLANDA: O FINAL</span>
-            <Img src={src('tarja-spoiler.png')} style={{position: 'absolute', left: 300, top: -20, width: 560, transform: `rotate(${-5 + Math.sin(t * 2) * 1}deg)`, filter: 'drop-shadow(0 16px 24px rgba(0,0,0,0.7))', opacity: ez(t, la + 0.4, 0.2)}} />
+          <div style={{display: 'inline-flex', alignItems: 'center', gap: 10}}>
+            <span style={{fontFamily: HEAD, fontSize: 90, color: PAPER, lineHeight: 1.2}}>HOLANDA:</span>
+            <Img src={src('tarja-spoiler.png')} style={{width: 460, transform: `rotate(${-5 + Math.sin(t * 2) * 1}deg) scale(${0.85 + 0.15 * ez(t, la + 0.4, 0.25)})`, filter: 'drop-shadow(0 16px 24px rgba(0,0,0,0.7))', opacity: ez(t, la + 0.4, 0.2)}} />
           </div>
         </Box>
         <Box at={sei} x={0} y={600} w={1920} center>
