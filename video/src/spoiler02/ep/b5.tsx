@@ -220,7 +220,7 @@ const S40: React.FC = () => {
             PUBLICA UM <span style={{color: PAPER, background: 'transparent'}}>LIVRO BRANCO</span>
           </BigLine>
           <BigLine size={54} at={rev} font={COND} style={{fontWeight: 700, letterSpacing: 2, marginTop: 20}}>
-            A MAIOR REVISÃO DAS REGRAS DE APOSTA
+            A MAIOR REVISÃO DAS REGRAS DE APOSTAS
           </BigLine>
           <BigLine size={54} at={vinte} font={COND} style={{fontWeight: 700, letterSpacing: 2, color: YEL}}>
             EM QUASE 20 ANOS
@@ -486,7 +486,7 @@ const S45: React.FC = () => {
             const k = ez(t, total + 0.2 + i * 0.1, 0.3);
             return <div key={i} style={{position: 'absolute', left: 0, bottom: i * 40, width: 300, height: 36 * k, background: i % 2 ? '#8a8a90' : '#b8b8bd', borderRadius: 4, opacity: k}} />;
           })}
-          <div style={{position: 'absolute', left: 0, bottom: -44, fontFamily: COND, fontWeight: 600, fontSize: 28, letterSpacing: 3, color: GRAY}}>TOTAL GASTO: SEM TETO</div>
+          <div style={{position: 'absolute', left: 0, bottom: -44, fontFamily: COND, fontWeight: 600, fontSize: 28, letterSpacing: 3, color: GRAY, whiteSpace: 'nowrap'}}>TOTAL GASTO: SEM TETO</div>
         </div>
       </Cam>
       <Footer text="Ilustração: o limite vale por giro, não por dia nem por mês" at={sej} />
