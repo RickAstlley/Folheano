@@ -1,0 +1,769 @@
+{
+"voice": "Fernando Will - Narration & Storytelling",
+"model": "eleven_v4",
+"generation": "GnazhRE6nVEWffktfcaR",
+"words": [
+{
+"text": "Resumindo",
+"type": "word",
+"start": 0,
+"end": 0.52
+},
+{
+"text": "o",
+"type": "word",
+"start": 0.56,
+"end": 0.6
+},
+{
+"text": "spoiler.",
+"type": "word",
+"start": 0.64,
+"end": 1.28
+},
+{
+"text": "No",
+"type": "word",
+"start": 1.68,
+"end": 1.76
+},
+{
+"text": "Reino",
+"type": "word",
+"start": 1.8,
+"end": 2
+},
+{
+"text": "Unido,",
+"type": "word",
+"start": 2.08,
+"end": 2.64
+},
+{
+"text": "cinquenta",
+"type": "word",
+"start": 2.72,
+"end": 3.2
+},
+{
+"text": "e",
+"type": "word",
+"start": 3.28,
+"end": 3.36
+},
+{
+"text": "seis",
+"type": "word",
+"start": 3.44,
+"end": 3.6
+},
+{
+"text": "de",
+"type": "word",
+"start": 3.68,
+"end": 3.84
+},
+{
+"text": "sessenta",
+"type": "word",
+"start": 4,
+"end": 4.4
+},
+{
+"text": "e",
+"type": "word",
+"start": 4.44,
+"end": 4.48
+},
+{
+"text": "uma",
+"type": "word",
+"start": 4.52,
+"end": 4.56
+},
+{
+"text": "empresas",
+"type": "word",
+"start": 4.64,
+"end": 5.2
+},
+{
+"text": "continuaram",
+"type": "word",
+"start": 5.28,
+"end": 6
+},
+{
+"text": "no",
+"type": "word",
+"start": 6.04,
+"end": 6.08
+},
+{
+"text": "fim",
+"type": "word",
+"start": 6.24,
+"end": 6.32
+},
+{
+"text": "do",
+"type": "word",
+"start": 6.4,
+"end": 6.48
+},
+{
+"text": "teste.",
+"type": "word",
+"start": 6.56,
+"end": 7.12
+},
+{
+"text": "Um",
+"type": "word",
+"start": 7.28,
+"end": 7.36
+},
+{
+"text": "ano",
+"type": "word",
+"start": 7.44,
+"end": 7.6
+},
+{
+"text": "depois,",
+"type": "word",
+"start": 7.68,
+"end": 8.32
+},
+{
+"text": "oitenta",
+"type": "word",
+"start": 8.4,
+"end": 8.88
+},
+{
+"text": "e",
+"type": "word",
+"start": 8.96,
+"end": 9.04
+},
+{
+"text": "nove",
+"type": "word",
+"start": 9.12,
+"end": 9.28
+},
+{
+"text": "por",
+"type": "word",
+"start": 9.44,
+"end": 9.52
+},
+{
+"text": "cento",
+"type": "word",
+"start": 9.6,
+"end": 9.84
+},
+{
+"text": "das",
+"type": "word",
+"start": 9.92,
+"end": 10
+},
+{
+"text": "empresas",
+"type": "word",
+"start": 10.08,
+"end": 10.56
+},
+{
+"text": "ainda",
+"type": "word",
+"start": 10.72,
+"end": 11.04
+},
+{
+"text": "mantinham",
+"type": "word",
+"start": 11.12,
+"end": 11.6
+},
+{
+"text": "a",
+"type": "word",
+"start": 11.64,
+"end": 11.68
+},
+{
+"text": "semana",
+"type": "word",
+"start": 11.76,
+"end": 12.08
+},
+{
+"text": "de",
+"type": "word",
+"start": 12.16,
+"end": 12.32
+},
+{
+"text": "quatro",
+"type": "word",
+"start": 12.4,
+"end": 12.64
+},
+{
+"text": "dias,",
+"type": "word",
+"start": 12.8,
+"end": 13.36
+},
+{
+"text": "e",
+"type": "word",
+"start": 13.4,
+"end": 13.44
+},
+{
+"text": "cinquenta",
+"type": "word",
+"start": 13.52,
+"end": 14
+},
+{
+"text": "e",
+"type": "word",
+"start": 14.08,
+"end": 14.16
+},
+{
+"text": "um",
+"type": "word",
+"start": 14.213,
+"end": 14.267
+},
+{
+"text": "por",
+"type": "word",
+"start": 14.32,
+"end": 14.48
+},
+{
+"text": "cento",
+"type": "word",
+"start": 14.56,
+"end": 14.72
+},
+{
+"text": "das",
+"type": "word",
+"start": 14.8,
+"end": 14.88
+},
+{
+"text": "empresas",
+"type": "word",
+"start": 14.96,
+"end": 15.44
+},
+{
+"text": "tinham",
+"type": "word",
+"start": 15.68,
+"end": 15.92
+},
+{
+"text": "tornado",
+"type": "word",
+"start": 16.053,
+"end": 16.32
+},
+{
+"text": "isso",
+"type": "word",
+"start": 16.4,
+"end": 16.64
+},
+{
+"text": "permanente.",
+"type": "word",
+"start": 16.8,
+"end": 17.72
+},
+{
+"text": "Mas",
+"type": "word",
+"start": 17.92,
+"end": 18.16
+},
+{
+"text": "foi",
+"type": "word",
+"start": 18.24,
+"end": 18.36
+},
+{
+"text": "um",
+"type": "word",
+"start": 18.4,
+"end": 18.48
+},
+{
+"text": "teste",
+"type": "word",
+"start": 18.64,
+"end": 18.8
+},
+{
+"text": "voluntário,",
+"type": "word",
+"start": 18.96,
+"end": 19.76
+},
+{
+"text": "sem",
+"type": "word",
+"start": 19.84,
+"end": 20
+},
+{
+"text": "grupo",
+"type": "word",
+"start": 20.08,
+"end": 20.32
+},
+{
+"text": "de",
+"type": "word",
+"start": 20.36,
+"end": 20.4
+},
+{
+"text": "controle.",
+"type": "word",
+"start": 20.48,
+"end": 21.12
+},
+{
+"text": "No",
+"type": "word",
+"start": 21.28,
+"end": 21.36
+},
+{
+"text": "Brasil,",
+"type": "word",
+"start": 21.4,
+"end": 21.96
+},
+{
+"text": "é",
+"type": "word",
+"start": 22.08,
+"end": 22.16
+},
+{
+"text": "lei,",
+"type": "word",
+"start": 22.32,
+"end": 22.8
+},
+{
+"text": "e",
+"type": "word",
+"start": 22.84,
+"end": 22.88
+},
+{
+"text": "começa",
+"type": "word",
+"start": 22.96,
+"end": 23.36
+},
+{
+"text": "em",
+"type": "word",
+"start": 23.4,
+"end": 23.44
+},
+{
+"text": "dezesseis",
+"type": "word",
+"start": 23.52,
+"end": 24.08
+},
+{
+"text": "de",
+"type": "word",
+"start": 24.16,
+"end": 24.24
+},
+{
+"text": "dezembro,",
+"type": "word",
+"start": 24.36,
+"end": 24.8
+},
+{
+"text": "com",
+"type": "word",
+"start": 24.88,
+"end": 24.96
+},
+{
+"text": "quarenta",
+"type": "word",
+"start": 25.04,
+"end": 25.48
+},
+{
+"text": "e",
+"type": "word",
+"start": 25.52,
+"end": 25.6
+},
+{
+"text": "duas",
+"type": "word",
+"start": 25.64,
+"end": 25.84
+},
+{
+"text": "horas.",
+"type": "word",
+"start": 25.92,
+"end": 26.32
+},
+{
+"text": "As",
+"type": "word",
+"start": 26.56,
+"end": 26.64
+},
+{
+"text": "quarenta",
+"type": "word",
+"start": 26.72,
+"end": 27.24
+},
+{
+"text": "ficam",
+"type": "word",
+"start": 27.36,
+"end": 27.6
+},
+{
+"text": "para",
+"type": "word",
+"start": 27.68,
+"end": 27.84
+},
+{
+"text": "dezembro",
+"type": "word",
+"start": 28,
+"end": 28.4
+},
+{
+"text": "de",
+"type": "word",
+"start": 28.48,
+"end": 28.56
+},
+{
+"text": "dois",
+"type": "word",
+"start": 28.64,
+"end": 28.8
+},
+{
+"text": "mil",
+"type": "word",
+"start": 28.96,
+"end": 29.04
+},
+{
+"text": "e",
+"type": "word",
+"start": 29.08,
+"end": 29.12
+},
+{
+"text": "vinte",
+"type": "word",
+"start": 29.2,
+"end": 29.36
+},
+{
+"text": "e",
+"type": "word",
+"start": 29.4,
+"end": 29.44
+},
+{
+"text": "sete.",
+"type": "word",
+"start": 29.52,
+"end": 30.16
+},
+{
+"text": "E",
+"type": "word",
+"start": 30.24,
+"end": 30.28
+},
+{
+"text": "agora",
+"type": "word",
+"start": 30.32,
+"end": 30.64
+},
+{
+"text": "eu",
+"type": "word",
+"start": 30.72,
+"end": 30.8
+},
+{
+"text": "quero",
+"type": "word",
+"start": 30.853,
+"end": 30.96
+},
+{
+"text": "ouvir",
+"type": "word",
+"start": 31.04,
+"end": 31.28
+},
+{
+"text": "quem",
+"type": "word",
+"start": 31.52,
+"end": 31.68
+},
+{
+"text": "vive",
+"type": "word",
+"start": 31.84,
+"end": 32.08
+},
+{
+"text": "isso.",
+"type": "word",
+"start": 32.16,
+"end": 32.72
+},
+{
+"text": "Se",
+"type": "word",
+"start": 32.76,
+"end": 32.8
+},
+{
+"text": "você",
+"type": "word",
+"start": 32.88,
+"end": 33.12
+},
+{
+"text": "está",
+"type": "word",
+"start": 33.2,
+"end": 33.36
+},
+{
+"text": "na",
+"type": "word",
+"start": 33.44,
+"end": 33.52
+},
+{
+"text": "seis",
+"type": "word",
+"start": 33.6,
+"end": 33.76
+},
+{
+"text": "por",
+"type": "word",
+"start": 33.84,
+"end": 34
+},
+{
+"text": "um,",
+"type": "word",
+"start": 34.08,
+"end": 34.4
+},
+{
+"text": "a",
+"type": "word",
+"start": 34.44,
+"end": 34.48
+},
+{
+"text": "sua",
+"type": "word",
+"start": 34.52,
+"end": 34.64
+},
+{
+"text": "empresa",
+"type": "word",
+"start": 34.84,
+"end": 35.04
+},
+{
+"text": "já",
+"type": "word",
+"start": 35.12,
+"end": 35.24
+},
+{
+"text": "te",
+"type": "word",
+"start": 35.28,
+"end": 35.44
+},
+{
+"text": "contou",
+"type": "word",
+"start": 35.56,
+"end": 35.76
+},
+{
+"text": "como",
+"type": "word",
+"start": 35.92,
+"end": 36.16
+},
+{
+"text": "vai",
+"type": "word",
+"start": 36.2,
+"end": 36.32
+},
+{
+"text": "ficar",
+"type": "word",
+"start": 36.4,
+"end": 36.64
+},
+{
+"text": "a",
+"type": "word",
+"start": 36.68,
+"end": 36.72
+},
+{
+"text": "sua",
+"type": "word",
+"start": 36.76,
+"end": 36.88
+},
+{
+"text": "escala?",
+"type": "word",
+"start": 37,
+"end": 37.6
+},
+{
+"text": "O",
+"type": "word",
+"start": 37.64,
+"end": 37.68
+},
+{
+"text": "Brasil",
+"type": "word",
+"start": 37.76,
+"end": 38.16
+},
+{
+"text": "vai",
+"type": "word",
+"start": 38.24,
+"end": 38.4
+},
+{
+"text": "pelo",
+"type": "word",
+"start": 38.48,
+"end": 38.64
+},
+{
+"text": "mesmo",
+"type": "word",
+"start": 38.72,
+"end": 38.96
+},
+{
+"text": "caminho?",
+"type": "word",
+"start": 39,
+"end": 39.68
+},
+{
+"text": "Comenta.",
+"type": "word",
+"start": 39.76,
+"end": 40.56
+},
+{
+"text": "No",
+"type": "word",
+"start": 40.68,
+"end": 40.8
+},
+{
+"text": "próximo",
+"type": "word",
+"start": 40.88,
+"end": 41.2
+},
+{
+"text": "spoiler:",
+"type": "word",
+"start": 41.32,
+"end": 42
+},
+{
+"text": "as",
+"type": "word",
+"start": 42.12,
+"end": 42.24
+},
+{
+"text": "bets",
+"type": "word",
+"start": 42.32,
+"end": 42.8
+},
+{
+"text": "e",
+"type": "word",
+"start": 42.84,
+"end": 42.88
+},
+{
+"text": "o",
+"type": "word",
+"start": 42.96,
+"end": 43.04
+},
+{
+"text": "Reino",
+"type": "word",
+"start": 43.12,
+"end": 43.36
+},
+{
+"text": "Unido.",
+"type": "word",
+"start": 43.44,
+"end": 44.08
+}
+]
+}

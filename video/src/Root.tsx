@@ -16,6 +16,8 @@ import {FatoZonia02} from './fatozonia02/FatoZonia02';
 import fatozonia02Tl from './fatozonia02/timeline.json';
 import {Spoiler01} from './spoiler01/Spoiler01';
 import spoiler01Tl from './spoiler01/timeline.json';
+import {Spoiler01Ep} from './spoiler01/ep/Episode';
+import spoiler01EpTl from './spoiler01/ep/timeline.json';
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -35,5 +37,6 @@ export const RemotionRoot: React.FC = () => (
   <Composition id="FATOZONIA-01" component={FatoZonia01} durationInFrames={fatozonia01Tl.durationInFrames} fps={30} width={1080} height={1920} />
   <Composition id="FATOZONIA-02" component={FatoZonia02} durationInFrames={fatozonia02Tl.durationInFrames} fps={30} width={1080} height={1920} />
   <Composition id="SPOILER-01-PREVIA" component={Spoiler01} durationInFrames={spoiler01Tl.durationInFrames} fps={30} width={1920} height={1080} />
+  <Composition id="SPOILER-01" component={Spoiler01Ep} durationInFrames={spoiler01EpTl.durationInFrames} fps={30} width={1920} height={1080} />
   </>
 );
