@@ -107,7 +107,8 @@ export const SFX: Fx[] = [...SFX_B1, ...SFX_B2, ...SFX3, ...SFX4, ...SFX5, ...SF
 export const EP_END = ETL.end;
 export const epFrames = Math.ceil(EP_END * FPS);
 
-export const Spoiler02Ep: React.FC = () => {
+// bare: sem vinhetas, legenda, selo, granulado e fade final (usado pelos cortes 9:16, que desenham os seus).
+export const Spoiler02Ep: React.FC<{bare?: boolean}> = ({bare = false}) => {
   const t = useCurrentFrame() / FPS;
   const inSting = ETL.stings.some((s) => t > s.from - 0.05 && t < s.to);
   const fixedO = interpolate(t, [0.3, 0.9], [0, 1], cl) * (inSting ? 0 : 1);
@@ -120,17 +121,21 @@ export const Spoiler02Ep: React.FC = () => {
             <s.C />
           </Shot>
         ))}
-        {ETL.stings.map((s) => (
+        {!bare && ETL.stings.map((s) => (
           <Sequence key={s.n} from={Math.round((s.from - 0.05) * FPS)} durationInFrames={Math.round((s.to - s.from + 0.4) * FPS)} name={`vinheta ${s.n}`}>
             <Sting n={s.n} title={s.title} dur={s.to - s.from + 0.4} />
           </Sequence>
         ))}
-        <AbsoluteFill style={{opacity: fixedO}}>
-          <Bug />
-        </AbsoluteFill>
-        <Captions hide={ETL.stings.map((s) => [s.from - 0.05, s.to] as [number, number])} />
-        <Grain />
-        <AbsoluteFill style={{background: '#000', opacity: endFade}} />
+        {!bare && (
+          <>
+            <AbsoluteFill style={{opacity: fixedO}}>
+              <Bug />
+            </AbsoluteFill>
+            <Captions hide={ETL.stings.map((s) => [s.from - 0.05, s.to] as [number, number])} />
+            <Grain />
+            <AbsoluteFill style={{background: '#000', opacity: endFade}} />
+          </>
+        )}
         <Audio src={staticFile('spoiler02/ep_narracao.mp3')} />
         {SFX.map(([f, at, v], i) => (
           <Sequence key={i} from={Math.max(0, Math.round(at * FPS))} durationInFrames={Math.round(3.2 * FPS)} name={`sfx ${f}`}>
