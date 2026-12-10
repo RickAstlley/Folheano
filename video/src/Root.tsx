@@ -22,6 +22,7 @@ import {Spoiler01Capa} from './spoiler01/ep/Capa';
 import {Spoiler02Previa, previaFrames as spoiler02PreviaFrames} from './spoiler02/Previa';
 import {Spoiler02Ep, epFrames as spoiler02EpFrames} from './spoiler02/ep/Episode';
 import {Spoiler02Corte, corte02Frames} from './spoiler02/ep/Cortes';
+import {Spoiler02CapaCorte} from './spoiler02/ep/CapasCortes';
 import spoiler01EpTl from './spoiler01/ep/timeline.json';
 
 export const RemotionRoot: React.FC = () => (
@@ -52,5 +53,8 @@ export const RemotionRoot: React.FC = () => (
   <Composition id="SPOILER-02-CORTE1" component={Spoiler02Corte} defaultProps={{id: '1'}} durationInFrames={corte02Frames('1')} fps={60} width={1080} height={1920} />
   <Composition id="SPOILER-02-CORTE2" component={Spoiler02Corte} defaultProps={{id: '2'}} durationInFrames={corte02Frames('2')} fps={60} width={1080} height={1920} />
   <Composition id="SPOILER-02-CORTE3" component={Spoiler02Corte} defaultProps={{id: '3'}} durationInFrames={corte02Frames('3')} fps={60} width={1080} height={1920} />
+  <Composition id="SPOILER-02-CAPA-CORTE1" component={Spoiler02CapaCorte} defaultProps={{id: '1'}} durationInFrames={1} fps={60} width={1080} height={1920} />
+  <Composition id="SPOILER-02-CAPA-CORTE2" component={Spoiler02CapaCorte} defaultProps={{id: '2'}} durationInFrames={1} fps={60} width={1080} height={1920} />
+  <Composition id="SPOILER-02-CAPA-CORTE3" component={Spoiler02CapaCorte} defaultProps={{id: '3'}} durationInFrames={1} fps={60} width={1080} height={1920} />
   </>
 );
