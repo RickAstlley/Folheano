@@ -119,7 +119,7 @@ export const AberturaEp: React.FC = () => {
           <RedBox size={54} at={agosto + 0.4}>
             AGO / 2025
           </RedBox>
-          <BigLine size={220} at={india} style={{marginTop: 6}}>
+          <BigLine size={220} at={india} style={{marginTop: 26}}>
             ÍNDIA
           </BigLine>
           <BigLine size={44} at={populoso} font={COND} style={{fontWeight: 600, letterSpacing: 3, marginTop: -4}}>

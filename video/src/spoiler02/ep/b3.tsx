@@ -71,7 +71,7 @@ const Ticket: React.FC<{at: number; prize: number}> = ({at, prize}) => {
       style={{
         position: 'absolute',
         left: 1060,
-        top: 130,
+        top: 230,
         width: 640,
         background: PAPER,
         color: INK,
