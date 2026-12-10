@@ -279,8 +279,8 @@ const S26: React.FC = () => {
         <div style={{position: 'absolute', left: 1130, top: 100}}>
           <Calendar10 phases={phases} at={cal} />
         </div>
-        <div style={{position: 'absolute', left: 162, top: 620, width: 820, opacity: ez(t, sub + 0.3, 0.6)}}>
-          <Label color={PAPER} size={28}>
+        <div style={{position: 'absolute', left: 162, top: 715, width: 960, opacity: ez(t, sub + 0.3, 0.6)}}>
+          <Label color={PAPER} size={26} style={{whiteSpace: 'nowrap'}}>
             CAMINHO ALTERNATIVO PRA QUEM AINDA NÃO TINHA RECEBIDO
           </Label>
         </div>
