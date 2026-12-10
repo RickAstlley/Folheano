@@ -20,6 +20,7 @@ import {
   Strike,
   Vignette,
   cl,
+  useShot,
   ease3,
   ez,
   out,
@@ -49,8 +50,10 @@ export const S25: React.FC = () => {
   const guarda = at('S25', 'Guarda isso');
   const prim = at('S25', 'Primeiro');
   const a = out(t, prim - 0.3, 0.4);
+  const {dur} = useShot();
+  const push = interpolate(t, [0, dur], [1, 1.06], cl); // card longo (~15 s): aproximação lenta
   return (
-    <AbsoluteFill style={{background: '#050506'}}>
+    <AbsoluteFill style={{background: '#050506', transform: `scale(${push})`}}>
       <AbsoluteFill style={{background: `radial-gradient(circle at 50% 40%, rgba(227,22,29,${0.18 + 0.06 * Math.sin(t * 3)}) 0%, transparent 55%)`}} />
       <div style={{position: 'absolute', left: 0, right: 0, top: 120, display: 'flex', flexDirection: 'column', alignItems: 'center', opacity: a}}>
         <Alert at={0.15} />
@@ -150,7 +153,7 @@ export const S27: React.FC = () => {
       under={<Under />}
       footer={t < at('S28', 'Então') ? 'Análise do canal' : "Autonomy, 'Making It Stick', fev/2024"}
       extra={
-        <div style={{position: 'absolute', left: 0, right: 0, top: 790, textAlign: 'center', opacity: showAg}}>
+        <div style={{position: 'absolute', left: 0, right: 0, top: 762, textAlign: 'center', opacity: showAg}}>
           <span style={{background: RED, color: '#fff', fontFamily: HEAD, fontSize: 56, padding: '4px 26px 0'}}>AGUENTAR 6 MESES ≠ MANTER</span>
         </div>
       }
@@ -164,10 +167,14 @@ export const S29: React.FC = () => {
   const t = useT();
   const a = at('S29', 'oitenta e nove');
   const b = at('S29', 'cinquenta e um');
-  const n89 = Math.round(interpolate(t, [a - 0.3, a + 0.5], [0, 89], {...cl, easing: ease3}));
-  const n51 = Math.round(interpolate(t, [b - 0.3, b + 0.5], [0, 51], {...cl, easing: ease3}));
-  const ka = ez(t, a - 0.35, 0.3);
-  const kb = ez(t, b - 0.35, 0.3);
+  // Os números já foram revelados no rasgo (S28): aqui eles crescem sem recontar do zero
+  // e pulsam quando a voz diz cada um.
+  const grow = ez(t, 0, 0.7);
+  const pulse = (x: number) => 1 + 0.07 * Math.max(0, Math.sin(Math.PI * Math.min(1, Math.max(0, (t - (x - 0.15)) / 0.4))));
+  const n89 = 89;
+  const n51 = 51;
+  const ka = grow * pulse(a);
+  const kb = grow * pulse(b);
   return (
     <AbsoluteFill>
       <DarkBg tint="#2b0d0f" />
@@ -178,12 +185,12 @@ export const S29: React.FC = () => {
         </Kicker>
       </div>
       <div style={{position: 'absolute', left: 150, right: 150, top: 200, display: 'flex', justifyContent: 'space-around'}}>
-        <div style={{textAlign: 'center', opacity: ka, transform: `scale(${0.8 + 0.2 * ka})`}}>
+        <div style={{textAlign: 'center', opacity: grow, transform: `scale(${0.8 + 0.2 * ka})`}}>
           <div style={{fontFamily: HEAD, fontSize: 330, color: RED, lineHeight: 0.95}}>{n89}%</div>
           <div style={{fontFamily: HEAD, fontSize: 64, color: PAPER}}>DAS EMPRESAS</div>
           <div style={{fontFamily: COND, fontWeight: 600, fontSize: 40, letterSpacing: 2, color: GRAY}}>AINDA NA SEMANA DE 4 DIAS</div>
         </div>
-        <div style={{textAlign: 'center', opacity: kb, transform: `scale(${0.8 + 0.2 * kb})`}}>
+        <div style={{textAlign: 'center', opacity: grow, transform: `scale(${0.8 + 0.2 * kb})`}}>
           <div style={{fontFamily: HEAD, fontSize: 330, color: PAPER, lineHeight: 0.95}}>{n51}%</div>
           <div style={{fontFamily: HEAD, fontSize: 64, color: PAPER}}>DAS EMPRESAS</div>
           <div style={{fontFamily: COND, fontWeight: 600, fontSize: 40, letterSpacing: 2, color: GRAY}}>TORNARAM PERMANENTE</div>

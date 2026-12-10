@@ -121,8 +121,8 @@ export const SFX: [string, number, number][] = [
   ['tick', at('S26', 'E dezoito'), 0.3],
   ['tensao', at('S28', 'sai', 0.12) - 3.0, 0.5],
   ['rasgo', at('S28', 'sai', 0.12), 0.9],
-  ['impacto', at('S29', 'oitenta e nove', -0.35), 0.55],
-  ['impacto', at('S29', 'cinquenta e um', -0.35), 0.38],
+  ['impacto', at('S29', 'oitenta e nove', -0.12), 0.42], // pulso do 89% (a revelação foi no rasgo)
+  ['impacto', at('S29', 'cinquenta e um', -0.12), 0.3],
   ['risco', at('S30', 'não oitenta', 0.5), 0.4],
   ['tick', at('S31', 'mais da'), 0.3],
   ['swish', SC.S32.start - 0.1, 0.25],
