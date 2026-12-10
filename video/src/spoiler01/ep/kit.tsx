@@ -277,7 +277,7 @@ export const BigLine: React.FC<{children: React.ReactNode; size?: number; at?: n
 
 /** Rótulo pequeno em caixa alta (sobretítulo). */
 export const Kicker: React.FC<{children: React.ReactNode; at?: number; color?: string; style?: React.CSSProperties}> = ({children, at = 0, color = GRAY, style}) => (
-  <BigLine size={40} at={at} color={color} font={COND} style={{fontWeight: 600, letterSpacing: 6, textShadow: 'none', ...style}}>
+  <BigLine size={40} at={at} color={color} font={COND} style={{fontWeight: 600, letterSpacing: 6, textShadow: 'none', marginBottom: 12, ...style}}>
     {children}
   </BigLine>
 );

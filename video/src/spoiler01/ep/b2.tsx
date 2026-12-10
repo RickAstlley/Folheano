@@ -58,7 +58,7 @@ export const S05: React.FC = () => {
             w={1200}
           />
         </div>
-        <div style={{position: 'absolute', left: 1310, top: 755, transform: 'rotate(-3deg)'}}>
+        <div style={{position: 'absolute', left: 1290, top: 600, transform: 'rotate(-3deg)'}}>
           <RedBox size={60} at={at('S05', 'Em dezesseis')}>
             16/10/2026
           </RedBox>
