@@ -164,7 +164,8 @@ const Fixed: React.FC = () => {
   );
 };
 
-export const Spoiler01Ep: React.FC = () => {
+// bare: sem legenda, fixos, faixa e granulado (usado pelos cortes 9:16, que desenham os seus).
+export const Spoiler01Ep: React.FC<{bare?: boolean}> = ({bare = false}) => {
   const stingHide = tl.stings.map((s) => [s.from - 0.05, s.to] as [number, number]);
   return (
     <AbsoluteFill style={{background: INK}}>
@@ -173,17 +174,21 @@ export const Spoiler01Ep: React.FC = () => {
           <s.C />
         </Shot>
       ))}
-      <Shot name="Faixa B5" from={FAIXA[0]} to={FAIXA[1] + 0.5} fadeIn={0}>
-        <Faixa show={0} hide={FAIXA[1] - FAIXA[0]} />
-      </Shot>
-      <Fixed />
-      <Captions hide={[...stingHide, [SC.S51.end + 0.4, 99999]]} />
+      {!bare && (
+        <>
+          <Shot name="Faixa B5" from={FAIXA[0]} to={FAIXA[1] + 0.5} fadeIn={0}>
+            <Faixa show={0} hide={FAIXA[1] - FAIXA[0]} />
+          </Shot>
+          <Fixed />
+          <Captions hide={[...stingHide, [SC.S51.end + 0.4, 99999]]} />
+        </>
+      )}
       {tl.stings.map((s, i) => (
         <Shot key={`v${i}`} name={`Vinheta ${s.n}`} from={s.from - 0.05} to={s.to} fadeIn={0}>
           <Sting n={s.n} title={s.title} dur={s.to - s.from + 0.05} />
         </Shot>
       ))}
-      <Grain />
+      {!bare && <Grain />}
 
       <Audio src={staticFile('spoiler01/ep_narracao.mp3')} />
       {SFX.map(([f, t, v], i) => (
