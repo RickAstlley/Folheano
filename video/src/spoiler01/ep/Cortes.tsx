@@ -158,19 +158,23 @@ const Segment: React.FC<{s: Clip & {at: number; len: number}}> = ({s}) => {
   const f = useCurrentFrame();
   const tEp = s.a + f / FPS;
   const j = s.extra === 'jornada' ? ez(f / FPS, 0.6, 0.4) : 0;
+  // entra e sai do preto (esconde o fim da cena anterior e o começo da seguinte que vazam pela troca de plano)
+  const vis = interpolate(f / FPS, [0, 0.25, s.len - 0.3, s.len - 0.02], [0, 1, 1, 0], cl);
   return (
     <AbsoluteFill>
       {/* janela 16:9 com o episódio */}
-      <div style={{position: 'absolute', left: 0, top: STAGE_TOP, width: W, height: STAGE_H, overflow: 'hidden', boxShadow: '0 30px 80px rgba(0,0,0,0.7)'}}>
+      <div style={{position: 'absolute', left: 0, top: STAGE_TOP, width: W, height: STAGE_H, overflow: 'hidden', background: '#000', boxShadow: '0 30px 80px rgba(0,0,0,0.7)'}}>
         <div style={{position: 'absolute', left: -(1920 - CW) / 2 * K, top: 0, width: 1920, height: 1080, transform: `scale(${K})`, transformOrigin: 'left top'}}>
-          <Sequence from={-Math.round(s.a * FPS)} layout="none">
-            <Spoiler01Ep bare />
-          </Sequence>
+          <div style={{position: 'absolute', inset: 0, opacity: vis}}>
+            <Sequence from={-Math.round(s.a * FPS)} layout="none">
+              <Spoiler01Ep bare />
+            </Sequence>
+          </div>
         </div>
       </div>
       {s.faixa && <FaixaV />}
       {s.extra === 'jornada' && (
-        <div style={{position: 'absolute', left: 0, right: 0, top: STAGE_TOP + STAGE_H + 40, textAlign: 'center', opacity: j, transform: `translateY(${(1 - j) * 20}px)`}}>
+        <div style={{position: 'absolute', left: 0, right: 0, top: 1500, textAlign: 'center', opacity: j, transform: `translateY(${(1 - j) * 20}px)`}}>
           <span style={{background: RED, color: '#fff', fontFamily: HEAD, fontSize: 64, padding: '6px 28px 2px'}}>42h AGORA • 40h SÓ EM DEZ/2027</span>
         </div>
       )}
