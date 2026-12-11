@@ -1,7 +1,7 @@
 #!/bin/bash
 # Uso: scripts/render-spoiler03-pedacos.sh [máx. de pedaços]  (marca .ok em out/ep03; apague o .ok de um pedaço para refazê-lo)
 # Renderiza em pedaços de 1 min (3600 quadros); pula os prontos (marca .ok). Retoma após reinício.
-cd "$(dirname "$0")/..""
+cd "$(dirname "$0")/.." && mkdir -p out/ep03
 N=$(node -e "console.log(require('./src/spoiler03/ep/timeline.json').durationInFrames)")
 P=3600; T=$(( (N+P-1)/P )); MAX=${1:-99}; n=0
 for i in $(seq 1 $T); do
