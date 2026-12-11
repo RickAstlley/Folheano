@@ -84,6 +84,16 @@ export const E02: SlideCfg = {
       ],
     },
     {
+      kind: 'big',
+      pos: {x: 150, y: 230},
+      out: ['A Apple faturou', -0.2],
+      lines: [
+        {at: 'A multa máxima', t: 'TETO DO DMA:', size: 70, c: GRAY},
+        {at: ['A multa máxima', 0.15], t: <span style={{color: ACC}}>10% DO FATURAMENTO MUNDIAL</span>, size: 96},
+        {at: 'As multas aplicadas', t: 'MULTA APLICADA: UMA FRAÇÃO DISSO.', size: 70},
+      ],
+    },
+    {
       kind: 'bars',
       pos: {x: 150, y: 190},
       max: 391,
