@@ -96,7 +96,7 @@ export const A08: SlideCfg = {
       pos: {x: 150, y: 330},
       at: ['Na Europa', -0.35],
       items: [
-        {at: 'saiu do papel', f: 0.22, t: '07/03/2024', s: 'OBRIGAÇÕES DO DMA EM VIGOR', c: BLUE},
+        {at: ['Na Europa', 0.25], f: 0.22, t: '07/03/2024', s: 'OBRIGAÇÕES DO DMA EM VIGOR', c: BLUE},
         {at: 'primeiras multas', f: 0.72, t: '2025', s: 'PRIMEIRAS MULTAS (VALORES: MAIS ADIANTE)', c: ACC, up: false},
       ],
     },
@@ -148,10 +148,10 @@ export const A10: SlideCfg = {
     },
     {kind: 'tags', pos: {x: 150, y: 470, w: 640}, cols: 1, ts: 64, out: ['Eu vou', -0.2], items: [{at: 'Mas não fala', t: 'CONTEÚDO', s: 'moderação de redes sociais fica de fora', c: '#55696B', strike: ['conteúdo', 0.25]}]},
     {kind: 'stamp', pos: {x: 880, y: 500}, at: ['conteúdo', 0.45], t: 'FORA DO PL', size: 76, rot: -7, out: ['Eu vou', -0.2]},
-    {kind: 'big', pos: {x: 0, y: 160, center: true}, out: ['Sem torcida', -0.15], lines: [{at: 'Eu vou', t: 'O QUE ESTÁ NA TELA:', size: 64, cond: true, c: GRAY}]},
+    {kind: 'big', pos: {x: 0, y: 130, center: true}, out: ['E no fim', -0.15], lines: [{at: 'Eu vou', t: 'EU VOU TE MOSTRAR:', size: 64, cond: true, c: ACC}]},
     {
       kind: 'big',
-      pos: {x: 0, y: 260, center: true},
+      pos: {x: 0, y: 250, center: true},
       out: ['E no fim', -0.15],
       lines: [
         {at: 'Sem torcida', t: 'SEM TORCIDA.', size: 120},
