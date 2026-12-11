@@ -15,20 +15,17 @@ Somente texto. Nenhum vídeo ou voz nova foi gerado ainda.
 - Fundos sempre em movimento: zoom lento e deriva. Vídeo curto repete com fusão e nunca congela.
 - Áudio final a −14 LUFS.
 
-## 2. Abertura nova (precisa da sua escolha)
+## 2. Abertura nova (aprovada: opção A)
 
-A abertura do roteiro era "Isso que está chegando no Brasil já aconteceu na União Europeia. E eu sei como termina." Ela passa a falar de cara da regulamentação das Big Techs.
+"A regulação das Big Techs que o Brasil está propondo já teve um desfecho em outro lugar. E eu vou te mostrar como ficou."
 
-Um detalhe: a União Europeia não é um país, são 27. Por isso as opções dizem "em outro lugar" ou "na Europa".
+Conferência das palavras antes de gravar:
+- "regulação" no lugar de "regulamentação": a Câmara e a imprensa chamam o PL 4.675/2025 de regulação ("projeto de regulação das big techs", "regular a concorrência em mercados digitais"). "Regulamentação", no sentido técnico, é o detalhamento de uma lei já aprovada, que neste caso viria depois, por resolução do Cade.
+- "desfecho" existe e quer dizer final ou conclusão. Combina com a promessa do canal ("o final europeu"). Há uma ressalva: os recursos de Apple e Meta ainda estão pendentes no Tribunal Geral, e o episódio deixa isso claro no S05.
+- "em outro lugar": a União Europeia é um bloco de 27 países, não um país.
+- "Big Techs": termo usado pela Câmara e pela imprensa ("PL das big techs").
 
-- **Opção A (mais perto do seu exemplo):** "A regulamentação das Big Techs que o Brasil está propondo já teve um desfecho em outro lugar. E eu vou te mostrar como ficou."
-- **Opção B (mantém a frase do canal):** "A regulamentação das Big Techs que o Brasil está propondo já foi testada na Europa. E eu sei como termina."
-- **Opção C (mais curta):** "O Brasil quer regular as Big Techs. Outro lugar já fez isso. E eu vou te mostrar como terminou."
-
-Como fica no áudio:
-- Gero só a frase nova, com a mesma voz (Fernando Will). Custa ~110 a 130 créditos e sobram ~3.577.
-- Ela entra no lugar das duas primeiras frases da tomada do S01 (0,06 s a 5,45 s). O resto do S01 continua igual.
-- Não consigo ouvir. Vale escutar a emenda depois, para conferir se o tom bate.
+Áudio: `raw/take_s01_abertura.mp3` (7,5 s, 120 créditos), emendado no S01 original a partir de "Olha só" (5,60 s) em `raw/take_s01v2.mp3` / `words_s01v2.json`.
 
 ## 3. Primeiro trecho em detalhe — S01 (0:00 a ~1:57)
 
@@ -214,7 +211,7 @@ Os tempos são estimados pelas tomadas gravadas. O total fica em torno de **19:4
 
 ## 6. Pontos para você decidir ou saber
 
-1. **Abertura:** qual opção (A, B ou C), ou outra frase.
+1. **Abertura:** opção A aprovada (com "regulação").
 2. **Erro no roteiro do Drive:** no S07, o texto na tela diz "A LEI MORDOU". O certo é "A LEI MORDEU", e vou usar a forma correta.
 3. **Logotipos:** proponho as empresas como etiquetas com o nome escrito, no lugar dos logotipos oficiais. É mais seguro e combina com o visual. Se preferir os logos, eu troco.
 4. **Teaser:** o S10 anuncia "Pix no Brasil × Suécia", mas o README do Drive diz que o tema do episódio 4 ainda é provisório. Confirma?

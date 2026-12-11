@@ -13,7 +13,7 @@ const RAW = `${OUT}/raw`;
 // Cenas da prévia. {legenda|fala}: o que aparece na legenda e o que a voz diz (números por extenso).
 // O número depois do texto é o silêncio antes da cena (s).
 const SCENES = [
-  ['A01', 0, 'Isso que está chegando no Brasil já aconteceu na União Europeia. E eu sei como termina.'],
+  ['A01', 0, 'A regulação das Big Techs que o Brasil está propondo já teve um desfecho em outro lugar. E eu vou te mostrar como ficou.'],
   ['A02', 1.1, 'Olha só o que aconteceu aqui. Em {3|três} de dezembro de {2026,|dois mil e vinte e seis,} a Câmara aprovou o {PL|pê éle} {4.675/2025.|quatro mil seiscentos e setenta e cinco de dois mil e vinte e cinco.} Foram {311|trezentos e onze} votos a {160.|cento e sessenta.} O relator foi Aliel Machado.'],
   ['A03', 0.35, 'O texto cria no Cade uma superintendência para fiscalizar mercados digitais. O Cade poderá designar empresas como agentes de relevância sistêmica. E poderá impor obrigações antes do abuso. Modelo preventivo.'],
   ['A04', 0.4, 'Pensa comigo. É como colocar um fiscal na porta do estádio antes da briga, não depois.'],
@@ -35,8 +35,10 @@ const syl = (s) =>
     .split(/\s+/)
     .reduce((a, w) => a + Math.max(1, (w.toLowerCase().match(/[aeiouáéíóúâêôãõàü]+/g) || []).length), 0);
 
-const takeFile = `${RAW}/take_s01.mp3`;
-const wordsFile = `${RAW}/words_s01.json`;
+// take_s01v2 = abertura nova (take_s01_abertura.mp3) + S01 original a partir de "Olha só" (5,60 s).
+const V2 = fs.existsSync(`${RAW}/take_s01v2.mp3`);
+const takeFile = `${RAW}/take_s01${V2 ? 'v2' : ''}.mp3`;
+const wordsFile = `${RAW}/words_s01${V2 ? 'v2' : ''}.json`;
 const real = fs.existsSync(takeFile) && fs.existsSync(wordsFile);
 
 let words = [];

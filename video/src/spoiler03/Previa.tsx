@@ -96,7 +96,19 @@ const Tarja: React.FC<{at: number; sub?: string}> = ({at, sub = 'O FINAL EUROPEU
   );
 };
 
-// ───────────── A01: tela preta + frase em duas partes ─────────────
+// ───────────── A01: abertura com vídeo — celular com apps → Parlamento Europeu → tarja ─────────────
+
+/** Etiqueta pequena de lugar no canto (sem nome de cidade: o vídeo do Parlamento é de Estrasburgo). */
+const Lugar: React.FC<{at: number; children: React.ReactNode}> = ({at, children}) => {
+  const t = useT();
+  const k = ez(t, at, 0.5);
+  return (
+    <div style={{position: 'absolute', left: 90, top: 92, opacity: k, transform: `translateX(${(1 - k) * -30}px)`, display: 'flex', alignItems: 'center', gap: 14}}>
+      <div style={{width: 12, height: 12, borderRadius: 6, background: ACC, boxShadow: `0 0 16px ${ACC}`}} />
+      <div style={{fontFamily: COND, fontWeight: 600, fontSize: 30, letterSpacing: 6, color: PAPER}}>{children}</div>
+    </div>
+  );
+};
 
 const Abertura: React.FC = () => {
   const a = useA();
@@ -104,23 +116,47 @@ const Abertura: React.FC = () => {
   const sc = useScene();
   const tj = sc('A01').end + 0.12;
   const back = interpolate(t, [tj - 0.05, tj + 0.4], [0, 1], cl);
+  const x = a('A01', 'já teve', -0.15); // troca celular → Parlamento Europeu
+  const eu = interpolate(t, [x, x + 0.55], [0, 1], {...cl, easing: ease3});
+  const g1 = 1 - interpolate(t, [x - 0.05, x + 0.3], [0, 1], cl);
   return (
     <AbsoluteFill style={{background: '#050A0B'}}>
       <AbsoluteFill style={{opacity: 1 - 0.75 * back, filter: back > 0 ? `blur(${(back * 7).toFixed(2)}px)` : 'none'}}>
-        <Cam push={0.06}>
-          <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center', flexDirection: 'column', textAlign: 'center', paddingBottom: 150}}>
-            <BigLine size={98} at={a('A01', 'Isso')}>
-              ISSO QUE ESTÁ CHEGANDO NO <span style={{color: GREEN}}>BRASIL</span>
-            </BigLine>
-            <BigLine size={98} at={a('A01', 'já aconteceu')}>
-              JÁ ACONTECEU NA <span style={{color: BLUE}}>UNIÃO EUROPEIA</span>
-            </BigLine>
-            <div style={{marginTop: 40}}>
-              <RedBox size={112} at={a('A01', 'E eu sei')}>
-                E EU SEI COMO TERMINA.
-              </RedBox>
-            </div>
+        <BRoll file="v03-celular-loja-apps.mp4" len={57.96} from={6} dim={0.42} sat={0.8} z={[1.06, 1.16]} seed={41} />
+        {t > x - 0.1 && (
+          <AbsoluteFill style={{opacity: eu}}>
+            <BRoll file="v01-parlamento-europeu.mp4" len={8.53} dim={0.4} sat={0.75} z={[1.05, 1.14]} seed={43} />
           </AbsoluteFill>
+        )}
+        <Vignette k={0.85} />
+        <AbsoluteFill style={{opacity: 1 - eu}}>
+          <Lugar at={0.2}>MERCADOS DIGITAIS · PL 4.675/2025</Lugar>
+        </AbsoluteFill>
+        {t > x && <Lugar at={x + 0.25}>PARLAMENTO EUROPEU</Lugar>}
+        <Cam push={0.05}>
+          <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center', flexDirection: 'column', textAlign: 'center', paddingBottom: 150, opacity: g1, filter: g1 < 1 ? blurIn(g1, 10) : 'none'}}>
+            <BigLine size={104} at={a('A01', 'A regulação')}>
+              A REGULAÇÃO DAS <span style={{color: ACC}}>BIG TECHS</span>
+            </BigLine>
+            <BigLine size={96} at={a('A01', 'que o Brasil')}>
+              QUE O <span style={{color: GREEN}}>BRASIL</span> ESTÁ PROPONDO
+            </BigLine>
+          </AbsoluteFill>
+          {t > x - 0.05 && (
+            <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center', flexDirection: 'column', textAlign: 'center', paddingBottom: 150}}>
+              <BigLine size={100} at={x + 0.05}>
+                JÁ TEVE UM DESFECHO
+              </BigLine>
+              <BigLine size={100} at={a('A01', 'em outro lugar')}>
+                <span style={{color: BLUE}}>EM OUTRO LUGAR.</span>
+              </BigLine>
+              <div style={{marginTop: 40}}>
+                <RedBox size={104} at={a('A01', 'E eu vou')}>
+                  E EU VOU TE MOSTRAR COMO FICOU.
+                </RedBox>
+              </div>
+            </AbsoluteFill>
+          )}
         </Cam>
       </AbsoluteFill>
       <Tarja at={tj} />
@@ -272,11 +308,19 @@ const PL: React.FC = () => {
   const t = useT();
   const vote = a('A02', 'Foram');
   const z = interpolate(t, [vote - 0.1, vote + 0.5], [0, 1], {...cl, easing: (x) => x * x});
+  // "Olha só o que aconteceu aqui": o Congresso aparece limpo; em "três de dezembro" escurece e entra a linha do tempo
+  const lt = a('A02', 'Em três', -0.2);
+  const d = interpolate(t, [lt, lt + 0.6], [0, 1], {...cl, easing: ease3});
   return (
     <AbsoluteFill>
-      <BRoll file="v05-congresso.mp4" len={11.125} dim={0.2} sat={0.5} blur={3} seed={31} />
+      <AbsoluteFill style={{filter: d > 0 ? `blur(${(d * 3).toFixed(2)}px)` : 'none'}}>
+        <BRoll file="v02-congresso-brasilia.mp4" len={10.75} dim={0.55 - 0.35 * d} sat={0.85 - 0.35 * d} z={[1.04, 1.14]} seed={31} />
+      </AbsoluteFill>
       <Vignette k={0.8} />
-      <AbsoluteFill style={{opacity: 1 - z, filter: z > 0 ? `blur(${(z * 10).toFixed(2)}px)` : 'none', transform: `scale(${1 + 1.4 * z})`, transformOrigin: `${NX[0]}px ${LY}px`}}>
+      <AbsoluteFill style={{opacity: 1 - d}}>
+        <Lugar at={0.15}>CONGRESSO NACIONAL · BRASÍLIA</Lugar>
+      </AbsoluteFill>
+      <AbsoluteFill style={{opacity: (1 - z) * d, filter: z > 0 ? `blur(${(z * 10).toFixed(2)}px)` : 'none', transform: `scale(${1 + 1.4 * z})`, transformOrigin: `${NX[0]}px ${LY}px`}}>
         <Cam push={0.03}>
           <Linha draw={0.15} date={a('A02', 'três de dezembro')} ok={a('A02', 'aprovou')} pl={a('A02', 'pê éle')} />
         </Cam>
@@ -674,8 +718,9 @@ export const SHOTS: ShotDef[] = [
 // Efeitos: [arquivo, tempo absoluto (s), volume]. Sem trilha.
 const A = (id: string, phrase: string, d = 0) => W0(id, phrase) + d;
 export const SFX: [string, number, number][] = [
-  ['impacto', A('A01', 'Isso'), 0.45],
-  ['impacto', A('A01', 'E eu sei'), 0.55],
+  ['impacto', A('A01', 'A regulação'), 0.42],
+  ['whoosh', A('A01', 'já teve', -0.2), 0.3],
+  ['impacto', A('A01', 'E eu vou'), 0.5],
   ['whoosh', SC.A01.end + 0.05, 0.4],
   ['rasgo', SC.A01.end + 0.15, 0.35],
   ['carimbo', SC.A01.end + 0.3, 0.4],
