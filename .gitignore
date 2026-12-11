@@ -6,3 +6,7 @@ out/
 video/public/spoiler01/src/
 video/public/spoiler02/src/
 video/public/spoiler03/src/
+projeto/curiosidades/*/chk/
+projeto/curiosidades/*/*.mp3
+projeto/curiosidades/*/*.wav
+projeto/curiosidades/*/w[0-9].json

@@ -1,0 +1,178 @@
+[
+ {
+  "kind": "hook",
+  "audio": "hook",
+  "scene": "catraca"
+ },
+ {
+  "kind": "voice",
+  "from": "marcelo",
+  "chat": "grupo",
+  "audio": "a1",
+  "scene": "marcelo",
+  "cuts": [
+   [
+    5.3,
+    "catraca"
+   ],
+   [
+    9.5,
+    "marcelo"
+   ]
+  ]
+ },
+ {
+  "kind": "think",
+  "audio": "t1",
+  "text": "Eu tava na catraca. Lendo isso na frente de todo mundo.",
+  "scene": "catraca",
+  "expr": "shock"
+ },
+ {
+  "kind": "msg",
+  "from": "rita",
+  "chat": "grupo",
+  "text": "👍",
+  "scene": "catraca",
+  "big": true
+ },
+ {
+  "kind": "think",
+  "audio": "t2",
+  "text": "A Rita deu joinha. A Rita, que eu treinei.",
+  "scene": "catraca",
+  "expr": "sad"
+ },
+ {
+  "kind": "msg",
+  "from": "dani",
+  "chat": "grupo",
+  "audio": "m1",
+  "text": "Oito anos, Marcelo. E você me manda um áudio?",
+  "scene": "catraca",
+  "expr": "tense"
+ },
+ {
+  "kind": "removed",
+  "chat": "grupo",
+  "text": "Marcelo removeu você",
+  "scene": "catraca"
+ },
+ {
+  "kind": "black"
+ },
+ {
+  "kind": "switch",
+  "chat": "rita"
+ },
+ {
+  "kind": "deleted",
+  "from": "rita",
+  "chat": "rita",
+  "text": "Dani, ele me obrigou a",
+  "scene": "rita"
+ },
+ {
+  "kind": "think",
+  "audio": "t4",
+  "text": "Ela apagou. E tá digitando de novo.",
+  "scene": "ponto",
+  "expr": "worried",
+  "typing": "rita"
+ },
+ {
+  "kind": "msg",
+  "from": "rita",
+  "chat": "rita",
+  "text": "Amanhã o RH vai te dar um papel. NÃO ASSINA.",
+  "scene": "rita",
+  "bomb": true
+ },
+ {
+  "kind": "msg",
+  "from": "rita",
+  "chat": "rita",
+  "text": "Olha o que tá escrito.",
+  "photo": "papel",
+  "scene": "rita",
+  "bomb": true,
+  "glitch": true
+ },
+ {
+  "kind": "think",
+  "audio": "t5",
+  "text": "Pedido de demissão. Como se eu tivesse pedido pra sair.",
+  "scene": "ponto",
+  "expr": "shock"
+ },
+ {
+  "kind": "msg",
+  "from": "rita",
+  "chat": "rita",
+  "text": "Assim ele não paga a multa do FGTS, nem aviso, nada. Dá uns R$ 41 mil.",
+  "scene": "rita",
+  "bomb": true
+ },
+ {
+  "kind": "think",
+  "audio": "t6",
+  "text": "R$ 41 mil. Oito anos da minha vida.",
+  "scene": "ponto",
+  "expr": "sad",
+  "money": true
+ },
+ {
+  "kind": "switch",
+  "chat": "marcelo"
+ },
+ {
+  "kind": "msg",
+  "from": "marcelo",
+  "chat": "marcelo",
+  "text": "Dani, sem ressentimento 🙏 Assina e leva R$ 9 mil. Você sabe que eu te considero.",
+  "scene": "marcelo",
+  "expr": "helpful",
+  "relief": true
+ },
+ {
+  "kind": "think",
+  "audio": "t7",
+  "text": "Por um segundo, eu achei que ele ia voltar atrás.",
+  "scene": "ponto",
+  "expr": "helpful",
+  "relief": true
+ },
+ {
+  "kind": "voice",
+  "from": "marcelo",
+  "chat": "marcelo",
+  "audio": "a2",
+  "scene": "marcelo",
+  "expr": "serious",
+  "bomb": true,
+  "glitch": true
+ },
+ {
+  "kind": "black"
+ },
+ {
+  "kind": "notify",
+  "chat": "rita",
+  "name": "Rita 💜",
+  "text": "Eu sou a próxima da lista.",
+  "stick": true,
+  "scene": "ponto"
+ },
+ {
+  "kind": "think",
+  "audio": "t8",
+  "text": "Se eu assinar… ele faz o mesmo com ela.",
+  "scene": "ponto",
+  "expr": "determined",
+  "flash": true
+ },
+ {
+  "kind": "end",
+  "audio": "dilema"
+ }
+]
