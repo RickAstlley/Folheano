@@ -64,8 +64,8 @@ const Balanca: React.FC<{r: R; at: Anc; level?: Anc}> = ({r, at, level}) => {
   const ang = interpolate(t, [a, a + 1.0], [0, 14], {...cl, easing: ease3}) * (1 - lv * 0.8);
   const o = ez(t, a, 0.6);
   const pan = (label: string, c: string, dy: number, x: number) => (
-    <div style={{position: 'absolute', left: x - 150, top: 180 + dy, width: 300, textAlign: 'center'}}>
-      <div style={{width: 2, height: 90, background: GRAY, margin: '0 auto'}} />
+    <div style={{position: 'absolute', left: x - 150, top: 89 + dy, width: 300, textAlign: 'center'}}>
+      <div style={{width: 2, height: 150, background: GRAY, margin: '0 auto'}} />
       <div style={{height: 26, borderRadius: '0 0 150px 150px', background: c}} />
       <div style={{fontFamily: HEAD, fontSize: 44, color: c, marginTop: 14}}>{label}</div>
     </div>
@@ -75,7 +75,7 @@ const Balanca: React.FC<{r: R; at: Anc; level?: Anc}> = ({r, at, level}) => {
     <div style={{position: 'absolute', left: 1060, top: 170, width: 720, height: 560, opacity: o}}>
       <div style={{position: 'absolute', left: 355, top: 90, width: 10, height: 400, background: GRAY}} />
       <div style={{position: 'absolute', left: 260, top: 480, width: 200, height: 20, borderRadius: 10, background: GRAY}} />
-      <div style={{position: 'absolute', left: 100, top: 82, width: 520, height: 14, borderRadius: 7, background: PAPER, transform: `rotate(${-ang}deg)`}} />
+      <div style={{position: 'absolute', left: 100, top: 82, width: 520, height: 14, borderRadius: 7, background: PAPER, transform: `rotate(${ang}deg)`}} />
       <div style={{position: 'absolute', left: 344, top: 72, width: 32, height: 32, borderRadius: 16, background: ACC}} />
       {pan('PEQUENO', GREEN, -dy, 100)}
       {pan('GRANDE', ACC, dy, 620)}
@@ -307,7 +307,7 @@ export const C08: SlideCfg = {
       ],
     },
     {kind: 'box', pos: {x: 150, y: 600}, at: 'Não é só uma taxa', t: 'NÃO É SÓ UMA TAXA.', size: 60},
-    {kind: 'stamp', pos: {x: 900, y: 600}, at: 'É a sensação', t: 'A PORTA É UMA SÓ', size: 66, rot: -5},
+    {kind: 'stamp', pos: {x: 900, y: 600}, at: 'A porta é', t: 'A PORTA É UMA SÓ', size: 66, rot: -5},
   ],
 };
 

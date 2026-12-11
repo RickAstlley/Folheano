@@ -157,7 +157,7 @@ export const D05: SlideCfg = {
       size: 44,
       items: [
         {at: 'O gatekeeper', t: 'SE FAVORECER', mark: '✕', markBg: RED_SOFT},
-        {at: 'Não pode juntar', t: 'JUNTAR DADOS SEM PEDIR', mark: '✕', markBg: RED_SOFT},
+        {at: 'Não pode juntar', t: 'JUNTAR DADOS SEM CONSENTIMENTO', mark: '✕', markBg: RED_SOFT},
       ],
     },
     {kind: 'box', pos: {x: 1060, y: 170}, at: 'O gatekeeper', t: 'O PORTEIRO NÃO PODE:', size: 44, bg: RED_SOFT, fg: PAPER},
