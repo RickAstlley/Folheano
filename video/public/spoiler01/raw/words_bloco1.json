@@ -1,0 +1,606 @@
+{
+"voice": "Fernando Will - Narration & Storytelling (SWnJtSNPFBZm03EETsy1)",
+"model": "eleven_v4",
+"words": [
+{
+"text": "Isso",
+"start": 0.0,
+"end": 0.32
+},
+{
+"text": "que",
+"start": 0.36,
+"end": 0.4
+},
+{
+"text": "está",
+"start": 0.48,
+"end": 0.6
+},
+{
+"text": "chegando",
+"start": 0.64,
+"end": 1.04
+},
+{
+"text": "no",
+"start": 1.08,
+"end": 1.12
+},
+{
+"text": "Brasil",
+"start": 1.2,
+"end": 1.6
+},
+{
+"text": "já",
+"start": 1.92,
+"end": 2.08
+},
+{
+"text": "aconteceu",
+"start": 2.24,
+"end": 2.8
+},
+{
+"text": "no",
+"start": 2.84,
+"end": 2.88
+},
+{
+"text": "Reino",
+"start": 2.96,
+"end": 3.12
+},
+{
+"text": "Unido.",
+"start": 3.2,
+"end": 3.76
+},
+{
+"text": "E",
+"start": 3.92,
+"end": 4.0
+},
+{
+"text": "eu",
+"start": 4.08,
+"end": 4.16
+},
+{
+"text": "sei",
+"start": 4.32,
+"end": 4.48
+},
+{
+"text": "como",
+"start": 4.6,
+"end": 4.72
+},
+{
+"text": "termina.",
+"start": 4.92,
+"end": 5.4
+},
+{
+"text": "Cinquenta",
+"start": 5.6,
+"end": 6.0
+},
+{
+"text": "e",
+"start": 6.08,
+"end": 6.16
+},
+{
+"text": "seis",
+"start": 6.24,
+"end": 6.4
+},
+{
+"text": "de",
+"start": 6.48,
+"end": 6.64
+},
+{
+"text": "sessenta",
+"start": 6.72,
+"end": 7.2
+},
+{
+"text": "e",
+"start": 7.24,
+"end": 7.28
+},
+{
+"text": "uma",
+"start": 7.32,
+"end": 7.36
+},
+{
+"text": "empresas",
+"start": 7.44,
+"end": 7.92
+},
+{
+"text": "que",
+"start": 7.96,
+"end": 8.0
+},
+{
+"text": "testaram",
+"start": 8.08,
+"end": 8.56
+},
+{
+"text": "a",
+"start": 8.6,
+"end": 8.64
+},
+{
+"text": "semana",
+"start": 8.72,
+"end": 9.04
+},
+{
+"text": "de",
+"start": 9.12,
+"end": 9.28
+},
+{
+"text": "quatro",
+"start": 9.32,
+"end": 9.6
+},
+{
+"text": "dias",
+"start": 9.68,
+"end": 10.0
+},
+{
+"text": "decidiram",
+"start": 10.24,
+"end": 10.88
+},
+{
+"text": "continuar.",
+"start": 11.04,
+"end": 11.84
+},
+{
+"text": "Mas",
+"start": 12.0,
+"end": 12.24
+},
+{
+"text": "será",
+"start": 12.48,
+"end": 12.68
+},
+{
+"text": "que",
+"start": 12.72,
+"end": 12.8
+},
+{
+"text": "isso",
+"start": 12.88,
+"end": 13.04
+},
+{
+"text": "prova",
+"start": 13.2,
+"end": 13.52
+},
+{
+"text": "que",
+"start": 13.56,
+"end": 13.6
+},
+{
+"text": "ela",
+"start": 13.68,
+"end": 13.76
+},
+{
+"text": "funciona?",
+"start": 13.84,
+"end": 14.48
+},
+{
+"text": "Porque",
+"start": 14.64,
+"end": 14.88
+},
+{
+"text": "esse",
+"start": 15.0,
+"end": 15.12
+},
+{
+"text": "número",
+"start": 15.2,
+"end": 15.52
+},
+{
+"text": "não",
+"start": 15.68,
+"end": 15.92
+},
+{
+"text": "é",
+"start": 15.96,
+"end": 16.0
+},
+{
+"text": "o",
+"start": 16.08,
+"end": 16.16
+},
+{
+"text": "final",
+"start": 16.28,
+"end": 16.4
+},
+{
+"text": "da",
+"start": 16.48,
+"end": 16.52
+},
+{
+"text": "história.",
+"start": 16.56,
+"end": 17.12
+},
+{
+"text": "O",
+"start": 17.28,
+"end": 17.32
+},
+{
+"text": "final",
+"start": 17.36,
+"end": 17.68
+},
+{
+"text": "de",
+"start": 17.76,
+"end": 17.8
+},
+{
+"text": "verdade",
+"start": 17.84,
+"end": 18.32
+},
+{
+"text": "veio",
+"start": 18.56,
+"end": 18.88
+},
+{
+"text": "um",
+"start": 18.96,
+"end": 19.2
+},
+{
+"text": "ano",
+"start": 19.32,
+"end": 19.44
+},
+{
+"text": "depois.",
+"start": 19.52,
+"end": 20.16
+},
+{
+"text": "E",
+"start": 20.32,
+"end": 20.4
+},
+{
+"text": "ele",
+"start": 20.48,
+"end": 20.56
+},
+{
+"text": "está",
+"start": 20.68,
+"end": 20.853
+},
+{
+"text": "aqui...",
+"start": 20.907,
+"end": 21.6
+},
+{
+"text": "debaixo",
+"start": 21.72,
+"end": 22.24
+},
+{
+"text": "dessa",
+"start": 22.4,
+"end": 22.64
+},
+{
+"text": "tarja.",
+"start": 22.72,
+"end": 23.2
+},
+{
+"text": "No",
+"start": 23.52,
+"end": 23.6
+},
+{
+"text": "Brasil,",
+"start": 23.64,
+"end": 24.24
+},
+{
+"text": "a",
+"start": 24.28,
+"end": 24.32
+},
+{
+"text": "partir",
+"start": 24.4,
+"end": 24.72
+},
+{
+"text": "de",
+"start": 24.8,
+"end": 24.84
+},
+{
+"text": "16",
+"start": 24.88,
+"end": 25.44
+},
+{
+"text": "de",
+"start": 25.52,
+"end": 25.6
+},
+{
+"text": "dezembro,",
+"start": 25.72,
+"end": 26.32
+},
+{
+"text": "quem",
+"start": 26.36,
+"end": 26.48
+},
+{
+"text": "trabalha",
+"start": 26.56,
+"end": 26.96
+},
+{
+"text": "na",
+"start": 27.04,
+"end": 27.08
+},
+{
+"text": "escala",
+"start": 27.12,
+"end": 27.52
+},
+{
+"text": "seis",
+"start": 27.68,
+"end": 27.84
+},
+{
+"text": "por",
+"start": 27.92,
+"end": 28.08
+},
+{
+"text": "um",
+"start": 28.16,
+"end": 28.24
+},
+{
+"text": "passa",
+"start": 28.48,
+"end": 28.72
+},
+{
+"text": "a",
+"start": 28.773,
+"end": 28.827
+},
+{
+"text": "ter",
+"start": 28.88,
+"end": 29.12
+},
+{
+"text": "dois",
+"start": 29.2,
+"end": 29.44
+},
+{
+"text": "dias",
+"start": 29.52,
+"end": 29.76
+},
+{
+"text": "de",
+"start": 29.8,
+"end": 29.84
+},
+{
+"text": "folga",
+"start": 30.0,
+"end": 30.24
+},
+{
+"text": "por",
+"start": 30.32,
+"end": 30.4
+},
+{
+"text": "semana,",
+"start": 30.48,
+"end": 31.12
+},
+{
+"text": "sem",
+"start": 31.2,
+"end": 31.36
+},
+{
+"text": "perder",
+"start": 31.44,
+"end": 31.76
+},
+{
+"text": "salário.",
+"start": 31.84,
+"end": 32.48
+},
+{
+"text": "No",
+"start": 32.56,
+"end": 32.64
+},
+{
+"text": "Reino",
+"start": 32.68,
+"end": 32.88
+},
+{
+"text": "Unido,",
+"start": 32.92,
+"end": 33.44
+},
+{
+"text": "um",
+"start": 33.52,
+"end": 33.6
+},
+{
+"text": "grupo",
+"start": 33.68,
+"end": 33.92
+},
+{
+"text": "de",
+"start": 33.96,
+"end": 34.0
+},
+{
+"text": "empresas",
+"start": 34.08,
+"end": 34.56
+},
+{
+"text": "foi",
+"start": 34.64,
+"end": 34.76
+},
+{
+"text": "ainda",
+"start": 34.8,
+"end": 35.28
+},
+{
+"text": "mais",
+"start": 35.36,
+"end": 35.6
+},
+{
+"text": "longe.",
+"start": 35.68,
+"end": 36.32
+},
+{
+"text": "Hoje",
+"start": 36.36,
+"end": 36.48
+},
+{
+"text": "eu",
+"start": 36.56,
+"end": 36.6
+},
+{
+"text": "te",
+"start": 36.64,
+"end": 36.8
+},
+{
+"text": "mostro",
+"start": 36.92,
+"end": 37.12
+},
+{
+"text": "o",
+"start": 37.2,
+"end": 37.28
+},
+{
+"text": "que",
+"start": 37.32,
+"end": 37.36
+},
+{
+"text": "aconteceu",
+"start": 37.44,
+"end": 38.0
+},
+{
+"text": "com",
+"start": 38.08,
+"end": 38.16
+},
+{
+"text": "elas,",
+"start": 38.24,
+"end": 38.72
+},
+{
+"text": "e",
+"start": 38.8,
+"end": 38.88
+},
+{
+"text": "por",
+"start": 39.0,
+"end": 39.12
+},
+{
+"text": "que",
+"start": 39.16,
+"end": 39.2
+},
+{
+"text": "o",
+"start": 39.28,
+"end": 39.36
+},
+{
+"text": "Brasil",
+"start": 39.44,
+"end": 39.92
+},
+{
+"text": "não",
+"start": 40.0,
+"end": 40.24
+},
+{
+"text": "é",
+"start": 40.28,
+"end": 40.32
+},
+{
+"text": "igual.",
+"start": 40.4,
+"end": 40.96
+}
+]
+}

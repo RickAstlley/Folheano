@@ -1,0 +1,905 @@
+{
+ "fps": 60,
+ "durationInFrames": 3922,
+ "end": 65.358,
+ "estimated": false,
+ "scenes": [
+  {
+   "id": "A01",
+   "start": 0.1,
+   "end": 5.693,
+   "pauseEnd": 6.593
+  },
+  {
+   "id": "A02",
+   "start": 6.593,
+   "end": 21.859,
+   "pauseEnd": 22.009
+  },
+  {
+   "id": "A03",
+   "start": 22.009,
+   "end": 36.163,
+   "pauseEnd": 36.363
+  },
+  {
+   "id": "A04",
+   "start": 36.363,
+   "end": 42.058,
+   "pauseEnd": 42.213
+  },
+  {
+   "id": "A05",
+   "start": 42.213,
+   "end": 48.301,
+   "pauseEnd": 48.501
+  },
+  {
+   "id": "A06",
+   "start": 48.501,
+   "end": 54.041,
+   "pauseEnd": 54.191
+  },
+  {
+   "id": "A07",
+   "start": 54.191,
+   "end": 62.158,
+   "pauseEnd": 65.358
+  }
+ ],
+ "stings": [],
+ "words": [
+  {
+   "text": "Isso",
+   "raw": "Isso",
+   "start": 0.3,
+   "end": 0.598
+  },
+  {
+   "text": "que",
+   "raw": "que",
+   "start": 0.636,
+   "end": 0.805
+  },
+  {
+   "text": "está",
+   "raw": "está",
+   "start": 0.843,
+   "end": 1.141
+  },
+  {
+   "text": "chegando",
+   "raw": "chegando",
+   "start": 1.18,
+   "end": 1.607
+  },
+  {
+   "text": "no",
+   "raw": "no",
+   "start": 1.645,
+   "end": 1.814
+  },
+  {
+   "text": "Brasil",
+   "raw": "Brasil",
+   "start": 1.852,
+   "end": 2.27
+  },
+  {
+   "text": "já",
+   "raw": "já",
+   "start": 2.309,
+   "end": 2.477
+  },
+  {
+   "text": "aconteceu",
+   "raw": "aconteceu",
+   "start": 2.516,
+   "end": 3.072
+  },
+  {
+   "text": "na",
+   "raw": "na",
+   "start": 3.111,
+   "end": 3.279
+  },
+  {
+   "text": "União",
+   "raw": "União",
+   "start": 3.318,
+   "end": 3.615
+  },
+  {
+   "text": "Europeia.",
+   "raw": "Europeia.",
+   "start": 3.654,
+   "end": 4.081
+  },
+  {
+   "text": "E",
+   "raw": "E",
+   "start": 4.38,
+   "end": 4.54
+  },
+  {
+   "text": "eu",
+   "raw": "eu",
+   "start": 4.576,
+   "end": 4.736
+  },
+  {
+   "text": "sei",
+   "raw": "sei",
+   "start": 4.773,
+   "end": 4.932
+  },
+  {
+   "text": "como",
+   "raw": "como",
+   "start": 4.969,
+   "end": 5.251
+  },
+  {
+   "text": "termina.",
+   "raw": "termina.",
+   "start": 5.288,
+   "end": 5.693
+  },
+  {
+   "text": "Olha",
+   "raw": "Olha",
+   "start": 6.793,
+   "end": 7.012
+  },
+  {
+   "text": "só",
+   "raw": "só",
+   "start": 7.041,
+   "end": 7.164
+  },
+  {
+   "text": "o",
+   "raw": "o",
+   "start": 7.193,
+   "end": 7.317
+  },
+  {
+   "text": "que",
+   "raw": "que",
+   "start": 7.345,
+   "end": 7.469
+  },
+  {
+   "text": "aconteceu",
+   "raw": "aconteceu",
+   "start": 7.498,
+   "end": 7.907
+  },
+  {
+   "text": "aqui.",
+   "raw": "aqui.",
+   "start": 7.935,
+   "end": 8.154
+  },
+  {
+   "text": "Em",
+   "raw": "Em",
+   "start": 8.543,
+   "end": 8.694
+  },
+  {
+   "text": "3",
+   "raw": "três",
+   "start": 8.729,
+   "end": 8.879
+  },
+  {
+   "text": "de",
+   "raw": "de",
+   "start": 8.914,
+   "end": 9.065
+  },
+  {
+   "text": "dezembro",
+   "raw": "dezembro",
+   "start": 9.1,
+   "end": 9.483
+  },
+  {
+   "text": "de",
+   "raw": "de",
+   "start": 9.518,
+   "end": 9.668
+  },
+  {
+   "text": "2026,",
+   "raw": "dois mil e vinte e seis,",
+   "start": 9.703,
+   "end": 10.898
+  },
+  {
+   "text": "a",
+   "raw": "a",
+   "start": 11.083,
+   "end": 11.293
+  },
+  {
+   "text": "Câmara",
+   "raw": "Câmara",
+   "start": 11.328,
+   "end": 11.709
+  },
+  {
+   "text": "aprovou",
+   "raw": "aprovou",
+   "start": 11.744,
+   "end": 12.125
+  },
+  {
+   "text": "o",
+   "raw": "o",
+   "start": 12.16,
+   "end": 12.31
+  },
+  {
+   "text": "PL",
+   "raw": "pê éle",
+   "start": 12.345,
+   "end": 12.795
+  },
+  {
+   "text": "4.675/2025.",
+   "raw": "quatro mil seiscentos e setenta e cinco de dois mil e vinte e cinco.",
+   "start": 12.83,
+   "end": 16.308
+  },
+  {
+   "text": "Foram",
+   "raw": "Foram",
+   "start": 16.563,
+   "end": 16.871
+  },
+  {
+   "text": "311",
+   "raw": "trezentos e onze",
+   "start": 16.911,
+   "end": 17.916
+  },
+  {
+   "text": "votos",
+   "raw": "votos",
+   "start": 17.956,
+   "end": 18.264
+  },
+  {
+   "text": "a",
+   "raw": "a",
+   "start": 18.304,
+   "end": 18.558
+  },
+  {
+   "text": "160.",
+   "raw": "cento e sessenta.",
+   "start": 18.598,
+   "end": 19.603
+  },
+  {
+   "text": "O",
+   "raw": "O",
+   "start": 19.923,
+   "end": 20.113
+  },
+  {
+   "text": "relator",
+   "raw": "relator",
+   "start": 20.157,
+   "end": 20.719
+  },
+  {
+   "text": "foi",
+   "raw": "foi",
+   "start": 20.763,
+   "end": 20.953
+  },
+  {
+   "text": "Aliel",
+   "raw": "Aliel",
+   "start": 20.997,
+   "end": 21.333
+  },
+  {
+   "text": "Machado.",
+   "raw": "Machado.",
+   "start": 21.377,
+   "end": 21.859
+  },
+  {
+   "text": "O",
+   "raw": "O",
+   "start": 22.209,
+   "end": 22.397
+  },
+  {
+   "text": "texto",
+   "raw": "texto",
+   "start": 22.44,
+   "end": 22.773
+  },
+  {
+   "text": "cria",
+   "raw": "cria",
+   "start": 22.817,
+   "end": 23.005
+  },
+  {
+   "text": "no",
+   "raw": "no",
+   "start": 23.048,
+   "end": 23.236
+  },
+  {
+   "text": "Cade",
+   "raw": "Cade",
+   "start": 23.279,
+   "end": 23.692
+  },
+  {
+   "text": "uma",
+   "raw": "uma",
+   "start": 23.735,
+   "end": 24.068
+  },
+  {
+   "text": "superintendência",
+   "raw": "superintendência",
+   "start": 24.111,
+   "end": 25.023
+  },
+  {
+   "text": "para",
+   "raw": "para",
+   "start": 25.066,
+   "end": 25.399
+  },
+  {
+   "text": "fiscalizar",
+   "raw": "fiscalizar",
+   "start": 25.442,
+   "end": 26.064
+  },
+  {
+   "text": "mercados",
+   "raw": "mercados",
+   "start": 26.108,
+   "end": 26.585
+  },
+  {
+   "text": "digitais.",
+   "raw": "digitais.",
+   "start": 26.628,
+   "end": 27.106
+  },
+  {
+   "text": "O",
+   "raw": "O",
+   "start": 27.399,
+   "end": 27.565
+  },
+  {
+   "text": "Cade",
+   "raw": "Cade",
+   "start": 27.603,
+   "end": 27.897
+  },
+  {
+   "text": "poderá",
+   "raw": "poderá",
+   "start": 27.936,
+   "end": 28.358
+  },
+  {
+   "text": "designar",
+   "raw": "designar",
+   "start": 28.396,
+   "end": 28.818
+  },
+  {
+   "text": "empresas",
+   "raw": "empresas",
+   "start": 28.856,
+   "end": 29.278
+  },
+  {
+   "text": "como",
+   "raw": "como",
+   "start": 29.316,
+   "end": 29.61
+  },
+  {
+   "text": "agentes",
+   "raw": "agentes",
+   "start": 29.649,
+   "end": 30.07
+  },
+  {
+   "text": "de",
+   "raw": "de",
+   "start": 30.109,
+   "end": 30.275
+  },
+  {
+   "text": "relevância",
+   "raw": "relevância",
+   "start": 30.313,
+   "end": 30.863
+  },
+  {
+   "text": "sistêmica.",
+   "raw": "sistêmica.",
+   "start": 30.901,
+   "end": 31.451
+  },
+  {
+   "text": "E",
+   "raw": "E",
+   "start": 31.719,
+   "end": 31.894
+  },
+  {
+   "text": "poderá",
+   "raw": "poderá",
+   "start": 31.934,
+   "end": 32.379
+  },
+  {
+   "text": "impor",
+   "raw": "impor",
+   "start": 32.419,
+   "end": 32.789
+  },
+  {
+   "text": "obrigações",
+   "raw": "obrigações",
+   "start": 32.829,
+   "end": 33.408
+  },
+  {
+   "text": "antes",
+   "raw": "antes",
+   "start": 33.449,
+   "end": 33.868
+  },
+  {
+   "text": "do",
+   "raw": "do",
+   "start": 33.909,
+   "end": 34.084
+  },
+  {
+   "text": "abuso.",
+   "raw": "abuso.",
+   "start": 34.124,
+   "end": 34.569
+  },
+  {
+   "text": "Modelo",
+   "raw": "Modelo",
+   "start": 34.859,
+   "end": 35.37
+  },
+  {
+   "text": "preventivo.",
+   "raw": "preventivo.",
+   "start": 35.497,
+   "end": 36.163
+  },
+  {
+   "text": "Pensa",
+   "raw": "Pensa",
+   "start": 36.563,
+   "end": 36.808
+  },
+  {
+   "text": "comigo.",
+   "raw": "comigo.",
+   "start": 36.84,
+   "end": 37.191
+  },
+  {
+   "text": "É",
+   "raw": "É",
+   "start": 37.473,
+   "end": 37.623
+  },
+  {
+   "text": "como",
+   "raw": "como",
+   "start": 37.657,
+   "end": 37.922
+  },
+  {
+   "text": "colocar",
+   "raw": "colocar",
+   "start": 37.957,
+   "end": 38.337
+  },
+  {
+   "text": "um",
+   "raw": "um",
+   "start": 38.372,
+   "end": 38.522
+  },
+  {
+   "text": "fiscal",
+   "raw": "fiscal",
+   "start": 38.556,
+   "end": 38.821
+  },
+  {
+   "text": "na",
+   "raw": "na",
+   "start": 38.856,
+   "end": 39.116
+  },
+  {
+   "text": "porta",
+   "raw": "porta",
+   "start": 39.15,
+   "end": 39.415
+  },
+  {
+   "text": "do",
+   "raw": "do",
+   "start": 39.45,
+   "end": 39.6
+  },
+  {
+   "text": "estádio",
+   "raw": "estádio",
+   "start": 39.634,
+   "end": 40.175
+  },
+  {
+   "text": "antes",
+   "raw": "antes",
+   "start": 40.209,
+   "end": 40.474
+  },
+  {
+   "text": "da",
+   "raw": "da",
+   "start": 40.509,
+   "end": 40.659
+  },
+  {
+   "text": "briga,",
+   "raw": "briga,",
+   "start": 40.693,
+   "end": 40.958
+  },
+  {
+   "text": "não",
+   "raw": "não",
+   "start": 41.213,
+   "end": 41.495
+  },
+  {
+   "text": "depois.",
+   "raw": "depois.",
+   "start": 41.56,
+   "end": 42.058
+  },
+  {
+   "text": "O",
+   "raw": "O",
+   "start": 42.413,
+   "end": 42.571
+  },
+  {
+   "text": "projeto",
+   "raw": "projeto",
+   "start": 42.607,
+   "end": 43.008
+  },
+  {
+   "text": "ainda",
+   "raw": "ainda",
+   "start": 43.044,
+   "end": 43.324
+  },
+  {
+   "text": "não",
+   "raw": "não",
+   "start": 43.36,
+   "end": 43.518
+  },
+  {
+   "text": "é",
+   "raw": "é",
+   "start": 43.554,
+   "end": 43.712
+  },
+  {
+   "text": "lei.",
+   "raw": "lei.",
+   "start": 43.749,
+   "end": 43.907
+  },
+  {
+   "text": "Falta",
+   "raw": "Falta",
+   "start": 44.093,
+   "end": 44.373
+  },
+  {
+   "text": "o",
+   "raw": "o",
+   "start": 44.41,
+   "end": 44.568
+  },
+  {
+   "text": "Senado.",
+   "raw": "Senado.",
+   "start": 44.605,
+   "end": 45.006
+  },
+  {
+   "text": "Falta",
+   "raw": "Falta",
+   "start": 45.143,
+   "end": 45.541
+  },
+  {
+   "text": "sanção.",
+   "raw": "sanção.",
+   "start": 45.593,
+   "end": 45.991
+  },
+  {
+   "text": "Mas",
+   "raw": "Mas",
+   "start": 46.273,
+   "end": 46.453
+  },
+  {
+   "text": "o",
+   "raw": "o",
+   "start": 46.495,
+   "end": 46.675
+  },
+  {
+   "text": "sinal",
+   "raw": "sinal",
+   "start": 46.717,
+   "end": 47.036
+  },
+  {
+   "text": "já",
+   "raw": "já",
+   "start": 47.178,
+   "end": 47.358
+  },
+  {
+   "text": "está",
+   "raw": "está",
+   "start": 47.4,
+   "end": 47.719
+  },
+  {
+   "text": "na",
+   "raw": "na",
+   "start": 47.76,
+   "end": 47.941
+  },
+  {
+   "text": "mesa.",
+   "raw": "mesa.",
+   "start": 47.982,
+   "end": 48.301
+  },
+  {
+   "text": "Porque",
+   "raw": "Porque",
+   "start": 48.701,
+   "end": 48.985
+  },
+  {
+   "text": "a",
+   "raw": "a",
+   "start": 49.022,
+   "end": 49.183
+  },
+  {
+   "text": "Europa",
+   "raw": "Europa",
+   "start": 49.22,
+   "end": 49.627
+  },
+  {
+   "text": "testou",
+   "raw": "testou",
+   "start": 49.664,
+   "end": 49.948
+  },
+  {
+   "text": "esse",
+   "raw": "esse",
+   "start": 49.985,
+   "end": 50.269
+  },
+  {
+   "text": "modelo.",
+   "raw": "modelo.",
+   "start": 50.306,
+   "end": 50.714
+  },
+  {
+   "text": "Lá,",
+   "raw": "Lá,",
+   "start": 50.951,
+   "end": 51.219
+  },
+  {
+   "text": "a",
+   "raw": "a",
+   "start": 51.421,
+   "end": 51.584
+  },
+  {
+   "text": "lei",
+   "raw": "lei",
+   "start": 51.622,
+   "end": 51.785
+  },
+  {
+   "text": "tem",
+   "raw": "tem",
+   "start": 51.823,
+   "end": 51.987
+  },
+  {
+   "text": "nome.",
+   "raw": "nome.",
+   "start": 52.024,
+   "end": 52.313
+  },
+  {
+   "text": "Digital",
+   "raw": "Digital",
+   "start": 52.531,
+   "end": 53.195
+  },
+  {
+   "text": "Markets",
+   "raw": "Markets",
+   "start": 53.256,
+   "end": 53.719
+  },
+  {
+   "text": "Act.",
+   "raw": "Act.",
+   "start": 53.779,
+   "end": 54.041
+  },
+  {
+   "text": "E",
+   "raw": "E",
+   "start": 54.391,
+   "end": 54.553
+  },
+  {
+   "text": "o",
+   "raw": "o",
+   "start": 54.59,
+   "end": 54.751
+  },
+  {
+   "text": "final",
+   "raw": "final",
+   "start": 54.789,
+   "end": 55.134
+  },
+  {
+   "text": "europeu",
+   "raw": "europeu",
+   "start": 55.172,
+   "end": 55.712
+  },
+  {
+   "text": "tem",
+   "raw": "tem",
+   "start": 55.749,
+   "end": 55.911
+  },
+  {
+   "text": "multa,",
+   "raw": "multa,",
+   "start": 55.948,
+   "end": 56.234
+  },
+  {
+   "text": "tem",
+   "raw": "tem",
+   "start": 56.371,
+   "end": 56.549
+  },
+  {
+   "text": "loja",
+   "raw": "loja",
+   "start": 56.59,
+   "end": 56.904
+  },
+  {
+   "text": "alternativa,",
+   "raw": "alternativa,",
+   "start": 56.945,
+   "end": 57.67
+  },
+  {
+   "text": "tem",
+   "raw": "tem",
+   "start": 57.801,
+   "end": 57.949
+  },
+  {
+   "text": "tela",
+   "raw": "tela",
+   "start": 57.983,
+   "end": 58.345
+  },
+  {
+   "text": "de",
+   "raw": "de",
+   "start": 58.379,
+   "end": 58.527
+  },
+  {
+   "text": "escolha.",
+   "raw": "escolha.",
+   "start": 58.561,
+   "end": 58.937
+  },
+  {
+   "text": "Mas",
+   "raw": "Mas",
+   "start": 59.241,
+   "end": 59.428
+  },
+  {
+   "text": "também",
+   "raw": "também",
+   "start": 59.471,
+   "end": 59.801
+  },
+  {
+   "text": "tem",
+   "raw": "tem",
+   "start": 59.844,
+   "end": 60.031
+  },
+  {
+   "text": "pesquisa",
+   "raw": "pesquisa",
+   "start": 60.074,
+   "end": 60.547
+  },
+  {
+   "text": "mostrando",
+   "raw": "mostrando",
+   "start": 60.591,
+   "end": 61.064
+  },
+  {
+   "text": "usuário",
+   "raw": "usuário",
+   "start": 61.107,
+   "end": 61.641
+  },
+  {
+   "text": "perdido.",
+   "raw": "perdido.",
+   "start": 61.684,
+   "end": 62.158
+  }
+ ]
+}

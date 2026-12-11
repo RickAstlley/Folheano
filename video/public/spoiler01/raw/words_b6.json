@@ -1,0 +1,1912 @@
+{
+"voice": "Fernando Will - Narration & Storytelling (SWnJtSNPFBZm03EETsy1)",
+"model": "eleven_v4",
+"generation": "dbBawlpf4mm8IOcuBBbD",
+"words": [
+{
+"text": "Agora",
+"start": 0,
+"end": 0.32
+},
+{
+"text": "coloca",
+"start": 0.4,
+"end": 0.72
+},
+{
+"text": "os",
+"start": 0.84,
+"end": 0.96
+},
+{
+"text": "dois",
+"start": 1.04,
+"end": 1.28
+},
+{
+"text": "lado",
+"start": 1.36,
+"end": 1.6
+},
+{
+"text": "a",
+"start": 1.64,
+"end": 1.68
+},
+{
+"text": "lado.",
+"start": 1.72,
+"end": 2.08
+},
+{
+"text": "Tamanho:",
+"start": 2.4,
+"end": 3.2
+},
+{
+"text": "no",
+"start": 3.24,
+"end": 3.28
+},
+{
+"text": "Reino",
+"start": 3.36,
+"end": 3.52
+},
+{
+"text": "Unido,",
+"start": 3.6,
+"end": 4.08
+},
+{
+"text": "sessenta",
+"start": 4.2,
+"end": 4.56
+},
+{
+"text": "e",
+"start": 4.64,
+"end": 4.68
+},
+{
+"text": "uma",
+"start": 4.72,
+"end": 4.8
+},
+{
+"text": "empresas",
+"start": 4.92,
+"end": 5.36
+},
+{
+"text": "e",
+"start": 5.52,
+"end": 5.6
+},
+{
+"text": "cerca",
+"start": 5.68,
+"end": 5.92
+},
+{
+"text": "de",
+"start": 6,
+"end": 6.16
+},
+{
+"text": "dois",
+"start": 6.24,
+"end": 6.4
+},
+{
+"text": "mil",
+"start": 6.56,
+"end": 6.72
+},
+{
+"text": "e",
+"start": 6.76,
+"end": 6.8
+},
+{
+"text": "novecentos",
+"start": 6.84,
+"end": 7.44
+},
+{
+"text": "trabalhadores.",
+"start": 7.48,
+"end": 8.48
+},
+{
+"text": "No",
+"start": 8.52,
+"end": 8.56
+},
+{
+"text": "Brasil,",
+"start": 8.64,
+"end": 9.2
+},
+{
+"text": "cerca",
+"start": 9.28,
+"end": 9.52
+},
+{
+"text": "de",
+"start": 9.6,
+"end": 9.68
+},
+{
+"text": "catorze",
+"start": 9.72,
+"end": 10.16
+},
+{
+"text": "vírgula",
+"start": 10.32,
+"end": 10.64
+},
+{
+"text": "oito",
+"start": 10.72,
+"end": 10.88
+},
+{
+"text": "milhões",
+"start": 11.04,
+"end": 11.52
+},
+{
+"text": "de",
+"start": 11.56,
+"end": 11.6
+},
+{
+"text": "trabalhadores",
+"start": 11.68,
+"end": 12.32
+},
+{
+"text": "só",
+"start": 12.64,
+"end": 12.8
+},
+{
+"text": "na",
+"start": 12.84,
+"end": 12.88
+},
+{
+"text": "escala",
+"start": 12.96,
+"end": 13.36
+},
+{
+"text": "seis",
+"start": 13.52,
+"end": 13.68
+},
+{
+"text": "por",
+"start": 13.76,
+"end": 13.92
+},
+{
+"text": "um.",
+"start": 14,
+"end": 14.4
+},
+{
+"text": "Entrada:",
+"start": 14.56,
+"end": 15.28
+},
+{
+"text": "lá,",
+"start": 15.4,
+"end": 15.68
+},
+{
+"text": "as",
+"start": 15.76,
+"end": 15.84
+},
+{
+"text": "empresas",
+"start": 15.92,
+"end": 16.32
+},
+{
+"text": "escolheram",
+"start": 16.4,
+"end": 17.04
+},
+{
+"text": "participar.",
+"start": 17.12,
+"end": 17.92
+},
+{
+"text": "Aqui,",
+"start": 18,
+"end": 18.44
+},
+{
+"text": "é",
+"start": 18.56,
+"end": 18.64
+},
+{
+"text": "lei.",
+"start": 18.72,
+"end": 19.28
+},
+{
+"text": "Formato:",
+"start": 19.52,
+"end": 20.16
+},
+{
+"text": "lá,",
+"start": 20.28,
+"end": 20.64
+},
+{
+"text": "cada",
+"start": 20.72,
+"end": 20.88
+},
+{
+"text": "empresa",
+"start": 21.12,
+"end": 21.36
+},
+{
+"text": "desenhou",
+"start": 21.44,
+"end": 21.92
+},
+{
+"text": "o",
+"start": 21.96,
+"end": 22
+},
+{
+"text": "seu",
+"start": 22.04,
+"end": 22.16
+},
+{
+"text": "modelo.",
+"start": 22.36,
+"end": 22.88
+},
+{
+"text": "Aqui,",
+"start": 22.96,
+"end": 23.467
+},
+{
+"text": "a",
+"start": 23.493,
+"end": 23.52
+},
+{
+"text": "regra",
+"start": 23.6,
+"end": 24
+},
+{
+"text": "é",
+"start": 24.08,
+"end": 24.12
+},
+{
+"text": "a",
+"start": 24.16,
+"end": 24.24
+},
+{
+"text": "mesma",
+"start": 24.32,
+"end": 24.64
+},
+{
+"text": "para",
+"start": 24.72,
+"end": 24.8
+},
+{
+"text": "todas,",
+"start": 24.96,
+"end": 25.52
+},
+{
+"text": "com",
+"start": 25.6,
+"end": 25.68
+},
+{
+"text": "data",
+"start": 25.76,
+"end": 26
+},
+{
+"text": "marcada:",
+"start": 26.08,
+"end": 26.8
+},
+{
+"text": "dezesseis",
+"start": 26.92,
+"end": 27.4
+},
+{
+"text": "de",
+"start": 27.44,
+"end": 27.52
+},
+{
+"text": "dezembro",
+"start": 27.6,
+"end": 28
+},
+{
+"text": "de",
+"start": 28.08,
+"end": 28.24
+},
+{
+"text": "dois",
+"start": 28.28,
+"end": 28.48
+},
+{
+"text": "mil",
+"start": 28.56,
+"end": 28.64
+},
+{
+"text": "e",
+"start": 28.72,
+"end": 28.8
+},
+{
+"text": "vinte",
+"start": 28.853,
+"end": 28.96
+},
+{
+"text": "e",
+"start": 29,
+"end": 29.04
+},
+{
+"text": "seis.",
+"start": 29.12,
+"end": 29.76
+},
+{
+"text": "Redução",
+"start": 29.84,
+"end": 30.24
+},
+{
+"text": "de",
+"start": 30.32,
+"end": 30.36
+},
+{
+"text": "jornada:",
+"start": 30.4,
+"end": 31.2
+},
+{
+"text": "lá,",
+"start": 31.32,
+"end": 31.68
+},
+{
+"text": "de",
+"start": 31.76,
+"end": 31.84
+},
+{
+"text": "cinco",
+"start": 31.92,
+"end": 32.16
+},
+{
+"text": "para",
+"start": 32.24,
+"end": 32.4
+},
+{
+"text": "quatro",
+"start": 32.56,
+"end": 32.8
+},
+{
+"text": "dias,",
+"start": 32.96,
+"end": 33.44
+},
+{
+"text": "com",
+"start": 33.48,
+"end": 33.52
+},
+{
+"text": "a",
+"start": 33.6,
+"end": 33.64
+},
+{
+"text": "meta",
+"start": 33.68,
+"end": 33.92
+},
+{
+"text": "de",
+"start": 34,
+"end": 34.04
+},
+{
+"text": "manter",
+"start": 34.08,
+"end": 34.48
+},
+{
+"text": "cem",
+"start": 34.56,
+"end": 34.64
+},
+{
+"text": "por",
+"start": 34.8,
+"end": 34.96
+},
+{
+"text": "cento",
+"start": 35.04,
+"end": 35.24
+},
+{
+"text": "da",
+"start": 35.28,
+"end": 35.36
+},
+{
+"text": "produtividade.",
+"start": 35.44,
+"end": 36.56
+},
+{
+"text": "Aqui,",
+"start": 36.64,
+"end": 37.2
+},
+{
+"text": "dois",
+"start": 37.28,
+"end": 37.44
+},
+{
+"text": "dias",
+"start": 37.6,
+"end": 37.84
+},
+{
+"text": "de",
+"start": 37.88,
+"end": 37.92
+},
+{
+"text": "repouso",
+"start": 38,
+"end": 38.4
+},
+{
+"text": "semanal",
+"start": 38.48,
+"end": 38.88
+},
+{
+"text": "remunerado",
+"start": 38.96,
+"end": 39.6
+},
+{
+"text": "e",
+"start": 39.76,
+"end": 39.84
+},
+{
+"text": "o",
+"start": 39.88,
+"end": 39.92
+},
+{
+"text": "limite",
+"start": 40.04,
+"end": 40.32
+},
+{
+"text": "caindo",
+"start": 40.4,
+"end": 40.72
+},
+{
+"text": "de",
+"start": 40.8,
+"end": 40.88
+},
+{
+"text": "quarenta",
+"start": 40.96,
+"end": 41.333
+},
+{
+"text": "e",
+"start": 41.387,
+"end": 41.44
+},
+{
+"text": "quatro",
+"start": 41.52,
+"end": 41.68
+},
+{
+"text": "para",
+"start": 41.84,
+"end": 42.08
+},
+{
+"text": "quarenta",
+"start": 42.16,
+"end": 42.613
+},
+{
+"text": "e",
+"start": 42.667,
+"end": 42.72
+},
+{
+"text": "duas",
+"start": 42.76,
+"end": 42.96
+},
+{
+"text": "horas.",
+"start": 43.04,
+"end": 43.6
+},
+{
+"text": "As",
+"start": 43.72,
+"end": 43.84
+},
+{
+"text": "quarenta",
+"start": 43.88,
+"end": 44.32
+},
+{
+"text": "horas,",
+"start": 44.4,
+"end": 44.88
+},
+{
+"text": "só",
+"start": 44.96,
+"end": 45.12
+},
+{
+"text": "em",
+"start": 45.16,
+"end": 45.2
+},
+{
+"text": "dezembro",
+"start": 45.28,
+"end": 45.76
+},
+{
+"text": "de",
+"start": 45.84,
+"end": 45.92
+},
+{
+"text": "dois",
+"start": 45.96,
+"end": 46.08
+},
+{
+"text": "mil",
+"start": 46.24,
+"end": 46.32
+},
+{
+"text": "e",
+"start": 46.36,
+"end": 46.4
+},
+{
+"text": "vinte",
+"start": 46.44,
+"end": 46.56
+},
+{
+"text": "e",
+"start": 46.6,
+"end": 46.64
+},
+{
+"text": "sete.",
+"start": 46.72,
+"end": 47.36
+},
+{
+"text": "Salário:",
+"start": 47.48,
+"end": 48.16
+},
+{
+"text": "lá,",
+"start": 48.28,
+"end": 48.52
+},
+{
+"text": "o",
+"start": 48.64,
+"end": 48.72
+},
+{
+"text": "mesmo",
+"start": 48.8,
+"end": 49.04
+},
+{
+"text": "salário.",
+"start": 49.12,
+"end": 49.84
+},
+{
+"text": "Aqui,",
+"start": 49.92,
+"end": 50.48
+},
+{
+"text": "sem",
+"start": 50.56,
+"end": 50.72
+},
+{
+"text": "redução",
+"start": 50.8,
+"end": 51.2
+},
+{
+"text": "de",
+"start": 51.28,
+"end": 51.36
+},
+{
+"text": "salário.",
+"start": 51.48,
+"end": 52.08
+},
+{
+"text": "Nesse",
+"start": 52.16,
+"end": 52.32
+},
+{
+"text": "ponto,",
+"start": 52.4,
+"end": 52.88
+},
+{
+"text": "os",
+"start": 52.96,
+"end": 53.04
+},
+{
+"text": "dois",
+"start": 53.12,
+"end": 53.36
+},
+{
+"text": "são",
+"start": 53.44,
+"end": 53.52
+},
+{
+"text": "iguais.",
+"start": 53.6,
+"end": 54.08
+},
+{
+"text": "Então,",
+"start": 54.4,
+"end": 54.96
+},
+{
+"text": "o",
+"start": 55,
+"end": 55.04
+},
+{
+"text": "que",
+"start": 55.12,
+"end": 55.2
+},
+{
+"text": "o",
+"start": 55.24,
+"end": 55.28
+},
+{
+"text": "teste",
+"start": 55.36,
+"end": 55.6
+},
+{
+"text": "britânico",
+"start": 55.68,
+"end": 56.16
+},
+{
+"text": "ensina",
+"start": 56.24,
+"end": 56.64
+},
+{
+"text": "para",
+"start": 56.72,
+"end": 56.8
+},
+{
+"text": "a",
+"start": 56.84,
+"end": 56.88
+},
+{
+"text": "gente?",
+"start": 56.96,
+"end": 57.44
+},
+{
+"text": "Primeiro:",
+"start": 57.6,
+"end": 58.24
+},
+{
+"text": "entre",
+"start": 58.36,
+"end": 58.48
+},
+{
+"text": "as",
+"start": 58.52,
+"end": 58.56
+},
+{
+"text": "empresas",
+"start": 58.64,
+"end": 59.04
+},
+{
+"text": "que",
+"start": 59.08,
+"end": 59.12
+},
+{
+"text": "tentaram,",
+"start": 59.2,
+"end": 59.84
+},
+{
+"text": "reduzir",
+"start": 59.92,
+"end": 60.32
+},
+{
+"text": "a",
+"start": 60.4,
+"end": 60.44
+},
+{
+"text": "semana",
+"start": 60.48,
+"end": 60.88
+},
+{
+"text": "sem",
+"start": 61.04,
+"end": 61.2
+},
+{
+"text": "cortar",
+"start": 61.24,
+"end": 61.52
+},
+{
+"text": "salário",
+"start": 61.6,
+"end": 62.08
+},
+{
+"text": "não",
+"start": 62.32,
+"end": 62.48
+},
+{
+"text": "foi",
+"start": 62.64,
+"end": 62.76
+},
+{
+"text": "um",
+"start": 62.8,
+"end": 62.88
+},
+{
+"text": "desastre.",
+"start": 63,
+"end": 63.68
+},
+{
+"text": "A",
+"start": 63.707,
+"end": 63.733
+},
+{
+"text": "maioria",
+"start": 63.76,
+"end": 64.24
+},
+{
+"text": "quis",
+"start": 64.32,
+"end": 64.48
+},
+{
+"text": "continuar,",
+"start": 64.64,
+"end": 65.28
+},
+{
+"text": "e",
+"start": 65.32,
+"end": 65.36
+},
+{
+"text": "um",
+"start": 65.44,
+"end": 65.52
+},
+{
+"text": "ano",
+"start": 65.6,
+"end": 65.76
+},
+{
+"text": "depois",
+"start": 65.84,
+"end": 66.24
+},
+{
+"text": "mais",
+"start": 66.48,
+"end": 66.72
+},
+{
+"text": "da",
+"start": 66.76,
+"end": 66.8
+},
+{
+"text": "metade",
+"start": 66.88,
+"end": 67.36
+},
+{
+"text": "tinha",
+"start": 67.44,
+"end": 67.6
+},
+{
+"text": "tornado",
+"start": 67.68,
+"end": 68.08
+},
+{
+"text": "a",
+"start": 68.12,
+"end": 68.16
+},
+{
+"text": "mudança",
+"start": 68.213,
+"end": 68.64
+},
+{
+"text": "permanente.",
+"start": 68.8,
+"end": 69.76
+},
+{
+"text": "Segundo:",
+"start": 69.88,
+"end": 70.56
+},
+{
+"text": "lá,",
+"start": 70.68,
+"end": 70.96
+},
+{
+"text": "cada",
+"start": 71.04,
+"end": 71.2
+},
+{
+"text": "empresa",
+"start": 71.28,
+"end": 71.68
+},
+{
+"text": "teve",
+"start": 71.76,
+"end": 71.92
+},
+{
+"text": "liberdade",
+"start": 72,
+"end": 72.64
+},
+{
+"text": "e",
+"start": 72.8,
+"end": 72.92
+},
+{
+"text": "tempo",
+"start": 73.04,
+"end": 73.32
+},
+{
+"text": "para",
+"start": 73.36,
+"end": 73.52
+},
+{
+"text": "montar",
+"start": 73.64,
+"end": 73.92
+},
+{
+"text": "o",
+"start": 73.96,
+"end": 74
+},
+{
+"text": "seu",
+"start": 74.04,
+"end": 74.16
+},
+{
+"text": "formato.",
+"start": 74.4,
+"end": 74.72
+},
+{
+"text": "Aqui,",
+"start": 74.96,
+"end": 75.44
+},
+{
+"text": "a",
+"start": 75.52,
+"end": 75.6
+},
+{
+"text": "margem",
+"start": 75.68,
+"end": 76
+},
+{
+"text": "é",
+"start": 76.04,
+"end": 76.08
+},
+{
+"text": "menor:",
+"start": 76.2,
+"end": 76.72
+},
+{
+"text": "a",
+"start": 76.76,
+"end": 76.8
+},
+{
+"text": "regra",
+"start": 76.88,
+"end": 77.2
+},
+{
+"text": "vale",
+"start": 77.28,
+"end": 77.44
+},
+{
+"text": "para",
+"start": 77.52,
+"end": 77.68
+},
+{
+"text": "todas,",
+"start": 77.84,
+"end": 78.4
+},
+{
+"text": "ao",
+"start": 78.48,
+"end": 78.56
+},
+{
+"text": "mesmo",
+"start": 78.64,
+"end": 78.88
+},
+{
+"text": "tempo,",
+"start": 79.04,
+"end": 79.44
+},
+{
+"text": "com",
+"start": 79.52,
+"end": 79.6
+},
+{
+"text": "dois",
+"start": 79.76,
+"end": 80
+},
+{
+"text": "meses",
+"start": 80.16,
+"end": 80.48
+},
+{
+"text": "entre",
+"start": 80.56,
+"end": 80.72
+},
+{
+"text": "a",
+"start": 80.76,
+"end": 80.8
+},
+{
+"text": "promulgação",
+"start": 80.88,
+"end": 81.52
+},
+{
+"text": "e",
+"start": 81.68,
+"end": 81.72
+},
+{
+"text": "o",
+"start": 81.76,
+"end": 81.8
+},
+{
+"text": "início.",
+"start": 81.84,
+"end": 82.56
+},
+{
+"text": "Terceiro:",
+"start": 82.64,
+"end": 83.28
+},
+{
+"text": "o",
+"start": 83.333,
+"end": 83.387
+},
+{
+"text": "tamanho",
+"start": 83.44,
+"end": 83.84
+},
+{
+"text": "da",
+"start": 83.88,
+"end": 83.92
+},
+{
+"text": "mudança",
+"start": 84,
+"end": 84.48
+},
+{
+"text": "é",
+"start": 84.64,
+"end": 84.68
+},
+{
+"text": "diferente.",
+"start": 84.72,
+"end": 85.48
+},
+{
+"text": "Em",
+"start": 85.6,
+"end": 85.68
+},
+{
+"text": "horas,",
+"start": 85.76,
+"end": 86.24
+},
+{
+"text": "o",
+"start": 86.28,
+"end": 86.32
+},
+{
+"text": "passo",
+"start": 86.4,
+"end": 86.68
+},
+{
+"text": "daqui",
+"start": 86.72,
+"end": 86.96
+},
+{
+"text": "é",
+"start": 87.04,
+"end": 87.08
+},
+{
+"text": "menor,",
+"start": 87.12,
+"end": 87.68
+},
+{
+"text": "de",
+"start": 87.72,
+"end": 87.76
+},
+{
+"text": "quarenta",
+"start": 87.84,
+"end": 88.2
+},
+{
+"text": "e",
+"start": 88.24,
+"end": 88.32
+},
+{
+"text": "quatro",
+"start": 88.36,
+"end": 88.64
+},
+{
+"text": "para",
+"start": 88.72,
+"end": 88.96
+},
+{
+"text": "quarenta",
+"start": 89,
+"end": 89.32
+},
+{
+"text": "e",
+"start": 89.36,
+"end": 89.4
+},
+{
+"text": "duas.",
+"start": 89.44,
+"end": 90
+},
+{
+"text": "Mas",
+"start": 90.08,
+"end": 90.16
+},
+{
+"text": "ele",
+"start": 90.24,
+"end": 90.32
+},
+{
+"text": "é",
+"start": 90.36,
+"end": 90.4
+},
+{
+"text": "dado",
+"start": 90.48,
+"end": 90.72
+},
+{
+"text": "por",
+"start": 90.8,
+"end": 90.88
+},
+{
+"text": "milhões",
+"start": 90.96,
+"end": 91.52
+},
+{
+"text": "de",
+"start": 91.6,
+"end": 91.64
+},
+{
+"text": "pessoas",
+"start": 91.68,
+"end": 92.16
+},
+{
+"text": "de",
+"start": 92.24,
+"end": 92.32
+},
+{
+"text": "uma",
+"start": 92.4,
+"end": 92.48
+},
+{
+"text": "vez,",
+"start": 92.64,
+"end": 93.12
+},
+{
+"text": "em",
+"start": 93.2,
+"end": 93.28
+},
+{
+"text": "empresas",
+"start": 93.4,
+"end": 93.76
+},
+{
+"text": "que",
+"start": 93.84,
+"end": 93.92
+},
+{
+"text": "nunca",
+"start": 94.08,
+"end": 94.32
+},
+{
+"text": "pediram",
+"start": 94.4,
+"end": 94.8
+},
+{
+"text": "para",
+"start": 94.88,
+"end": 95.04
+},
+{
+"text": "testar",
+"start": 95.2,
+"end": 95.52
+},
+{
+"text": "nada.",
+"start": 95.6,
+"end": 96.24
+},
+{
+"text": "E",
+"start": 96.28,
+"end": 96.32
+},
+{
+"text": "o",
+"start": 96.36,
+"end": 96.4
+},
+{
+"text": "que",
+"start": 96.44,
+"end": 96.48
+},
+{
+"text": "o",
+"start": 96.56,
+"end": 96.64
+},
+{
+"text": "teste",
+"start": 96.72,
+"end": 97.04
+},
+{
+"text": "não",
+"start": 97.2,
+"end": 97.36
+},
+{
+"text": "ensina?",
+"start": 97.48,
+"end": 98.08
+},
+{
+"text": "Ele",
+"start": 98.16,
+"end": 98.24
+},
+{
+"text": "não",
+"start": 98.32,
+"end": 98.48
+},
+{
+"text": "diz",
+"start": 98.56,
+"end": 98.8
+},
+{
+"text": "o",
+"start": 98.84,
+"end": 98.88
+},
+{
+"text": "que",
+"start": 98.92,
+"end": 98.96
+},
+{
+"text": "acontece",
+"start": 99.08,
+"end": 99.52
+},
+{
+"text": "com",
+"start": 99.6,
+"end": 99.68
+},
+{
+"text": "uma",
+"start": 99.72,
+"end": 99.76
+},
+{
+"text": "empresa",
+"start": 99.84,
+"end": 100.24
+},
+{
+"text": "que",
+"start": 100.32,
+"end": 100.4
+},
+{
+"text": "não",
+"start": 100.48,
+"end": 100.64
+},
+{
+"text": "queria",
+"start": 100.72,
+"end": 101.04
+},
+{
+"text": "mudar.",
+"start": 101.08,
+"end": 101.68
+},
+{
+"text": "Não",
+"start": 101.76,
+"end": 101.84
+},
+{
+"text": "diz",
+"start": 101.92,
+"end": 102.16
+},
+{
+"text": "como",
+"start": 102.24,
+"end": 102.32
+},
+{
+"text": "fica",
+"start": 102.48,
+"end": 102.72
+},
+{
+"text": "um",
+"start": 102.76,
+"end": 102.8
+},
+{
+"text": "setor",
+"start": 102.88,
+"end": 103.2
+},
+{
+"text": "inteiro,",
+"start": 103.36,
+"end": 103.84
+},
+{
+"text": "ou",
+"start": 103.92,
+"end": 104
+},
+{
+"text": "um",
+"start": 104.04,
+"end": 104.08
+},
+{
+"text": "país",
+"start": 104.16,
+"end": 104.56
+},
+{
+"text": "inteiro,",
+"start": 104.64,
+"end": 105.12
+},
+{
+"text": "mudando",
+"start": 105.16,
+"end": 105.52
+},
+{
+"text": "junto.",
+"start": 105.68,
+"end": 106.24
+},
+{
+"text": "Isso",
+"start": 106.36,
+"end": 106.64
+},
+{
+"text": "o",
+"start": 106.68,
+"end": 106.72
+},
+{
+"text": "Reino",
+"start": 106.8,
+"end": 107.04
+},
+{
+"text": "Unido",
+"start": 107.12,
+"end": 107.44
+},
+{
+"text": "não",
+"start": 107.52,
+"end": 107.68
+},
+{
+"text": "testou.",
+"start": 107.76,
+"end": 108.4
+},
+{
+"text": "Quem",
+"start": 108.453,
+"end": 108.56
+},
+{
+"text": "vai",
+"start": 108.64,
+"end": 108.72
+},
+{
+"text": "descobrir",
+"start": 108.8,
+"end": 109.2
+},
+{
+"text": "isso",
+"start": 109.28,
+"end": 109.52
+},
+{
+"text": "é",
+"start": 109.68,
+"end": 109.76
+},
+{
+"text": "o",
+"start": 109.787,
+"end": 109.813
+},
+{
+"text": "Brasil,",
+"start": 109.84,
+"end": 110.48
+},
+{
+"text": "a",
+"start": 110.52,
+"end": 110.56
+},
+{
+"text": "partir",
+"start": 110.64,
+"end": 110.96
+},
+{
+"text": "de",
+"start": 111.04,
+"end": 111.12
+},
+{
+"text": "dezesseis",
+"start": 111.2,
+"end": 111.84
+},
+{
+"text": "de",
+"start": 111.92,
+"end": 111.96
+},
+{
+"text": "dezembro.",
+"start": 112,
+"end": 112.72
+},
+{
+"text": "Então,",
+"start": 112.84,
+"end": 113.28
+},
+{
+"text": "o",
+"start": 113.32,
+"end": 113.36
+},
+{
+"text": "que",
+"start": 113.44,
+"end": 113.52
+},
+{
+"text": "vale",
+"start": 113.6,
+"end": 113.84
+},
+{
+"text": "observar",
+"start": 114.04,
+"end": 114.4
+},
+{
+"text": "daqui",
+"start": 114.52,
+"end": 114.72
+},
+{
+"text": "para",
+"start": 114.8,
+"end": 114.96
+},
+{
+"text": "frente?",
+"start": 115.04,
+"end": 115.68
+},
+{
+"text": "Primeiro:",
+"start": 115.8,
+"end": 116.32
+},
+{
+"text": "como",
+"start": 116.4,
+"end": 116.48
+},
+{
+"text": "as",
+"start": 116.56,
+"end": 116.64
+},
+{
+"text": "empresas",
+"start": 116.76,
+"end": 117.12
+},
+{
+"text": "vão",
+"start": 117.2,
+"end": 117.36
+},
+{
+"text": "reorganizar",
+"start": 117.44,
+"end": 118.08
+},
+{
+"text": "as",
+"start": 118.16,
+"end": 118.24
+},
+{
+"text": "escalas",
+"start": 118.44,
+"end": 118.8
+},
+{
+"text": "a",
+"start": 118.88,
+"end": 118.96
+},
+{
+"text": "partir",
+"start": 119.08,
+"end": 119.28
+},
+{
+"text": "de",
+"start": 119.36,
+"end": 119.44
+},
+{
+"text": "dezesseis",
+"start": 119.52,
+"end": 120.08
+},
+{
+"text": "de",
+"start": 120.16,
+"end": 120.24
+},
+{
+"text": "dezembro.",
+"start": 120.32,
+"end": 121.04
+},
+{
+"text": "Segundo:",
+"start": 121.12,
+"end": 121.76
+},
+{
+"text": "se",
+"start": 121.8,
+"end": 121.84
+},
+{
+"text": "o",
+"start": 121.88,
+"end": 121.92
+},
+{
+"text": "salário",
+"start": 122,
+"end": 122.32
+},
+{
+"text": "continua",
+"start": 122.4,
+"end": 122.8
+},
+{
+"text": "o",
+"start": 122.88,
+"end": 122.96
+},
+{
+"text": "mesmo,",
+"start": 123.08,
+"end": 123.52
+},
+{
+"text": "como",
+"start": 123.6,
+"end": 123.68
+},
+{
+"text": "a",
+"start": 123.76,
+"end": 123.8
+},
+{
+"text": "emenda",
+"start": 123.84,
+"end": 124.16
+},
+{
+"text": "exige.",
+"start": 124.24,
+"end": 124.88
+},
+{
+"text": "E",
+"start": 124.907,
+"end": 124.933
+},
+{
+"text": "terceiro:",
+"start": 124.96,
+"end": 125.68
+},
+{
+"text": "a",
+"start": 125.733,
+"end": 125.787
+},
+{
+"text": "segunda",
+"start": 125.84,
+"end": 126.16
+},
+{
+"text": "etapa,",
+"start": 126.24,
+"end": 126.8
+},
+{
+"text": "em",
+"start": 126.88,
+"end": 126.96
+},
+{
+"text": "dezembro",
+"start": 127.04,
+"end": 127.52
+},
+{
+"text": "de",
+"start": 127.6,
+"end": 127.64
+},
+{
+"text": "dois",
+"start": 127.68,
+"end": 127.84
+},
+{
+"text": "mil",
+"start": 127.92,
+"end": 128
+},
+{
+"text": "e",
+"start": 128.08,
+"end": 128.12
+},
+{
+"text": "vinte",
+"start": 128.16,
+"end": 128.32
+},
+{
+"text": "e",
+"start": 128.373,
+"end": 128.427
+},
+{
+"text": "sete,",
+"start": 128.48,
+"end": 128.88
+},
+{
+"text": "quando",
+"start": 128.92,
+"end": 129.12
+},
+{
+"text": "o",
+"start": 129.147,
+"end": 129.173
+},
+{
+"text": "limite",
+"start": 129.2,
+"end": 129.6
+},
+{
+"text": "cai",
+"start": 129.68,
+"end": 129.92
+},
+{
+"text": "para",
+"start": 130,
+"end": 130.08
+},
+{
+"text": "quarenta",
+"start": 130.24,
+"end": 130.72
+},
+{
+"text": "horas.",
+"start": 130.8,
+"end": 131.36
+},
+{
+"text": "Cada",
+"start": 131.4,
+"end": 131.6
+},
+{
+"text": "uma",
+"start": 131.68,
+"end": 131.84
+},
+{
+"text": "dessas",
+"start": 131.96,
+"end": 132.16
+},
+{
+"text": "fases",
+"start": 132.24,
+"end": 132.64
+},
+{
+"text": "pode",
+"start": 132.72,
+"end": 132.96
+},
+{
+"text": "virar",
+"start": 133.04,
+"end": 133.28
+},
+{
+"text": "um",
+"start": 133.32,
+"end": 133.36
+},
+{
+"text": "novo",
+"start": 133.44,
+"end": 133.68
+},
+{
+"text": "capítulo",
+"start": 133.76,
+"end": 134.32
+},
+{
+"text": "aqui",
+"start": 134.4,
+"end": 134.72
+},
+{
+"text": "no",
+"start": 134.76,
+"end": 134.8
+},
+{
+"text": "canal.",
+"start": 134.88,
+"end": 135.52
+}
+]
+}

@@ -2,6 +2,10 @@ node_modules/
 .DS_Store
 out/
 *.mp4
+# Spoiler do Brasil: imagens e B-rolls baixados do Drive (pasta "Spoilerdobrasil")
+video/public/spoiler01/src/
+video/public/spoiler02/src/
+video/public/spoiler03/src/
 projeto/curiosidades/*/chk/
 projeto/curiosidades/*/*.mp3
 projeto/curiosidades/*/*.wav

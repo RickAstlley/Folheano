@@ -1,0 +1,326 @@
+{
+"voice": "Fernando Will - Narration & Storytelling (SWnJtSNPFBZm03EETsy1)",
+"model": "eleven_v4",
+"words": [
+{
+"text": "Vamos",
+"start": 0.0,
+"end": 0.24
+},
+{
+"text": "começar",
+"start": 0.32,
+"end": 0.72
+},
+{
+"text": "pelo",
+"start": 0.8,
+"end": 0.96
+},
+{
+"text": "Brasil,",
+"start": 1.04,
+"end": 1.68
+},
+{
+"text": "porque",
+"start": 1.8,
+"end": 2.0
+},
+{
+"text": "aqui",
+"start": 2.08,
+"end": 2.32
+},
+{
+"text": "não",
+"start": 2.64,
+"end": 2.88
+},
+{
+"text": "é",
+"start": 2.96,
+"end": 3.04
+},
+{
+"text": "teoria.",
+"start": 3.12,
+"end": 3.84
+},
+{
+"text": "Em",
+"start": 4.08,
+"end": 4.16
+},
+{
+"text": "dezesseis",
+"start": 4.28,
+"end": 4.72
+},
+{
+"text": "de",
+"start": 4.8,
+"end": 4.84
+},
+{
+"text": "outubro",
+"start": 4.88,
+"end": 5.28
+},
+{
+"text": "de",
+"start": 5.36,
+"end": 5.4
+},
+{
+"text": "dois",
+"start": 5.44,
+"end": 5.6
+},
+{
+"text": "mil",
+"start": 5.68,
+"end": 5.76
+},
+{
+"text": "e",
+"start": 5.8,
+"end": 5.84
+},
+{
+"text": "vinte",
+"start": 5.92,
+"end": 6.0
+},
+{
+"text": "e",
+"start": 6.08,
+"end": 6.16
+},
+{
+"text": "seis,",
+"start": 6.24,
+"end": 6.72
+},
+{
+"text": "o",
+"start": 6.8,
+"end": 6.84
+},
+{
+"text": "Congresso",
+"start": 6.88,
+"end": 7.36
+},
+{
+"text": "promulgou",
+"start": 7.44,
+"end": 7.92
+},
+{
+"text": "a",
+"start": 7.96,
+"end": 8.0
+},
+{
+"text": "Emenda",
+"start": 8.08,
+"end": 8.48
+},
+{
+"text": "Constitucional",
+"start": 8.56,
+"end": 9.36
+},
+{
+"text": "cento",
+"start": 9.6,
+"end": 9.8
+},
+{
+"text": "e",
+"start": 9.84,
+"end": 9.92
+},
+{
+"text": "quarenta",
+"start": 10.027,
+"end": 10.267
+},
+{
+"text": "e",
+"start": 10.293,
+"end": 10.32
+},
+{
+"text": "um.",
+"start": 10.4,
+"end": 10.8
+},
+{
+"text": "Ela",
+"start": 10.84,
+"end": 11.04
+},
+{
+"text": "mexe",
+"start": 11.08,
+"end": 11.36
+},
+{
+"text": "no",
+"start": 11.4,
+"end": 11.44
+},
+{
+"text": "artigo",
+"start": 11.52,
+"end": 11.84
+},
+{
+"text": "sétimo",
+"start": 12.0,
+"end": 12.4
+},
+{
+"text": "da",
+"start": 12.44,
+"end": 12.48
+},
+{
+"text": "Constituição,",
+"start": 12.56,
+"end": 13.52
+},
+{
+"text": "o",
+"start": 13.6,
+"end": 13.64
+},
+{
+"text": "que",
+"start": 13.68,
+"end": 13.76
+},
+{
+"text": "lista",
+"start": 13.84,
+"end": 14.16
+},
+{
+"text": "os",
+"start": 14.2,
+"end": 14.24
+},
+{
+"text": "direitos",
+"start": 14.32,
+"end": 14.8
+},
+{
+"text": "dos",
+"start": 14.88,
+"end": 14.96
+},
+{
+"text": "trabalhadores.",
+"start": 15.0,
+"end": 15.84
+},
+{
+"text": "Por",
+"start": 16.08,
+"end": 16.16
+},
+{
+"text": "ser",
+"start": 16.24,
+"end": 16.4
+},
+{
+"text": "uma",
+"start": 16.48,
+"end": 16.56
+},
+{
+"text": "emenda",
+"start": 16.64,
+"end": 16.96
+},
+{
+"text": "à",
+"start": 17.0,
+"end": 17.04
+},
+{
+"text": "Constituição,",
+"start": 17.12,
+"end": 18.08
+},
+{
+"text": "não",
+"start": 18.16,
+"end": 18.32
+},
+{
+"text": "precisa",
+"start": 18.4,
+"end": 18.88
+},
+{
+"text": "de",
+"start": 18.96,
+"end": 19.04
+},
+{
+"text": "sanção",
+"start": 19.16,
+"end": 19.44
+},
+{
+"text": "do",
+"start": 19.48,
+"end": 19.52
+},
+{
+"text": "presidente:",
+"start": 19.6,
+"end": 20.48
+},
+{
+"text": "foi",
+"start": 20.52,
+"end": 20.64
+},
+{
+"text": "promulgada",
+"start": 20.72,
+"end": 21.36
+},
+{
+"text": "e",
+"start": 21.44,
+"end": 21.52
+},
+{
+"text": "publicada",
+"start": 21.68,
+"end": 22.24
+},
+{
+"text": "no",
+"start": 22.32,
+"end": 22.48
+},
+{
+"text": "mesmo",
+"start": 22.56,
+"end": 22.88
+},
+{
+"text": "dia.",
+"start": 22.96,
+"end": 23.52
+}
+]
+}

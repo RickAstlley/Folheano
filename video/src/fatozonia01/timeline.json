@@ -1,0 +1,2547 @@
+{
+ "fps": 30,
+ "durationInFrames": 3905,
+ "end": 130.14,
+ "segs": [
+  {
+   "from": 0,
+   "to": 5.84,
+   "src": 0,
+   "rate": 0.5993,
+   "title": "O QUE SAI DE\nUMA CANA?",
+   "titleFrom": 0.1,
+   "titleTo": 6.007,
+   "box": [
+    250,
+    360,
+    830,
+    900
+   ]
+  },
+  {
+   "from": 5.84,
+   "to": 12.7,
+   "src": 3.5,
+   "rate": 1.0204,
+   "title": "CANA-DE-AÇÚCAR",
+   "titleFrom": 11.42,
+   "titleTo": 12.7,
+   "box": [
+    146,
+    514,
+    938,
+    954
+   ]
+  },
+  {
+   "from": 12.7,
+   "to": 19.68,
+   "src": 10.5,
+   "rate": 0.9885,
+   "title": "EMBAIXO É\nMAIS DOCE",
+   "titleFrom": 15.04,
+   "titleTo": 19.68,
+   "box": [
+    146,
+    396,
+    924,
+    840
+   ]
+  },
+  {
+   "from": 19.68,
+   "to": 25.8,
+   "src": 17.4,
+   "rate": 0.719,
+   "title": "CANA DE\nCHUPAR",
+   "titleFrom": 22.9,
+   "titleTo": 25.8,
+   "box": [
+    190,
+    456,
+    908,
+    858
+   ]
+  },
+  {
+   "from": 25.8,
+   "to": 30.3,
+   "src": 21.8,
+   "rate": 1.2222,
+   "title": "CANA DE\nUSINA",
+   "titleFrom": 29.155,
+   "titleTo": 30.3,
+   "box": [
+    170,
+    452,
+    904,
+    852
+   ]
+  },
+  {
+   "from": 30.3,
+   "to": 36.24,
+   "src": 27.3,
+   "rate": 1.0438,
+   "title": "GARAPA",
+   "titleFrom": 34.899,
+   "titleTo": 36.24,
+   "box": [
+    182,
+    892,
+    908,
+    1152
+   ]
+  },
+  {
+   "from": 36.24,
+   "to": 42.26,
+   "src": 33.5,
+   "rate": 1.0797,
+   "title": "BAGAÇO",
+   "titleFrom": 37.54,
+   "titleTo": 42.26,
+   "box": [
+    144,
+    804,
+    936,
+    1244
+   ]
+  },
+  {
+   "from": 42.26,
+   "to": 49.22,
+   "src": 40,
+   "rate": 0.9195,
+   "title": "MELADO",
+   "titleFrom": 47.698,
+   "titleTo": 49.22,
+   "box": [
+    176,
+    444,
+    978,
+    868
+   ]
+  },
+  {
+   "from": 49.22,
+   "to": 56.42,
+   "src": 46.4,
+   "rate": 0.9861,
+   "title": "RAPADURA",
+   "titleFrom": 53.94,
+   "titleTo": 56.42,
+   "box": [
+    152,
+    292,
+    924,
+    696
+   ]
+  },
+  {
+   "from": 56.42,
+   "to": 63.979,
+   "src": 53.5,
+   "rate": 0.8599,
+   "title": "AÇÚCAR\nMASCAVO",
+   "titleFrom": 62.235,
+   "titleTo": 63.979,
+   "box": [
+    166,
+    362,
+    922,
+    766
+   ]
+  },
+  {
+   "from": 63.979,
+   "to": 69.6,
+   "src": 60,
+   "rate": 0.9963,
+   "title": "MELAÇO",
+   "titleFrom": 68.396,
+   "titleTo": 69.6,
+   "box": [
+    148,
+    556,
+    922,
+    972
+   ]
+  },
+  {
+   "from": 69.6,
+   "to": 75.04,
+   "src": 65.6,
+   "rate": 1.0662,
+   "title": "RUM",
+   "titleFrom": 71.94,
+   "titleTo": 75.04,
+   "box": [
+    158,
+    716,
+    924,
+    974
+   ]
+  },
+  {
+   "from": 75.04,
+   "to": 78.62,
+   "src": 71.4,
+   "rate": 1.1173,
+   "title": "DEMERARA",
+   "titleFrom": 77.546,
+   "titleTo": 78.62,
+   "box": [
+    162,
+    808,
+    926,
+    1228
+   ]
+  },
+  {
+   "from": 78.62,
+   "to": 84.46,
+   "src": 75.4,
+   "rate": 0.976,
+   "title": "AÇÚCAR\nCRISTAL",
+   "titleFrom": 83.026,
+   "titleTo": 84.46,
+   "box": [
+    206,
+    602,
+    880,
+    848
+   ]
+  },
+  {
+   "from": 84.46,
+   "to": 88.96,
+   "src": 81.1,
+   "rate": 1.3111,
+   "title": "REFINADO",
+   "titleFrom": 87.24,
+   "titleTo": 88.96,
+   "box": [
+    208,
+    602,
+    878,
+    846
+   ]
+  },
+  {
+   "from": 88.96,
+   "to": 93.42,
+   "src": 87,
+   "rate": 1.1883,
+   "title": "AÇÚCAR DE\nCONFEITEIRO",
+   "titleFrom": 92.04,
+   "titleTo": 93.42,
+   "box": [
+    238,
+    572,
+    828,
+    880
+   ]
+  },
+  {
+   "from": 93.42,
+   "to": 97.9,
+   "src": 92.3,
+   "rate": 1.1384,
+   "title": "EM CUBOS",
+   "titleFrom": 96.582,
+   "titleTo": 97.9,
+   "box": [
+    18,
+    574,
+    820,
+    878
+   ]
+  },
+  {
+   "from": 97.9,
+   "to": 103.64,
+   "src": 97.4,
+   "rate": 1.0105,
+   "title": "AÇÚCAR\nCANDE",
+   "titleFrom": 102.057,
+   "titleTo": 103.64,
+   "box": [
+    248,
+    568,
+    828,
+    878
+   ]
+  },
+  {
+   "from": 103.64,
+   "to": 110.72,
+   "src": 103.2,
+   "rate": 0.9181,
+   "title": "CARAMELO",
+   "titleFrom": 108.74,
+   "titleTo": 110.72,
+   "box": [
+    262,
+    576,
+    818,
+    868
+   ]
+  },
+  {
+   "from": 110.72,
+   "to": 115.52,
+   "src": 109.7,
+   "rate": 1.2708,
+   "title": "ALGODÃO-\nDOCE",
+   "titleFrom": 113.946,
+   "titleTo": 115.52,
+   "box": [
+    132,
+    342,
+    944,
+    634
+   ]
+  },
+  {
+   "from": 115.52,
+   "to": 122.94,
+   "src": 115.8,
+   "rate": 0.7547,
+   "title": "ETANOL",
+   "titleFrom": 118.86,
+   "titleTo": 122.94,
+   "box": [
+    140,
+    610,
+    946,
+    826
+   ]
+  },
+  {
+   "from": 122.94,
+   "to": 130.14,
+   "src": 121.4,
+   "rate": 0.8056,
+   "title": "FatoZonia",
+   "titleFrom": 126.96,
+   "titleTo": 130.264,
+   "box": [
+    156,
+    386,
+    924,
+    588
+   ]
+  }
+ ],
+ "words": [
+  {
+   "text": "Uma",
+   "start": 0.1,
+   "end": 0.26,
+   "speaker": "narradora"
+  },
+  {
+   "text": "única",
+   "start": 0.34,
+   "end": 0.62,
+   "speaker": "narradora"
+  },
+  {
+   "text": "planta",
+   "start": 0.76,
+   "end": 1.04,
+   "speaker": "narradora"
+  },
+  {
+   "text": "vira",
+   "start": 1.12,
+   "end": 1.3,
+   "speaker": "narradora"
+  },
+  {
+   "text": "rapadura,",
+   "start": 1.34,
+   "end": 2,
+   "speaker": "narradora"
+  },
+  {
+   "text": "cachaça,",
+   "start": 2.14,
+   "end": 2.72,
+   "speaker": "narradora"
+  },
+  {
+   "text": "algodão-doce",
+   "start": 2.78,
+   "end": 3.62,
+   "speaker": "narradora"
+  },
+  {
+   "text": "e",
+   "start": 3.8,
+   "end": 3.86,
+   "speaker": "narradora"
+  },
+  {
+   "text": "até",
+   "start": 3.92,
+   "end": 4.16,
+   "speaker": "narradora"
+  },
+  {
+   "text": "combustível",
+   "start": 4.2,
+   "end": 4.86,
+   "speaker": "narradora"
+  },
+  {
+   "text": "de",
+   "start": 4.9,
+   "end": 4.98,
+   "speaker": "narradora"
+  },
+  {
+   "text": "carro.",
+   "start": 5.12,
+   "end": 5.5,
+   "speaker": "narradora"
+  },
+  {
+   "text": "Parece",
+   "start": 5.96,
+   "end": 6.26,
+   "speaker": "narradora"
+  },
+  {
+   "text": "bambu,",
+   "start": 6.3,
+   "end": 6.64,
+   "speaker": "narradora"
+  },
+  {
+   "text": "mas",
+   "start": 6.94,
+   "end": 7.08,
+   "speaker": "narradora"
+  },
+  {
+   "text": "é",
+   "start": 7.12,
+   "end": 7.18,
+   "speaker": "narradora"
+  },
+  {
+   "text": "capim.",
+   "start": 7.22,
+   "end": 7.56,
+   "speaker": "narradora"
+  },
+  {
+   "text": "Um",
+   "start": 7.9,
+   "end": 7.98,
+   "speaker": "narradora"
+  },
+  {
+   "text": "capim",
+   "start": 8.02,
+   "end": 8.32,
+   "speaker": "narradora"
+  },
+  {
+   "text": "gigante,",
+   "start": 8.48,
+   "end": 9.14,
+   "speaker": "narradora"
+  },
+  {
+   "text": "com",
+   "start": 9.28,
+   "end": 9.36,
+   "speaker": "narradora"
+  },
+  {
+   "text": "o",
+   "start": 9.4,
+   "end": 9.44,
+   "speaker": "narradora"
+  },
+  {
+   "text": "talo",
+   "start": 9.52,
+   "end": 9.74,
+   "speaker": "narradora"
+  },
+  {
+   "text": "cheio",
+   "start": 9.92,
+   "end": 10.24,
+   "speaker": "narradora"
+  },
+  {
+   "text": "de",
+   "start": 10.28,
+   "end": 10.38,
+   "speaker": "narradora"
+  },
+  {
+   "text": "caldo",
+   "start": 10.42,
+   "end": 10.68,
+   "speaker": "narradora"
+  },
+  {
+   "text": "doce:",
+   "start": 10.72,
+   "end": 11.08,
+   "speaker": "narradora"
+  },
+  {
+   "text": "a",
+   "start": 11.42,
+   "end": 11.46,
+   "speaker": "narradora"
+  },
+  {
+   "text": "cana",
+   "start": 11.62,
+   "end": 11.84,
+   "speaker": "narradora"
+  },
+  {
+   "text": "de",
+   "start": 11.88,
+   "end": 11.92,
+   "speaker": "narradora"
+  },
+  {
+   "text": "açúcar.",
+   "start": 11.96,
+   "end": 12.44,
+   "speaker": "narradora"
+  },
+  {
+   "text": "E",
+   "start": 12.82,
+   "end": 12.86,
+   "speaker": "narradora"
+  },
+  {
+   "text": "quem",
+   "start": 12.96,
+   "end": 13.1,
+   "speaker": "narradora"
+  },
+  {
+   "text": "já",
+   "start": 13.14,
+   "end": 13.24,
+   "speaker": "narradora"
+  },
+  {
+   "text": "chupou",
+   "start": 13.26,
+   "end": 13.56,
+   "speaker": "narradora"
+  },
+  {
+   "text": "cana,",
+   "start": 13.62,
+   "end": 13.82,
+   "speaker": "narradora"
+  },
+  {
+   "text": "sabe:",
+   "start": 13.96,
+   "end": 14.28,
+   "speaker": "narradora"
+  },
+  {
+   "text": "a",
+   "start": 14.5,
+   "end": 14.52,
+   "speaker": "narradora"
+  },
+  {
+   "text": "parte",
+   "start": 14.62,
+   "end": 14.84,
+   "speaker": "narradora"
+  },
+  {
+   "text": "de",
+   "start": 14.88,
+   "end": 14.98,
+   "speaker": "narradora"
+  },
+  {
+   "text": "baixo",
+   "start": 15.04,
+   "end": 15.42,
+   "speaker": "narradora"
+  },
+  {
+   "text": "é",
+   "start": 15.56,
+   "end": 15.6,
+   "speaker": "narradora"
+  },
+  {
+   "text": "a",
+   "start": 15.64,
+   "end": 15.68,
+   "speaker": "narradora"
+  },
+  {
+   "text": "mais",
+   "start": 15.84,
+   "end": 16.1,
+   "speaker": "narradora"
+  },
+  {
+   "text": "doce.",
+   "start": 16.16,
+   "end": 16.5,
+   "speaker": "narradora"
+  },
+  {
+   "text": "Por",
+   "start": 16.82,
+   "end": 16.9,
+   "speaker": "narradora"
+  },
+  {
+   "text": "isso",
+   "start": 16.96,
+   "end": 17.14,
+   "speaker": "narradora"
+  },
+  {
+   "text": "começa",
+   "start": 17.18,
+   "end": 17.48,
+   "speaker": "narradora"
+  },
+  {
+   "text": "pela",
+   "start": 17.54,
+   "end": 17.68,
+   "speaker": "narradora"
+  },
+  {
+   "text": "ponta",
+   "start": 17.8,
+   "end": 18.1,
+   "speaker": "narradora"
+  },
+  {
+   "text": "e",
+   "start": 18.28,
+   "end": 18.32,
+   "speaker": "narradora"
+  },
+  {
+   "text": "deixa",
+   "start": 18.38,
+   "end": 18.56,
+   "speaker": "narradora"
+  },
+  {
+   "text": "o",
+   "start": 18.58,
+   "end": 18.62,
+   "speaker": "narradora"
+  },
+  {
+   "text": "melhor",
+   "start": 18.66,
+   "end": 18.9,
+   "speaker": "narradora"
+  },
+  {
+   "text": "pro",
+   "start": 18.96,
+   "end": 19.06,
+   "speaker": "narradora"
+  },
+  {
+   "text": "final.",
+   "start": 19.1,
+   "end": 19.38,
+   "speaker": "narradora"
+  },
+  {
+   "text": "A",
+   "start": 19.8,
+   "end": 19.84,
+   "speaker": "narradora"
+  },
+  {
+   "text": "de",
+   "start": 19.88,
+   "end": 19.96,
+   "speaker": "narradora"
+  },
+  {
+   "text": "casca",
+   "start": 20,
+   "end": 20.28,
+   "speaker": "narradora"
+  },
+  {
+   "text": "fina,",
+   "start": 20.48,
+   "end": 20.8,
+   "speaker": "narradora"
+  },
+  {
+   "text": "macia",
+   "start": 20.9,
+   "end": 21.46,
+   "speaker": "narradora"
+  },
+  {
+   "text": "e",
+   "start": 21.54,
+   "end": 21.64,
+   "speaker": "narradora"
+  },
+  {
+   "text": "cheia",
+   "start": 21.72,
+   "end": 22,
+   "speaker": "narradora"
+  },
+  {
+   "text": "de",
+   "start": 22.04,
+   "end": 22.12,
+   "speaker": "narradora"
+  },
+  {
+   "text": "caldo",
+   "start": 22.22,
+   "end": 22.58,
+   "speaker": "narradora"
+  },
+  {
+   "text": "é",
+   "start": 22.7,
+   "end": 22.72,
+   "speaker": "narradora"
+  },
+  {
+   "text": "a",
+   "start": 22.76,
+   "end": 22.78,
+   "speaker": "narradora"
+  },
+  {
+   "text": "cana",
+   "start": 22.9,
+   "end": 23.1,
+   "speaker": "narradora"
+  },
+  {
+   "text": "de",
+   "start": 23.16,
+   "end": 23.24,
+   "speaker": "narradora"
+  },
+  {
+   "text": "chupar,",
+   "start": 23.28,
+   "end": 23.72,
+   "speaker": "narradora"
+  },
+  {
+   "text": "a",
+   "start": 23.96,
+   "end": 24,
+   "speaker": "narradora"
+  },
+  {
+   "text": "da",
+   "start": 24.04,
+   "end": 24.12,
+   "speaker": "narradora"
+  },
+  {
+   "text": "feira",
+   "start": 24.26,
+   "end": 24.56,
+   "speaker": "narradora"
+  },
+  {
+   "text": "e",
+   "start": 24.6,
+   "end": 24.64,
+   "speaker": "narradora"
+  },
+  {
+   "text": "da",
+   "start": 24.68,
+   "end": 24.74,
+   "speaker": "narradora"
+  },
+  {
+   "text": "beira",
+   "start": 24.82,
+   "end": 24.98,
+   "speaker": "narradora"
+  },
+  {
+   "text": "de",
+   "start": 25.02,
+   "end": 25.06,
+   "speaker": "narradora"
+  },
+  {
+   "text": "estrada.",
+   "start": 25.08,
+   "end": 25.52,
+   "speaker": "narradora"
+  },
+  {
+   "text": "Já",
+   "start": 25.92,
+   "end": 26.02,
+   "speaker": "narradora"
+  },
+  {
+   "text": "a",
+   "start": 26.04,
+   "end": 26.08,
+   "speaker": "narradora"
+  },
+  {
+   "text": "de",
+   "start": 26.12,
+   "end": 26.22,
+   "speaker": "narradora"
+  },
+  {
+   "text": "casca",
+   "start": 26.26,
+   "end": 26.58,
+   "speaker": "narradora"
+  },
+  {
+   "text": "dura,",
+   "start": 26.64,
+   "end": 26.92,
+   "speaker": "narradora"
+  },
+  {
+   "text": "cheia",
+   "start": 27.12,
+   "end": 27.38,
+   "speaker": "narradora"
+  },
+  {
+   "text": "de",
+   "start": 27.42,
+   "end": 27.48,
+   "speaker": "narradora"
+  },
+  {
+   "text": "fibra",
+   "start": 27.64,
+   "end": 27.92,
+   "speaker": "narradora"
+  },
+  {
+   "text": "e",
+   "start": 27.96,
+   "end": 28,
+   "speaker": "narradora"
+  },
+  {
+   "text": "docíssima,",
+   "start": 28.1,
+   "end": 28.82,
+   "speaker": "narradora"
+  },
+  {
+   "text": "vai",
+   "start": 28.98,
+   "end": 29.1,
+   "speaker": "narradora"
+  },
+  {
+   "text": "direto",
+   "start": 29.16,
+   "end": 29.6,
+   "speaker": "narradora"
+  },
+  {
+   "text": "pra",
+   "start": 29.64,
+   "end": 29.74,
+   "speaker": "narradora"
+  },
+  {
+   "text": "usina.",
+   "start": 29.78,
+   "end": 30.12,
+   "speaker": "narradora"
+  },
+  {
+   "text": "Ela",
+   "start": 30.42,
+   "end": 30.58,
+   "speaker": "narradora"
+  },
+  {
+   "text": "passa",
+   "start": 30.6,
+   "end": 30.78,
+   "speaker": "narradora"
+  },
+  {
+   "text": "espremida",
+   "start": 30.82,
+   "end": 31.32,
+   "speaker": "narradora"
+  },
+  {
+   "text": "entre",
+   "start": 31.34,
+   "end": 31.56,
+   "speaker": "narradora"
+  },
+  {
+   "text": "rolos",
+   "start": 31.62,
+   "end": 31.88,
+   "speaker": "narradora"
+  },
+  {
+   "text": "de",
+   "start": 31.92,
+   "end": 31.98,
+   "speaker": "narradora"
+  },
+  {
+   "text": "ferro",
+   "start": 32.14,
+   "end": 32.439,
+   "speaker": "narradora"
+  },
+  {
+   "text": "e",
+   "start": 32.6,
+   "end": 32.64,
+   "speaker": "narradora"
+  },
+  {
+   "text": "o",
+   "start": 32.68,
+   "end": 32.7,
+   "speaker": "narradora"
+  },
+  {
+   "text": "que",
+   "start": 32.759,
+   "end": 32.8,
+   "speaker": "narradora"
+  },
+  {
+   "text": "escorre",
+   "start": 32.84,
+   "end": 33.26,
+   "speaker": "narradora"
+  },
+  {
+   "text": "você",
+   "start": 33.3,
+   "end": 33.48,
+   "speaker": "narradora"
+  },
+  {
+   "text": "conhece:",
+   "start": 33.52,
+   "end": 33.94,
+   "speaker": "narradora"
+  },
+  {
+   "text": "o",
+   "start": 34.2,
+   "end": 34.24,
+   "speaker": "narradora"
+  },
+  {
+   "text": "caldo",
+   "start": 34.38,
+   "end": 34.64,
+   "speaker": "narradora"
+  },
+  {
+   "text": "de",
+   "start": 34.68,
+   "end": 34.74,
+   "speaker": "narradora"
+  },
+  {
+   "text": "cana,",
+   "start": 34.84,
+   "end": 35.12,
+   "speaker": "narradora"
+  },
+  {
+   "text": "a",
+   "start": 35.42,
+   "end": 35.46,
+   "speaker": "narradora"
+  },
+  {
+   "text": "garapa.",
+   "start": 35.52,
+   "end": 35.96,
+   "speaker": "narradora"
+  },
+  {
+   "text": "A",
+   "start": 36.36,
+   "end": 36.38,
+   "speaker": "narradora"
+  },
+  {
+   "text": "fibra",
+   "start": 36.5,
+   "end": 36.72,
+   "speaker": "narradora"
+  },
+  {
+   "text": "que",
+   "start": 36.74,
+   "end": 36.86,
+   "speaker": "narradora"
+  },
+  {
+   "text": "sobra",
+   "start": 36.94,
+   "end": 37.34,
+   "speaker": "narradora"
+  },
+  {
+   "text": "é",
+   "start": 37.4,
+   "end": 37.44,
+   "speaker": "narradora"
+  },
+  {
+   "text": "o",
+   "start": 37.46,
+   "end": 37.5,
+   "speaker": "narradora"
+  },
+  {
+   "text": "bagaço.",
+   "start": 37.54,
+   "end": 38.08,
+   "speaker": "narradora"
+  },
+  {
+   "text": "E",
+   "start": 38.34,
+   "end": 38.38,
+   "speaker": "narradora"
+  },
+  {
+   "text": "nada",
+   "start": 38.5,
+   "end": 38.72,
+   "speaker": "narradora"
+  },
+  {
+   "text": "se",
+   "start": 38.78,
+   "end": 38.9,
+   "speaker": "narradora"
+  },
+  {
+   "text": "perde.",
+   "start": 38.94,
+   "end": 39.26,
+   "speaker": "narradora"
+  },
+  {
+   "text": "O",
+   "start": 39.46,
+   "end": 39.5,
+   "speaker": "narradora"
+  },
+  {
+   "text": "bagaço",
+   "start": 39.54,
+   "end": 39.94,
+   "speaker": "narradora"
+  },
+  {
+   "text": "vira",
+   "start": 39.96,
+   "end": 40.14,
+   "speaker": "narradora"
+  },
+  {
+   "text": "papel",
+   "start": 40.18,
+   "end": 40.6,
+   "speaker": "narradora"
+  },
+  {
+   "text": "e",
+   "start": 40.72,
+   "end": 40.76,
+   "speaker": "narradora"
+  },
+  {
+   "text": "até",
+   "start": 40.82,
+   "end": 41.08,
+   "speaker": "narradora"
+  },
+  {
+   "text": "energia",
+   "start": 41.12,
+   "end": 41.5,
+   "speaker": "narradora"
+  },
+  {
+   "text": "elétrica.",
+   "start": 41.54,
+   "end": 42.02,
+   "speaker": "narradora"
+  },
+  {
+   "text": "Agora",
+   "start": 42.38,
+   "end": 42.6,
+   "speaker": "narradora"
+  },
+  {
+   "text": "leva",
+   "start": 42.66,
+   "end": 42.82,
+   "speaker": "narradora"
+  },
+  {
+   "text": "o",
+   "start": 42.84,
+   "end": 42.86,
+   "speaker": "narradora"
+  },
+  {
+   "text": "caldo",
+   "start": 42.94,
+   "end": 43.16,
+   "speaker": "narradora"
+  },
+  {
+   "text": "pro",
+   "start": 43.18,
+   "end": 43.28,
+   "speaker": "narradora"
+  },
+  {
+   "text": "tacho.",
+   "start": 43.38,
+   "end": 43.74,
+   "speaker": "narradora"
+  },
+  {
+   "text": "Fogo",
+   "start": 44.02,
+   "end": 44.2,
+   "speaker": "narradora"
+  },
+  {
+   "text": "baixo,",
+   "start": 44.3,
+   "end": 44.7,
+   "speaker": "narradora"
+  },
+  {
+   "text": "mexendo",
+   "start": 44.88,
+   "end": 45.24,
+   "speaker": "narradora"
+  },
+  {
+   "text": "por",
+   "start": 45.32,
+   "end": 45.46,
+   "speaker": "narradora"
+  },
+  {
+   "text": "horas.",
+   "start": 45.54,
+   "end": 45.92,
+   "speaker": "narradora"
+  },
+  {
+   "text": "A",
+   "start": 46.24,
+   "end": 46.32,
+   "speaker": "narradora"
+  },
+  {
+   "text": "água",
+   "start": 46.36,
+   "end": 46.5,
+   "speaker": "narradora"
+  },
+  {
+   "text": "evapora,",
+   "start": 46.54,
+   "end": 47.12,
+   "speaker": "narradora"
+  },
+  {
+   "text": "ele",
+   "start": 47.3,
+   "end": 47.42,
+   "speaker": "narradora"
+  },
+  {
+   "text": "engrossa",
+   "start": 47.44,
+   "end": 48.12,
+   "speaker": "narradora"
+  },
+  {
+   "text": "e",
+   "start": 48.14,
+   "end": 48.18,
+   "speaker": "narradora"
+  },
+  {
+   "text": "vira",
+   "start": 48.24,
+   "end": 48.46,
+   "speaker": "narradora"
+  },
+  {
+   "text": "melado.",
+   "start": 48.5,
+   "end": 49.02,
+   "speaker": "narradora"
+  },
+  {
+   "text": "Mais",
+   "start": 49.34,
+   "end": 49.6,
+   "speaker": "narradora"
+  },
+  {
+   "text": "fogo",
+   "start": 49.68,
+   "end": 50.08,
+   "speaker": "narradora"
+  },
+  {
+   "text": "até",
+   "start": 50.16,
+   "end": 50.46,
+   "speaker": "narradora"
+  },
+  {
+   "text": "ficar",
+   "start": 50.54,
+   "end": 50.8,
+   "speaker": "narradora"
+  },
+  {
+   "text": "avermelhado.",
+   "start": 50.82,
+   "end": 51.46,
+   "speaker": "narradora"
+  },
+  {
+   "text": "Despeja",
+   "start": 51.76,
+   "end": 52.14,
+   "speaker": "narradora"
+  },
+  {
+   "text": "na",
+   "start": 52.16,
+   "end": 52.24,
+   "speaker": "narradora"
+  },
+  {
+   "text": "forma,",
+   "start": 52.38,
+   "end": 52.7,
+   "speaker": "narradora"
+  },
+  {
+   "text": "deixa",
+   "start": 52.92,
+   "end": 53.1,
+   "speaker": "narradora"
+  },
+  {
+   "text": "esfriar.",
+   "start": 53.12,
+   "end": 53.6,
+   "speaker": "narradora"
+  },
+  {
+   "text": "Rapadura,",
+   "start": 53.94,
+   "end": 54.56,
+   "speaker": "narradora"
+  },
+  {
+   "text": "que",
+   "start": 54.76,
+   "end": 54.88,
+   "speaker": "narradora"
+  },
+  {
+   "text": "guarda",
+   "start": 54.92,
+   "end": 55.2,
+   "speaker": "narradora"
+  },
+  {
+   "text": "os",
+   "start": 55.24,
+   "end": 55.3,
+   "speaker": "narradora"
+  },
+  {
+   "text": "minerais",
+   "start": 55.34,
+   "end": 55.72,
+   "speaker": "narradora"
+  },
+  {
+   "text": "da",
+   "start": 55.76,
+   "end": 55.82,
+   "speaker": "narradora"
+  },
+  {
+   "text": "cana.",
+   "start": 55.92,
+   "end": 56.18,
+   "speaker": "narradora"
+  },
+  {
+   "text": "Fervendo",
+   "start": 56.54,
+   "end": 56.9,
+   "speaker": "narradora"
+  },
+  {
+   "text": "ainda",
+   "start": 56.94,
+   "end": 57.2,
+   "speaker": "narradora"
+  },
+  {
+   "text": "mais,",
+   "start": 57.28,
+   "end": 57.6,
+   "speaker": "narradora"
+  },
+  {
+   "text": "ele",
+   "start": 57.7,
+   "end": 57.78,
+   "speaker": "narradora"
+  },
+  {
+   "text": "escurece,",
+   "start": 57.82,
+   "end": 58.5,
+   "speaker": "narradora"
+  },
+  {
+   "text": "brilha",
+   "start": 58.76,
+   "end": 59.22,
+   "speaker": "narradora"
+  },
+  {
+   "text": "e",
+   "start": 59.26,
+   "end": 59.3,
+   "speaker": "narradora"
+  },
+  {
+   "text": "cheira",
+   "start": 59.4,
+   "end": 59.64,
+   "speaker": "narradora"
+  },
+  {
+   "text": "a",
+   "start": 59.66,
+   "end": 59.68,
+   "speaker": "narradora"
+  },
+  {
+   "text": "caramelo.",
+   "start": 59.8,
+   "end": 60.38,
+   "speaker": "narradora"
+  },
+  {
+   "text": "Seca",
+   "start": 60.84,
+   "end": 61.12,
+   "speaker": "narradora"
+  },
+  {
+   "text": "e",
+   "start": 61.16,
+   "end": 61.18,
+   "speaker": "narradora"
+  },
+  {
+   "text": "peneirada,",
+   "start": 61.26,
+   "end": 61.8,
+   "speaker": "narradora"
+  },
+  {
+   "text": "essa",
+   "start": 61.96,
+   "end": 62.14,
+   "speaker": "narradora"
+  },
+  {
+   "text": "massa",
+   "start": 62.22,
+   "end": 62.48,
+   "speaker": "narradora"
+  },
+  {
+   "text": "vira",
+   "start": 62.52,
+   "end": 62.66,
+   "speaker": "narradora"
+  },
+  {
+   "text": "açúcar",
+   "start": 62.72,
+   "end": 63.14,
+   "speaker": "narradora"
+  },
+  {
+   "text": "mascavo.",
+   "start": 63.2,
+   "end": 63.74,
+   "speaker": "narradora"
+  },
+  {
+   "text": "Na",
+   "start": 64.099,
+   "end": 64.18,
+   "speaker": "narradora"
+  },
+  {
+   "text": "usina,",
+   "start": 64.22,
+   "end": 64.62,
+   "speaker": "narradora"
+  },
+  {
+   "text": "a",
+   "start": 64.76,
+   "end": 64.8,
+   "speaker": "narradora"
+  },
+  {
+   "text": "massa",
+   "start": 64.86,
+   "end": 65.06,
+   "speaker": "narradora"
+  },
+  {
+   "text": "de",
+   "start": 65.099,
+   "end": 65.14,
+   "speaker": "narradora"
+  },
+  {
+   "text": "açúcar",
+   "start": 65.18,
+   "end": 65.6,
+   "speaker": "narradora"
+  },
+  {
+   "text": "gira",
+   "start": 65.7,
+   "end": 65.88,
+   "speaker": "narradora"
+  },
+  {
+   "text": "numa",
+   "start": 65.94,
+   "end": 66.08,
+   "speaker": "narradora"
+  },
+  {
+   "text": "centrífuga.",
+   "start": 66.16,
+   "end": 66.8,
+   "speaker": "narradora"
+  },
+  {
+   "text": "O",
+   "start": 67.04,
+   "end": 67.08,
+   "speaker": "narradora"
+  },
+  {
+   "text": "líquido",
+   "start": 67.14,
+   "end": 67.4,
+   "speaker": "narradora"
+  },
+  {
+   "text": "escuro",
+   "start": 67.42,
+   "end": 67.82,
+   "speaker": "narradora"
+  },
+  {
+   "text": "que",
+   "start": 67.86,
+   "end": 67.92,
+   "speaker": "narradora"
+  },
+  {
+   "text": "ela",
+   "start": 67.94,
+   "end": 68.02,
+   "speaker": "narradora"
+  },
+  {
+   "text": "expulsa",
+   "start": 68.04,
+   "end": 68.62,
+   "speaker": "narradora"
+  },
+  {
+   "text": "é",
+   "start": 68.68,
+   "end": 68.72,
+   "speaker": "narradora"
+  },
+  {
+   "text": "o",
+   "start": 68.74,
+   "end": 68.78,
+   "speaker": "narradora"
+  },
+  {
+   "text": "melaço.",
+   "start": 68.84,
+   "end": 69.36,
+   "speaker": "narradora"
+  },
+  {
+   "text": "Fermenta",
+   "start": 69.72,
+   "end": 70.16,
+   "speaker": "narradora"
+  },
+  {
+   "text": "e",
+   "start": 70.2,
+   "end": 70.22,
+   "speaker": "narradora"
+  },
+  {
+   "text": "destila",
+   "start": 70.28,
+   "end": 70.7,
+   "speaker": "narradora"
+  },
+  {
+   "text": "esse",
+   "start": 70.74,
+   "end": 70.9,
+   "speaker": "narradora"
+  },
+  {
+   "text": "melaço",
+   "start": 70.92,
+   "end": 71.42,
+   "speaker": "narradora"
+  },
+  {
+   "text": "e",
+   "start": 71.5,
+   "end": 71.54,
+   "speaker": "narradora"
+  },
+  {
+   "text": "sai",
+   "start": 71.64,
+   "end": 71.78,
+   "speaker": "narradora"
+  },
+  {
+   "text": "o",
+   "start": 71.82,
+   "end": 71.86,
+   "speaker": "narradora"
+  },
+  {
+   "text": "rum,",
+   "start": 71.94,
+   "end": 72.12,
+   "speaker": "narradora"
+  },
+  {
+   "text": "primo",
+   "start": 72.42,
+   "end": 72.66,
+   "speaker": "narradora"
+  },
+  {
+   "text": "da",
+   "start": 72.7,
+   "end": 72.76,
+   "speaker": "narradora"
+  },
+  {
+   "text": "nossa",
+   "start": 72.82,
+   "end": 73,
+   "speaker": "narradora"
+  },
+  {
+   "text": "cachaça,",
+   "start": 73.06,
+   "end": 73.54,
+   "speaker": "narradora"
+  },
+  {
+   "text": "que",
+   "start": 73.64,
+   "end": 73.68,
+   "speaker": "narradora"
+  },
+  {
+   "text": "é",
+   "start": 73.72,
+   "end": 73.78,
+   "speaker": "narradora"
+  },
+  {
+   "text": "feita",
+   "start": 73.82,
+   "end": 74.02,
+   "speaker": "narradora"
+  },
+  {
+   "text": "do",
+   "start": 74.04,
+   "end": 74.1,
+   "speaker": "narradora"
+  },
+  {
+   "text": "caldo",
+   "start": 74.16,
+   "end": 74.4,
+   "speaker": "narradora"
+  },
+  {
+   "text": "fresco.",
+   "start": 74.46,
+   "end": 74.84,
+   "speaker": "narradora"
+  },
+  {
+   "text": "Os",
+   "start": 75.16,
+   "end": 75.26,
+   "speaker": "narradora"
+  },
+  {
+   "text": "grãos",
+   "start": 75.3,
+   "end": 75.5,
+   "speaker": "narradora"
+  },
+  {
+   "text": "dourados",
+   "start": 75.54,
+   "end": 76.02,
+   "speaker": "narradora"
+  },
+  {
+   "text": "que",
+   "start": 76.06,
+   "end": 76.16,
+   "speaker": "narradora"
+  },
+  {
+   "text": "ficam",
+   "start": 76.22,
+   "end": 76.4,
+   "speaker": "narradora"
+  },
+  {
+   "text": "na",
+   "start": 76.42,
+   "end": 76.48,
+   "speaker": "narradora"
+  },
+  {
+   "text": "centrífuga",
+   "start": 76.54,
+   "end": 77.12,
+   "speaker": "narradora"
+  },
+  {
+   "text": "são",
+   "start": 77.24,
+   "end": 77.4,
+   "speaker": "narradora"
+  },
+  {
+   "text": "o",
+   "start": 77.4,
+   "end": 77.42,
+   "speaker": "narradora"
+  },
+  {
+   "text": "açúcar",
+   "start": 77.46,
+   "end": 77.86,
+   "speaker": "narradora"
+  },
+  {
+   "text": "demerara.",
+   "start": 77.94,
+   "end": 78.46,
+   "speaker": "narradora"
+  },
+  {
+   "text": "Clareia,",
+   "start": 78.74,
+   "end": 79.22,
+   "speaker": "narradora"
+  },
+  {
+   "text": "purifica,",
+   "start": 79.4,
+   "end": 80.04,
+   "speaker": "narradora"
+  },
+  {
+   "text": "lava",
+   "start": 80.28,
+   "end": 80.52,
+   "speaker": "narradora"
+  },
+  {
+   "text": "as",
+   "start": 80.54,
+   "end": 80.62,
+   "speaker": "narradora"
+  },
+  {
+   "text": "impurezas",
+   "start": 80.66,
+   "end": 81.28,
+   "speaker": "narradora"
+  },
+  {
+   "text": "e",
+   "start": 81.38,
+   "end": 81.4,
+   "speaker": "narradora"
+  },
+  {
+   "text": "ele",
+   "start": 81.44,
+   "end": 81.56,
+   "speaker": "narradora"
+  },
+  {
+   "text": "fica",
+   "start": 81.6,
+   "end": 81.8,
+   "speaker": "narradora"
+  },
+  {
+   "text": "branquinho",
+   "start": 81.86,
+   "end": 82.36,
+   "speaker": "narradora"
+  },
+  {
+   "text": "e",
+   "start": 82.38,
+   "end": 82.42,
+   "speaker": "narradora"
+  },
+  {
+   "text": "brilhante:",
+   "start": 82.48,
+   "end": 82.96,
+   "speaker": "narradora"
+  },
+  {
+   "text": "açúcar",
+   "start": 83.28,
+   "end": 83.72,
+   "speaker": "narradora"
+  },
+  {
+   "text": "cristal.",
+   "start": 83.78,
+   "end": 84.24,
+   "speaker": "narradora"
+  },
+  {
+   "text": "Com",
+   "start": 84.58,
+   "end": 84.66,
+   "speaker": "narradora"
+  },
+  {
+   "text": "cristais",
+   "start": 84.7,
+   "end": 85.12,
+   "speaker": "narradora"
+  },
+  {
+   "text": "bem",
+   "start": 85.24,
+   "end": 85.38,
+   "speaker": "narradora"
+  },
+  {
+   "text": "fininhos",
+   "start": 85.5,
+   "end": 85.92,
+   "speaker": "narradora"
+  },
+  {
+   "text": "e",
+   "start": 85.94,
+   "end": 85.96,
+   "speaker": "narradora"
+  },
+  {
+   "text": "macios,",
+   "start": 86.02,
+   "end": 86.58,
+   "speaker": "narradora"
+  },
+  {
+   "text": "é",
+   "start": 86.7,
+   "end": 86.72,
+   "speaker": "narradora"
+  },
+  {
+   "text": "o",
+   "start": 86.74,
+   "end": 86.78,
+   "speaker": "narradora"
+  },
+  {
+   "text": "açúcar",
+   "start": 86.82,
+   "end": 87.18,
+   "speaker": "narradora"
+  },
+  {
+   "text": "refinado,",
+   "start": 87.24,
+   "end": 87.84,
+   "speaker": "narradora"
+  },
+  {
+   "text": "o",
+   "start": 88,
+   "end": 88.04,
+   "speaker": "narradora"
+  },
+  {
+   "text": "do",
+   "start": 88.06,
+   "end": 88.12,
+   "speaker": "narradora"
+  },
+  {
+   "text": "cafezinho.",
+   "start": 88.18,
+   "end": 88.72,
+   "speaker": "narradora"
+  },
+  {
+   "text": "Moendo",
+   "start": 89.08,
+   "end": 89.36,
+   "speaker": "narradora"
+  },
+  {
+   "text": "até",
+   "start": 89.42,
+   "end": 89.7,
+   "speaker": "narradora"
+  },
+  {
+   "text": "virar",
+   "start": 89.74,
+   "end": 89.98,
+   "speaker": "narradora"
+  },
+  {
+   "text": "pó,",
+   "start": 90.12,
+   "end": 90.28,
+   "speaker": "narradora"
+  },
+  {
+   "text": "ele",
+   "start": 90.5,
+   "end": 90.64,
+   "speaker": "narradora"
+  },
+  {
+   "text": "derrete",
+   "start": 90.72,
+   "end": 91.24,
+   "speaker": "narradora"
+  },
+  {
+   "text": "na",
+   "start": 91.28,
+   "end": 91.34,
+   "speaker": "narradora"
+  },
+  {
+   "text": "boca:",
+   "start": 91.44,
+   "end": 91.74,
+   "speaker": "narradora"
+  },
+  {
+   "text": "açúcar",
+   "start": 92.04,
+   "end": 92.48,
+   "speaker": "narradora"
+  },
+  {
+   "text": "de",
+   "start": 92.52,
+   "end": 92.6,
+   "speaker": "narradora"
+  },
+  {
+   "text": "confeiteiro.",
+   "start": 92.64,
+   "end": 93.24,
+   "speaker": "narradora"
+  },
+  {
+   "text": "Prensa",
+   "start": 93.54,
+   "end": 93.78,
+   "speaker": "narradora"
+  },
+  {
+   "text": "o",
+   "start": 93.8,
+   "end": 93.84,
+   "speaker": "narradora"
+  },
+  {
+   "text": "açúcar",
+   "start": 93.88,
+   "end": 94.24,
+   "speaker": "narradora"
+  },
+  {
+   "text": "úmido",
+   "start": 94.3,
+   "end": 94.52,
+   "speaker": "narradora"
+  },
+  {
+   "text": "em",
+   "start": 94.52,
+   "end": 94.6,
+   "speaker": "narradora"
+  },
+  {
+   "text": "quadradinhos,",
+   "start": 94.62,
+   "end": 95.36,
+   "speaker": "narradora"
+  },
+  {
+   "text": "seca",
+   "start": 95.66,
+   "end": 96,
+   "speaker": "narradora"
+  },
+  {
+   "text": "e",
+   "start": 96.2,
+   "end": 96.24,
+   "speaker": "narradora"
+  },
+  {
+   "text": "nascem",
+   "start": 96.3,
+   "end": 96.62,
+   "speaker": "narradora"
+  },
+  {
+   "text": "os",
+   "start": 96.64,
+   "end": 96.78,
+   "speaker": "narradora"
+  },
+  {
+   "text": "cubos",
+   "start": 96.88,
+   "end": 97.16,
+   "speaker": "narradora"
+  },
+  {
+   "text": "de",
+   "start": 97.18,
+   "end": 97.22,
+   "speaker": "narradora"
+  },
+  {
+   "text": "açúcar.",
+   "start": 97.28,
+   "end": 97.72,
+   "speaker": "narradora"
+  },
+  {
+   "text": "Dissolve",
+   "start": 98.02,
+   "end": 98.4,
+   "speaker": "narradora"
+  },
+  {
+   "text": "na",
+   "start": 98.44,
+   "end": 98.56,
+   "speaker": "narradora"
+  },
+  {
+   "text": "água",
+   "start": 98.66,
+   "end": 98.86,
+   "speaker": "narradora"
+  },
+  {
+   "text": "e",
+   "start": 98.9,
+   "end": 98.94,
+   "speaker": "narradora"
+  },
+  {
+   "text": "deixa",
+   "start": 98.98,
+   "end": 99.18,
+   "speaker": "narradora"
+  },
+  {
+   "text": "cristalizar",
+   "start": 99.24,
+   "end": 99.82,
+   "speaker": "narradora"
+  },
+  {
+   "text": "devagar.",
+   "start": 99.88,
+   "end": 100.4,
+   "speaker": "narradora"
+  },
+  {
+   "text": "Saem",
+   "start": 100.74,
+   "end": 101,
+   "speaker": "narradora"
+  },
+  {
+   "text": "pedras",
+   "start": 101.04,
+   "end": 101.38,
+   "speaker": "narradora"
+  },
+  {
+   "text": "transparentes:",
+   "start": 101.44,
+   "end": 102.26,
+   "speaker": "narradora"
+  },
+  {
+   "text": "o",
+   "start": 102.46,
+   "end": 102.5,
+   "speaker": "narradora"
+  },
+  {
+   "text": "açúcar",
+   "start": 102.54,
+   "end": 102.94,
+   "speaker": "narradora"
+  },
+  {
+   "text": "cande.",
+   "start": 103.08,
+   "end": 103.44,
+   "speaker": "narradora"
+  },
+  {
+   "text": "Açúcar",
+   "start": 103.76,
+   "end": 104.14,
+   "speaker": "narradora"
+  },
+  {
+   "text": "na",
+   "start": 104.18,
+   "end": 104.24,
+   "speaker": "narradora"
+  },
+  {
+   "text": "panela,",
+   "start": 104.32,
+   "end": 104.7,
+   "speaker": "narradora"
+  },
+  {
+   "text": "sem",
+   "start": 104.92,
+   "end": 105.08,
+   "speaker": "narradora"
+  },
+  {
+   "text": "água.",
+   "start": 105.2,
+   "end": 105.42,
+   "speaker": "narradora"
+  },
+  {
+   "text": "Ele",
+   "start": 105.68,
+   "end": 105.8,
+   "speaker": "narradora"
+  },
+  {
+   "text": "derrete,",
+   "start": 105.86,
+   "end": 106.42,
+   "speaker": "narradora"
+  },
+  {
+   "text": "doura",
+   "start": 106.66,
+   "end": 107,
+   "speaker": "narradora"
+  },
+  {
+   "text": "e",
+   "start": 107.1,
+   "end": 107.14,
+   "speaker": "narradora"
+  },
+  {
+   "text": "solta",
+   "start": 107.24,
+   "end": 107.48,
+   "speaker": "narradora"
+  },
+  {
+   "text": "aquele",
+   "start": 107.52,
+   "end": 107.92,
+   "speaker": "narradora"
+  },
+  {
+   "text": "cheirinho.",
+   "start": 107.96,
+   "end": 108.42,
+   "speaker": "narradora"
+  },
+  {
+   "text": "Caramelo,",
+   "start": 108.74,
+   "end": 109.34,
+   "speaker": "narradora"
+  },
+  {
+   "text": "a",
+   "start": 109.58,
+   "end": 109.62,
+   "speaker": "narradora"
+  },
+  {
+   "text": "calda",
+   "start": 109.76,
+   "end": 110.02,
+   "speaker": "narradora"
+  },
+  {
+   "text": "do",
+   "start": 110.06,
+   "end": 110.12,
+   "speaker": "narradora"
+  },
+  {
+   "text": "pudim.",
+   "start": 110.18,
+   "end": 110.5,
+   "speaker": "narradora"
+  },
+  {
+   "text": "Derrete,",
+   "start": 110.84,
+   "end": 111.36,
+   "speaker": "narradora"
+  },
+  {
+   "text": "joga",
+   "start": 111.62,
+   "end": 111.84,
+   "speaker": "narradora"
+  },
+  {
+   "text": "na",
+   "start": 111.88,
+   "end": 111.94,
+   "speaker": "narradora"
+  },
+  {
+   "text": "máquina",
+   "start": 112,
+   "end": 112.32,
+   "speaker": "narradora"
+  },
+  {
+   "text": "que",
+   "start": 112.34,
+   "end": 112.46,
+   "speaker": "narradora"
+  },
+  {
+   "text": "gira",
+   "start": 112.52,
+   "end": 112.78,
+   "speaker": "narradora"
+  },
+  {
+   "text": "e",
+   "start": 112.92,
+   "end": 112.94,
+   "speaker": "narradora"
+  },
+  {
+   "text": "os",
+   "start": 112.98,
+   "end": 113.1,
+   "speaker": "narradora"
+  },
+  {
+   "text": "fiozinhos",
+   "start": 113.12,
+   "end": 113.58,
+   "speaker": "narradora"
+  },
+  {
+   "text": "viram",
+   "start": 113.62,
+   "end": 113.84,
+   "speaker": "narradora"
+  },
+  {
+   "text": "nuvem:",
+   "start": 113.9,
+   "end": 114.26,
+   "speaker": "narradora"
+  },
+  {
+   "text": "algodão-doce.",
+   "start": 114.5,
+   "end": 115.36,
+   "speaker": "narradora"
+  },
+  {
+   "text": "E",
+   "start": 115.64,
+   "end": 115.68,
+   "speaker": "narradora"
+  },
+  {
+   "text": "o",
+   "start": 115.7,
+   "end": 115.76,
+   "speaker": "narradora"
+  },
+  {
+   "text": "caldo",
+   "start": 115.8,
+   "end": 116.02,
+   "speaker": "narradora"
+  },
+  {
+   "text": "fermentado",
+   "start": 116.1,
+   "end": 116.68,
+   "speaker": "narradora"
+  },
+  {
+   "text": "vira",
+   "start": 116.72,
+   "end": 116.92,
+   "speaker": "narradora"
+  },
+  {
+   "text": "álcool,",
+   "start": 117,
+   "end": 117.32,
+   "speaker": "narradora"
+  },
+  {
+   "text": "que",
+   "start": 117.44,
+   "end": 117.52,
+   "speaker": "narradora"
+  },
+  {
+   "text": "vai",
+   "start": 117.54,
+   "end": 117.66,
+   "speaker": "narradora"
+  },
+  {
+   "text": "pro",
+   "start": 117.68,
+   "end": 117.78,
+   "speaker": "narradora"
+  },
+  {
+   "text": "tanque",
+   "start": 117.86,
+   "end": 118.06,
+   "speaker": "narradora"
+  },
+  {
+   "text": "do",
+   "start": 118.08,
+   "end": 118.14,
+   "speaker": "narradora"
+  },
+  {
+   "text": "carro,",
+   "start": 118.24,
+   "end": 118.52,
+   "speaker": "narradora"
+  },
+  {
+   "text": "o",
+   "start": 118.78,
+   "end": 118.82,
+   "speaker": "narradora"
+  },
+  {
+   "text": "etanol",
+   "start": 118.86,
+   "end": 119.24,
+   "speaker": "narradora"
+  },
+  {
+   "text": "do",
+   "start": 119.28,
+   "end": 119.32,
+   "speaker": "narradora"
+  },
+  {
+   "text": "posto.",
+   "start": 119.44,
+   "end": 119.8,
+   "speaker": "narradora"
+  },
+  {
+   "text": "O",
+   "start": 120.08,
+   "end": 120.14,
+   "speaker": "narradora"
+  },
+  {
+   "text": "Brasil",
+   "start": 120.18,
+   "end": 120.62,
+   "speaker": "narradora"
+  },
+  {
+   "text": "é",
+   "start": 120.7,
+   "end": 120.74,
+   "speaker": "narradora"
+  },
+  {
+   "text": "o",
+   "start": 120.76,
+   "end": 120.8,
+   "speaker": "narradora"
+  },
+  {
+   "text": "maior",
+   "start": 120.86,
+   "end": 121.24,
+   "speaker": "narradora"
+  },
+  {
+   "text": "produtor",
+   "start": 121.32,
+   "end": 121.72,
+   "speaker": "narradora"
+  },
+  {
+   "text": "de",
+   "start": 121.76,
+   "end": 121.84,
+   "speaker": "narradora"
+  },
+  {
+   "text": "cana",
+   "start": 121.94,
+   "end": 122.14,
+   "speaker": "narradora"
+  },
+  {
+   "text": "do",
+   "start": 122.22,
+   "end": 122.3,
+   "speaker": "narradora"
+  },
+  {
+   "text": "mundo.",
+   "start": 122.44,
+   "end": 122.8,
+   "speaker": "narradora"
+  },
+  {
+   "text": "Uma",
+   "start": 123.06,
+   "end": 123.18,
+   "speaker": "narradora"
+  },
+  {
+   "text": "cana",
+   "start": 123.26,
+   "end": 123.42,
+   "speaker": "narradora"
+  },
+  {
+   "text": "simples,",
+   "start": 123.56,
+   "end": 124,
+   "speaker": "narradora"
+  },
+  {
+   "text": "do",
+   "start": 124.18,
+   "end": 124.24,
+   "speaker": "narradora"
+  },
+  {
+   "text": "campo",
+   "start": 124.36,
+   "end": 124.7,
+   "speaker": "narradora"
+  },
+  {
+   "text": "até",
+   "start": 124.88,
+   "end": 125.06,
+   "speaker": "narradora"
+  },
+  {
+   "text": "a",
+   "start": 125.1,
+   "end": 125.14,
+   "speaker": "narradora"
+  },
+  {
+   "text": "mesa",
+   "start": 125.22,
+   "end": 125.5,
+   "speaker": "narradora"
+  },
+  {
+   "text": "e",
+   "start": 125.84,
+   "end": 125.88,
+   "speaker": "narradora"
+  },
+  {
+   "text": "até",
+   "start": 125.94,
+   "end": 126.1,
+   "speaker": "narradora"
+  },
+  {
+   "text": "o",
+   "start": 126.12,
+   "end": 126.16,
+   "speaker": "narradora"
+  },
+  {
+   "text": "tanque.",
+   "start": 126.24,
+   "end": 126.56,
+   "speaker": "narradora"
+  },
+  {
+   "text": "Segue",
+   "start": 126.96,
+   "end": 127.12,
+   "speaker": "narradora"
+  },
+  {
+   "text": "o",
+   "start": 127.14,
+   "end": 127.18,
+   "speaker": "narradora"
+  },
+  {
+   "text": "FatoZonia",
+   "start": 127.24,
+   "end": 127.76,
+   "speaker": "narradora"
+  },
+  {
+   "text": "pra",
+   "start": 127.82,
+   "end": 127.96,
+   "speaker": "narradora"
+  },
+  {
+   "text": "mais",
+   "start": 128.02,
+   "end": 128.199,
+   "speaker": "narradora"
+  },
+  {
+   "text": "curiosidades.",
+   "start": 128.24,
+   "end": 128.94,
+   "speaker": "narradora"
+  }
+ ]
+}
