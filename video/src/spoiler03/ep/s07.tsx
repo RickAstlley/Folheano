@@ -228,6 +228,7 @@ export const G08: SlideCfg = {
   overlay: () => (
     <div style={{position: 'absolute', left: 150, top: 96, fontFamily: COND, fontWeight: 700, fontSize: 34, letterSpacing: 6, color: ACC}}>O PLACAR EUROPEU</div>
   ),
+  src: 'Fontes: Comissão Europeia (2024–2026) · ECIPE/Ipsos (jul/2025)',
 };
 
 export const G09: SlideCfg = {

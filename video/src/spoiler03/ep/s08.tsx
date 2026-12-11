@@ -63,6 +63,7 @@ export const H02: SlideCfg = {
       ],
     },
   ],
+  src: 'Fontes: Congresso Nacional · Comissão Europeia (2024–2026) · ECIPE/Ipsos (jul/2025) · StatCounter (buscas, Europa)',
 };
 
 export const H03: SlideCfg = {

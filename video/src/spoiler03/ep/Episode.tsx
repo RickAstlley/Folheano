@@ -109,7 +109,7 @@ const FX_EXTRA: Fx[] = [
   ['impacto', A('G01', 'A lei mordeu'), 0.45],
   ['tecla', A('H07', 'O que mudou'), 0.25],
   ['impacto', SC.I04.start + 0.3, 0.35],
-  ['whoosh', SC.J01.start + 0.1, 0.35],
+  ['whoosh', SC.J01.start + 0.1, 0.18],
   ['ding', SC.J01.start + 0.8, 0.3],
   ['impacto', SC.J01.end - 2.4, 0.45],
   ['seco', END - 0.05, 0.5],
