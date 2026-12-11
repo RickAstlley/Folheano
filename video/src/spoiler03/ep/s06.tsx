@@ -200,7 +200,7 @@ const F07cols: [Col, Col] = [
     ['A Europa tem', <>{Y('7')} GATEKEEPERS</>],
     ['serviços', <>{Y('23')} SERVIÇOS</>],
     ['processos', <>{Y('7')} PROCESSOS</>],
-    ['encerrados', <>{Y('2')} ENCERRADOS COM MULTA</>],
+    ['encerrados', <>{Y('2')} COM MULTA ATÉ ABR/2026</>],
   ], 'UNIÃO EUROPEIA · PLACAR'),
   BR('O Brasil tem', [
     ['O Brasil tem', <>{Y('1')} PROJETO APROVADO NA CÂMARA</>],
