@@ -159,7 +159,7 @@ export const F04: SlideCfg = {
 
 const F05cols: [Col, Col] = [
   UE('O DMA já', [
-    ['O DMA já', <>{Y('EM VIGOR')} DESDE 2024</>],
+    ['O DMA já', <>{Y('EM VIGOR')} DESDE 07/03/2024</>],
     ['A Europa já multou', <>{Y('JÁ MULTOU')} (2025 E 2026)</>],
     ['A Europa já tem', <>{Y('REVISÃO OFICIAL')} (ABR/2026)</>],
   ]),

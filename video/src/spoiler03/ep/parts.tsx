@@ -484,15 +484,15 @@ export const slideSfx = (c: SlideCfg, shotFrom: number): [string, number, number
     if (b.kind === 'tags' || b.kind === 'list') {
       b.items.forEach((it) => {
         fx.push(['tick', A(it.at) + 0.15, b.items.length > 8 ? 0.13 : 0.2]);
-        if (it.strike !== undefined) fx.push(['risco', A(it.strike), 0.32]);
+        if (it.strike !== undefined) fx.push(['risco', A(it.strike) + 0.1, 0.22]);
       });
     } else if (b.kind === 'steps') b.items.forEach((it) => fx.push(['tick', A(it.at) + 0.15, 0.24]));
     else if (b.kind === 'stats')
       b.items.forEach((it) => {
         fx.push(['swish', A(it.at), 0.18]);
-        if (it.v !== undefined) for (let i = 0; i < 7; i++) fx.push(['pulso', A(it.at) + 0.12 + i * 0.13, 0.12]);
+        if (it.v !== undefined) for (let i = 0; i < 3; i++) fx.push(['pulso', A(it.at) + 0.1 + i * 0.22, 0.1]);
       });
-    else if (b.kind === 'waffle') for (let i = 0; i < 8; i++) fx.push(['pulso', A(b.at) + 0.2 + i * 0.14, 0.12]);
+    else if (b.kind === 'waffle') for (let i = 0; i < 4; i++) fx.push(['pulso', A(b.at) + 0.2 + i * 0.22, 0.1]);
     else if (b.kind === 'bars') b.items.forEach((it) => fx.push(['swish', A(it.at), 0.22]));
     else if (b.kind === 'ruler') b.items.forEach((it) => fx.push(['tick', A(it.at) + 0.15, 0.24]));
     else if (b.kind === 'box') fx.push(['swish', A(b.at), 0.16]);
