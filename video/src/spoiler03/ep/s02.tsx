@@ -88,7 +88,7 @@ export const B03: SlideCfg = {
       ],
     },
   ],
-  src: PL_SRC + ' · explicações em linguagem simples',
+  src: PL_SRC,
 };
 
 export const B04: SlideCfg = {
@@ -287,12 +287,12 @@ export const B11: SlideCfg = {
     {
       kind: 'steps',
       pos: {x: 110, y: 220, w: 1700},
-      ts: 34,
+      ts: 44,
       items: [
         {at: 'E depois do Senado', t: 'SENADO', c: GREEN},
         {at: 'sancionado', t: 'SANÇÃO', c: GREEN},
         {at: 'montar', t: 'NOVA ÁREA NO CADE'},
-        {at: 'abrir os processos', t: 'PROCESSO DE DESIGNAÇÃO'},
+        {at: 'abrir os processos', t: 'DESIGNAÇÃO'},
         {at: 'Cada empresa', t: 'OBRIGAÇÕES', c: ACC},
       ],
     },

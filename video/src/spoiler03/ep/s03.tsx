@@ -188,7 +188,7 @@ export const C05: SlideCfg = {
   id: 'C05',
   bg: {tint: '#152943'},
   k: ['E o Brasil já', 'O BRASIL JÁ TEVE UMA PRÉVIA', GREEN],
-  t: [['Cade fechou', <>CADE × APPLE · ACORDO DE <span style={{color: ACC}}>23/12/2025</span></>, 70]],
+  t: [[['E o Brasil já', 0.5], <>CADE × APPLE · ACORDO DE <span style={{color: ACC}}>23/12/2025</span></>, 70]],
   blocks: [
     {
       kind: 'list',
