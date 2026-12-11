@@ -36,10 +36,11 @@ export const D02: SlideCfg = {
   id: 'D02',
   bg: {tint: '#152943'},
   k: ['Em seis de setembro', '06/09/2023 · OS PRIMEIROS GATEKEEPERS', BLUE],
+  t: [[['Em seis de setembro', 0.6], 'A COMISSÃO DESIGNOU 6', 72]],
   blocks: [
     {
       kind: 'tags',
-      pos: {x: 150, y: 190},
+      pos: {x: 150, y: 260},
       cols: 3,
       ts: 50,
       ss: 26,
@@ -55,7 +56,7 @@ export const D02: SlideCfg = {
     },
     {
       kind: 'tags',
-      pos: {x: 150, y: 520},
+      pos: {x: 150, y: 600},
       cols: 3,
       ts: 44,
       ss: 26,

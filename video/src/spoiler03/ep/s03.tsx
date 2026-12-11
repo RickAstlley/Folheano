@@ -272,7 +272,7 @@ export const C07: SlideCfg = {
       lines: [
         {at: 'Ele vê', t: 'VÊ UMA TELA.', size: 80},
         {at: 'Ele acha', t: 'ACHA QUE É ESCOLHA.', size: 80},
-        {at: 'Mas a tela', t: <span style={{color: RED_SOFT}}>A TELA FOI DESENHADA POR QUEM TEM INTERESSE.</span>, size: 58},
+        {at: 'Mas a tela', t: <span style={{color: RED_SOFT}}>A TELA FOI DESENHADA<br />POR QUEM TEM INTERESSE.</span>, size: 58},
       ],
       out: ['Tela de escolha neutra', -0.2],
     },
