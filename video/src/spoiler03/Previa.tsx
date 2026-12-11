@@ -270,11 +270,11 @@ const SEAT_C = {sim: GREEN, abs: PAPER, nao: '#4F6365'};
 
 export const Votacao: React.FC<{at: number; rel: number}> = ({at, rel}) => {
   const t = useT();
-  const k = interpolate(t, [at + 0.25, at + 1.9], [0, 1], {...cl, easing: (x) => 1 - Math.pow(1 - x, 2)});
+  const k = interpolate(t, [at + 0.1, at + 1.2], [0, 1], {...cl, easing: (x) => 1 - Math.pow(1 - x, 2)});
   const sim = Math.round(311 * k);
   const nao = Math.round(160 * k);
   const n = Math.floor(k * SEATS.length);
-  const done = usePop(at + 1.95, 10);
+  const done = usePop(at + 1.25, 10);
   const cx = 690;
   const cy = 700;
   return (
@@ -292,7 +292,6 @@ export const Votacao: React.FC<{at: number; rel: number}> = ({at, rel}) => {
         <div style={{fontFamily: HEAD, fontSize: 210, lineHeight: 1, color: GREEN, transform: `scale(${1 + 0.06 * Math.sin(Math.PI * done)})`, transformOrigin: 'left center', textShadow: '0 14px 40px rgba(0,0,0,0.6)'}}>{sim}</div>
         <div style={{fontFamily: COND, fontWeight: 600, fontSize: 36, letterSpacing: 5, color: GRAY, marginTop: 18, opacity: ez(t, at + 0.3)}}>CONTRA</div>
         <div style={{fontFamily: HEAD, fontSize: 120, lineHeight: 1, color: '#B9C7C8'}}>{nao}</div>
-        <div style={{fontFamily: COND, fontWeight: 500, fontSize: 32, letterSpacing: 3, color: GRAY, marginTop: 12, opacity: ez(t, at + 1.9)}}>+ 2 ABSTENÇÕES</div>
       </div>
       <div style={{position: 'absolute', left: cx - 560, width: 1120, top: cy + 34, textAlign: 'center'}}>
         <RedBox size={60} at={rel}>
@@ -729,8 +728,8 @@ export const SFX: [string, number, number][] = [
   ['ding', A('A02', 'aprovou', 0.1), 0.3],
   ['carimbo', A('A02', 'pê éle'), 0.35],
   ['whoosh', A('A02', 'Foram', -0.1), 0.26],
-  ...Array.from({length: 12}, (_, i) => ['pulso', A('A02', 'Foram', 0.35) + i * 0.13, 0.15] as [string, number, number]),
-  ['seco', A('A02', 'Foram', 2.05), 0.6],
+  ...Array.from({length: 12}, (_, i) => ['pulso', A('A02', 'Foram', 0.15) + i * 0.09, 0.15] as [string, number, number]),
+  ['seco', A('A02', 'Foram', 1.25), 0.4],
   ['swish', A('A02', 'O relator'), 0.24],
   ['swish', b2 + 0.05, 0.24],
   ['impacto', A('A03', 'Cade'), 0.32],

@@ -2,7 +2,7 @@ import React from 'react';
 import {AbsoluteFill, interpolate} from 'remotion';
 import {BRoll, BigLine, COND, Cam, Footer, Kicker, MiniTarja, RedBox, Vignette, cl, ez, useScene, useT} from '../kit';
 import {Abertura, useA} from '../Previa';
-import {ACC, BLUE, Flag, GREEN, PAPER, SlideCfg, useR} from './parts';
+import {ACC, BLUE, Flag, GRAY, GREEN, PAPER, SlideCfg, useR} from './parts';
 
 // S01 do EP03: abertura (prévia + faixa de dados), linha do tempo, Cade, portão, mapa da UE e os planos novos
 // A08 (o desenho), A09 (tramitação), A10 (o que o PL cobre), A11 (a pergunta).
@@ -83,18 +83,18 @@ export const A08: SlideCfg = {
     {
       kind: 'steps',
       pos: {x: 150, y: 360},
-      out: ['Na Europa', -0.3],
+      out: ['Na Europa', -0.45],
       items: [
         {at: 'identifica', t: 'IDENTIFICA', s: 'designa quem controla a porta'},
         {at: 'obriga', t: 'OBRIGA', s: 'impõe deveres a cada empresa'},
         {at: 'acompanha', t: 'ACOMPANHA', s: 'revisa e cobra o cumprimento'},
       ],
     },
-    {kind: 'box', pos: {x: 150, y: 640}, at: 'Não precisa', t: 'SEM ESPERAR O DANO ACONTECER', size: 60, out: ['Na Europa', -0.3]},
+    {kind: 'box', pos: {x: 150, y: 640}, at: 'Não precisa', t: 'SEM ESPERAR O DANO ACONTECER', size: 60, out: ['Na Europa', -0.45]},
     {
       kind: 'ruler',
       pos: {x: 150, y: 330},
-      at: ['Na Europa', -0.1],
+      at: ['Na Europa', -0.35],
       items: [
         {at: 'saiu do papel', f: 0.22, t: '07/03/2024', s: 'OBRIGAÇÕES DO DMA EM VIGOR', c: BLUE},
         {at: 'primeiras multas', f: 0.72, t: '2025', s: 'PRIMEIRAS MULTAS (VALORES: MAIS ADIANTE)', c: ACC, up: false},
@@ -148,6 +148,7 @@ export const A10: SlideCfg = {
     },
     {kind: 'tags', pos: {x: 150, y: 470, w: 640}, cols: 1, ts: 64, out: ['Eu vou', -0.2], items: [{at: 'Mas não fala', t: 'CONTEÚDO', s: 'moderação de redes sociais fica de fora', c: '#55696B', strike: ['conteúdo', 0.25]}]},
     {kind: 'stamp', pos: {x: 880, y: 500}, at: ['conteúdo', 0.45], t: 'FORA DO PL', size: 76, rot: -7, out: ['Eu vou', -0.2]},
+    {kind: 'big', pos: {x: 0, y: 160, center: true}, out: ['Sem torcida', -0.15], lines: [{at: 'Eu vou', t: 'O QUE ESTÁ NA TELA:', size: 64, cond: true, c: GRAY}]},
     {
       kind: 'big',
       pos: {x: 0, y: 260, center: true},
@@ -165,7 +166,7 @@ export const A10: SlideCfg = {
 
 export const A11: SlideCfg = {
   id: 'A11',
-  bg: {v: 'v03-celular-loja-apps.mp4', len: 57.96, from: 24, dim: 0.3},
+  bg: {v: 'v07-paulista-drone.mp4', len: 42.97, from: 28, dim: 0.3},
   blocks: [
     {
       kind: 'node',
@@ -199,7 +200,7 @@ export const A11: SlideCfg = {
       kind: 'big',
       pos: {x: 0, y: 250, center: true},
       lines: [
-        {at: 'não é sobre gostar', t: 'NÃO É GOSTAR OU NÃO DE GIGANTE', size: 64, cond: true, c: '#B9C7C8'},
+        {at: 'não é sobre gostar', t: 'NÃO É SOBRE GOSTAR OU NÃO DE GIGANTE', size: 64, cond: true, c: '#B9C7C8'},
         {at: 'quem manda', t: <span>QUEM MANDA <span style={{color: ACC}}>NA PORTA?</span></span>, size: 150},
         {at: 'chega no seu', t: 'E ISSO CHEGA NO SEU CELULAR', size: 64, cond: true},
       ],

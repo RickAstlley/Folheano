@@ -66,14 +66,13 @@ const FX_S01: Fx[] = [
   ['whoosh', A('A01', 'já teve', -0.2), 0.3],
   ['impacto', A('A01', 'E eu vou'), 0.5],
   ['whoosh', SC.A01.end + 0.05, 0.4],
-  ['rasgo', SC.A01.end + 0.15, 0.35],
   ['carimbo', SC.A01.end + 0.3, 0.4],
   ['tick', A('A02', 'três de dezembro'), 0.3],
   ['ding', A('A02', 'aprovou', 0.1), 0.3],
   ['carimbo', A('A02', 'pê éle'), 0.35],
   ['whoosh', A('A02', 'Foram', -0.1), 0.26],
-  ...Array.from({length: 12}, (_, i) => ['pulso', A('A02', 'Foram', 0.35) + i * 0.13, 0.15] as Fx),
-  ['seco', A('A02', 'Foram', 2.05), 0.6],
+  ...Array.from({length: 12}, (_, i) => ['pulso', A('A02', 'Foram', 0.15) + i * 0.09, 0.15] as Fx),
+  ['seco', A('A02', 'Foram', 1.25), 0.4],
   ['swish', A('A02', 'O relator'), 0.24],
   ['impacto', A('A03', 'Cade'), 0.32],
   ['tick', A('A03', 'designar'), 0.3],
@@ -116,7 +115,8 @@ const FX_EXTRA: Fx[] = [
   ['seco', END - 0.05, 0.5],
 ];
 
-const FX_CUTS: Fx[] = SHOTS.slice(1).map((s, i) => [i % 3 === 2 ? 'whoosh' : 'swish', s.from + 0.05, 0.2]);
+// troca de plano: só um sopro baixo (é fusão, não cartão entrando)
+const FX_CUTS: Fx[] = SHOTS.slice(1).map((s, i) => [i % 3 === 2 ? 'whoosh' : 'swish', s.from + 0.05, i % 3 === 2 ? 0.14 : 0.1]);
 const FX_SLIDES: Fx[] = SHOTS.flatMap((s) => (isCfg(s.e) ? slideSfx(s.e, s.from) : []));
 
 /** Tira efeitos repetidos muito próximos (mesmo arquivo a menos de 0,12 s). */
