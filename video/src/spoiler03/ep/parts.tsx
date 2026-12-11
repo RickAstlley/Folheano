@@ -299,7 +299,7 @@ const Stats: React.FC<{b: Extract<Block, {kind: 'stats'}>; r: (a: Anc | undefine
       return (
         <Enter key={i} at={a}>
           <div style={{fontFamily: HEAD, fontSize: it.size ?? 170, lineHeight: 1.1, color: it.c ?? ACC, textShadow: '0 16px 50px rgba(0,0,0,0.6)', whiteSpace: 'nowrap'}}>
-            {it.txt ?? <Count to={it.v ?? 0} at={a} dec={it.dec ?? 0} pre={it.pre} suf={it.suf} />}
+            {it.txt ?? <Count to={it.v ?? 0} at={a} d={0.7} dec={it.dec ?? 0} pre={it.pre} suf={it.suf} />}
           </div>
           <div style={{fontFamily: COND, fontWeight: 600, fontSize: 34, letterSpacing: 2, lineHeight: 1.3, color: PAPER, maxWidth: 560}}>{it.label}</div>
         </Enter>
