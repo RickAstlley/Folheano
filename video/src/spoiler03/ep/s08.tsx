@@ -129,7 +129,7 @@ export const H04: SlideCfg = {
       kind: 'node',
       render: (r) => <Cabecas r={r} />,
     },
-    {kind: 'stamp', pos: {x: 900, y: 520}, at: 'As duas coisas', t: 'AS DUAS SÃO VERDADEIRAS', size: 50, rot: -4},
+    {kind: 'stamp', pos: {x: 900, y: 520}, at: 'são verdadeiras', t: 'AS DUAS SÃO VERDADEIRAS', size: 50, rot: -4},
   ],
 };
 
