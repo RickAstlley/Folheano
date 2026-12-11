@@ -57,18 +57,18 @@ import {
 
 const LEAD = 0.1;
 /** Marca local (s) de uma frase, um pouco antes da palavra. */
-const useA = () => {
+export const useA = () => {
   const at = useAt();
   return (id: string, p: string, d = 0) => at(id, p) - LEAD + d;
 };
 
 // ───────────── tarja SPOILER (central) ─────────────
 
-const Stripes: React.FC<{pos: 'top' | 'bottom'}> = ({pos}) => (
+export const Stripes: React.FC<{pos: 'top' | 'bottom'}> = ({pos}) => (
   <div style={{position: 'absolute', left: 0, right: 0, [pos]: 0, height: 22, backgroundImage: `repeating-linear-gradient(-45deg, ${ON_ACC} 0 18px, transparent 18px 36px)`, opacity: 0.85}} />
 );
 
-const Tarja: React.FC<{at: number; sub?: string}> = ({at, sub = 'O FINAL EUROPEU FICA ESCONDIDO'}) => {
+export const Tarja: React.FC<{at: number; sub?: string}> = ({at, sub = 'O FINAL EUROPEU FICA ESCONDIDO'}) => {
   const t = useT();
   const k = interpolate(t, [at, at + 0.3], [0, 1], {...cl, easing: ease3});
   const p = usePop(at + 0.15, 11);
@@ -99,7 +99,7 @@ const Tarja: React.FC<{at: number; sub?: string}> = ({at, sub = 'O FINAL EUROPEU
 // ───────────── A01: abertura com vídeo — celular com apps → Parlamento Europeu → tarja ─────────────
 
 /** Etiqueta pequena de lugar no canto (sem nome de cidade: o vídeo do Parlamento é de Estrasburgo). */
-const Lugar: React.FC<{at: number; children: React.ReactNode}> = ({at, children}) => {
+export const Lugar: React.FC<{at: number; children: React.ReactNode}> = ({at, children}) => {
   const t = useT();
   const k = ez(t, at, 0.5);
   return (
@@ -110,7 +110,7 @@ const Lugar: React.FC<{at: number; children: React.ReactNode}> = ({at, children}
   );
 };
 
-const Abertura: React.FC = () => {
+export const Abertura: React.FC = () => {
   const a = useA();
   const t = useT();
   const sc = useScene();
@@ -166,12 +166,12 @@ const Abertura: React.FC = () => {
 
 // ───────────── linha do tempo brasileira (modelo do Drive, refeito) ─────────────
 
-const NX = [400, 960, 1520];
-const LY = 560;
+export const NX = [400, 960, 1520];
+export const LY = 560;
 const DONE = GREEN;
 const TODO = 'rgba(244,241,232,0.28)';
 
-const Node: React.FC<{x: number; at: number; done?: boolean; okAt?: number; pulseAt?: number}> = ({x, at, done, okAt = 1e9, pulseAt = 1e9}) => {
+export const Node: React.FC<{x: number; at: number; done?: boolean; okAt?: number; pulseAt?: number}> = ({x, at, done, okAt = 1e9, pulseAt = 1e9}) => {
   const t = useT();
   const p = usePop(at, 12);
   const ok = usePop(okAt, 12);
@@ -187,7 +187,7 @@ const Node: React.FC<{x: number; at: number; done?: boolean; okAt?: number; puls
   );
 };
 
-const Label: React.FC<{x: number; at: number; title: string; sub: string; subAt?: number; color?: string}> = ({x, at, title, sub, subAt, color = PAPER}) => {
+export const Label: React.FC<{x: number; at: number; title: string; sub: string; subAt?: number; color?: string}> = ({x, at, title, sub, subAt, color = PAPER}) => {
   const t = useT();
   const k = ez(t, at, 0.6);
   const k2 = ez(t, subAt ?? at + 0.2, 0.6);
@@ -200,7 +200,7 @@ const Label: React.FC<{x: number; at: number; title: string; sub: string; subAt?
 };
 
 /** Linha do tempo Câmara → Senado → Sanção. `full`: já desenhada (volta no "ainda não é lei"). */
-const Linha: React.FC<{draw: number; full?: boolean; date?: number; ok?: number; pl?: number; sen?: number; san?: number}> = ({draw, full, date = 1e9, ok = 1e9, pl = 1e9, sen = 1e9, san = 1e9}) => {
+export const Linha: React.FC<{draw: number; full?: boolean; date?: number; ok?: number; pl?: number; sen?: number; san?: number}> = ({draw, full, date = 1e9, ok = 1e9, pl = 1e9, sen = 1e9, san = 1e9}) => {
   const t = useT();
   const k = full ? 1 : interpolate(t, [draw, draw + 1.4], [0, 1], {...cl, easing: ease3});
   const x0 = 150;
@@ -268,7 +268,7 @@ const SEATS: Seat[] = (() => {
 })();
 const SEAT_C = {sim: GREEN, abs: PAPER, nao: '#4F6365'};
 
-const Votacao: React.FC<{at: number; rel: number}> = ({at, rel}) => {
+export const Votacao: React.FC<{at: number; rel: number}> = ({at, rel}) => {
   const t = useT();
   const k = interpolate(t, [at + 0.25, at + 1.9], [0, 1], {...cl, easing: (x) => 1 - Math.pow(1 - x, 2)});
   const sim = Math.round(311 * k);
@@ -303,7 +303,7 @@ const Votacao: React.FC<{at: number; rel: number}> = ({at, rel}) => {
   );
 };
 
-const PL: React.FC = () => {
+export const PL: React.FC = () => {
   const a = useA();
   const t = useT();
   const vote = a('A02', 'Foram');
@@ -339,7 +339,7 @@ const PL: React.FC = () => {
 
 // ───────────── A03: Cade, designa → obriga, modelo preventivo ─────────────
 
-const Passo: React.FC<{at: number; subAt: number; n: string; title: string; sub: string}> = ({at, subAt, n, title, sub}) => {
+export const Passo: React.FC<{at: number; subAt: number; n: string; title: string; sub: string}> = ({at, subAt, n, title, sub}) => {
   const t = useT();
   const k = ez(t, at, 0.6);
   const k2 = ez(t, subAt, 0.6);
@@ -354,7 +354,7 @@ const Passo: React.FC<{at: number; subAt: number; n: string; title: string; sub:
   );
 };
 
-const Cade: React.FC = () => {
+export const Cade: React.FC = () => {
   const a = useA();
   const t = useT();
   const arrow = ez(t, a('A03', 'impor'), 0.5);
@@ -403,7 +403,7 @@ const Cade: React.FC = () => {
 const GX = 960;
 const GTOP = 340;
 const GBOT = 730;
-const Portao: React.FC = () => {
+export const Portao: React.FC = () => {
   const a = useA();
   const t = useT();
   const fiscal = usePop(a('A04', 'fiscal'), 11);
@@ -488,7 +488,7 @@ const Portao: React.FC = () => {
 
 // ───────────── A05: ainda não é lei (volta a linha do tempo) ─────────────
 
-const NaoELei: React.FC = () => {
+export const NaoELei: React.FC = () => {
   const a = useA();
   const t = useT();
   const sinal = a('A05', 'Mas o sinal');
@@ -521,9 +521,9 @@ const topo = world as unknown as Topology<{countries: GeometryCollection}>;
 const COUNTRIES = (feature(topo, topo.objects.countries) as unknown as FeatureCollection<Geometry, {name: string}>).features;
 // UE-27 (ISO numérico). Reino Unido fora (Brexit); Irlanda dentro.
 const EU = ['040', '056', '100', '191', '196', '203', '208', '233', '246', '250', '276', '300', '348', '372', '380', '428', '440', '442', '470', '528', '616', '620', '642', '703', '705', '724', '752'];
-const EUSET = new Set(EU);
+export const EUSET = new Set(EU);
 const BRU: [number, number] = [4.35, 50.85];
-const PROJ = geoAzimuthalEqualArea()
+export const PROJ = geoAzimuthalEqualArea()
   .rotate([-12, -52])
   .fitExtent(
     [
@@ -532,14 +532,14 @@ const PROJ = geoAzimuthalEqualArea()
     ],
     {type: 'MultiPoint', coordinates: [[-10, 35], [30, 35], [32, 70], [-9, 64], [22, 71]]} as never,
   );
-const PATH = geoPath(PROJ);
-const D = COUNTRIES.map((f) => ({id: String(f.id), d: PATH(f as Feature<Geometry>) ?? '', c: PATH.centroid(f as Feature<Geometry>)}));
-const BRU_XY = PROJ(BRU) as [number, number];
-const EU_ORDER = D.filter((f) => EUSET.has(f.id))
+export const PATH = geoPath(PROJ);
+export const D = COUNTRIES.map((f) => ({id: String(f.id), d: PATH(f as Feature<Geometry>) ?? '', c: PATH.centroid(f as Feature<Geometry>)}));
+export const BRU_XY = PROJ(BRU) as [number, number];
+export const EU_ORDER = D.filter((f) => EUSET.has(f.id))
   .map((f) => ({...f, r: Math.hypot(f.c[0] - BRU_XY[0], f.c[1] - BRU_XY[1])}))
   .sort((p, q) => p.r - q.r);
 
-const MapaUE: React.FC = () => {
+export const MapaUE: React.FC = () => {
   const a = useA();
   const t = useT();
   const nome = a('A06', 'Lá');
@@ -593,7 +593,7 @@ const MapaUE: React.FC = () => {
 
 // ───────────── A07: o final europeu (sem resultado) ─────────────
 
-const IcoMulta: React.FC = () => (
+export const IcoMulta: React.FC = () => (
   <svg width={150} height={150} viewBox="0 0 100 100">
     <circle cx={50} cy={50} r={40} fill="none" stroke={ACC} strokeWidth={6} />
     <text x={50} y={66} textAnchor="middle" fontFamily={HEAD} fontSize={48} fill={ACC}>
@@ -601,14 +601,14 @@ const IcoMulta: React.FC = () => (
     </text>
   </svg>
 );
-const IcoLoja: React.FC = () => (
+export const IcoLoja: React.FC = () => (
   <svg width={150} height={150} viewBox="0 0 100 100">
     <rect x={26} y={8} width={48} height={84} rx={8} fill="none" stroke={ACC} strokeWidth={6} />
     {[0, 1].map((r) => [0, 1].map((c) => <rect key={`${r}${c}`} x={34 + c * 18} y={22 + r * 18} width={13} height={13} rx={3} fill={ACC} />))}
     <path d="M38 70 H62 M54 63 L62 70 L54 77" fill="none" stroke={ACC} strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );
-const IcoEscolha: React.FC = () => (
+export const IcoEscolha: React.FC = () => (
   <svg width={150} height={150} viewBox="0 0 100 100">
     <rect x={10} y={12} width={80} height={76} rx={8} fill="none" stroke={ACC} strokeWidth={6} />
     {[0, 1, 2].map((i) => (
@@ -620,7 +620,7 @@ const IcoEscolha: React.FC = () => (
   </svg>
 );
 
-const Card: React.FC<{x: number; at: number; title: string; icon: React.ReactNode}> = ({x, at, title, icon}) => {
+export const Card: React.FC<{x: number; at: number; title: string; icon: React.ReactNode}> = ({x, at, title, icon}) => {
   const t = useT();
   return (
     <Panel at={at} style={{left: x, top: 260, width: 470, height: 440, display: 'flex', flexDirection: 'column', alignItems: 'center', paddingTop: 44}}>
@@ -634,7 +634,7 @@ const Card: React.FC<{x: number; at: number; title: string; icon: React.ReactNod
   );
 };
 
-const FinalEuropeu: React.FC = () => {
+export const FinalEuropeu: React.FC = () => {
   const a = useA();
   return (
     <AbsoluteFill>
@@ -654,7 +654,7 @@ const FinalEuropeu: React.FC = () => {
   );
 };
 
-const Celular: React.FC = () => {
+export const Celular: React.FC = () => {
   const a = useA();
   const t = useT();
   const sc = useScene();
