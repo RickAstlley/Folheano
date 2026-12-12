@@ -1,0 +1,54 @@
+10. Direção e aplicação profissional de efeitos sonoros (SFX)
+O Haiku deve supervisionar a escolha, aplicação, sincronização e qualidade dos efeitos sonoros em todo o vídeo.
+Aplicação dos efeitos:
+
+* Identifique oportunidades em que efeitos sonoros podem reforçar ações, movimentos, transições e acontecimentos.
+* Utilize efeitos de impacto em momentos de revelação, surpresa ou destaque, sem exageros.
+* Adicione sons sutis de movimento em entradas e saídas de elementos gráficos, textos, fotografias e documentos.
+* Utilize sons de passagem (whoosh) somente quando houver movimento visual que justifique sua presença.
+* Sincronize efeitos com movimentos de câmera, aproximações, cortes e animações.
+* Utilize sons ambientes coerentes com o local e a época representados.
+* Considere sons de passos, portas, vento, chuva, máquinas, multidões e objetos quando fizerem sentido para a cena.
+* Em momentos de tensão, utilize ambientação sonora progressiva para reforçar a atmosfera.
+* Em revelações importantes, trabalhe com pausas, silêncios e efeitos pontuais.
+* Evite adicionar efeitos sonoros a absolutamente todos os movimentos.
+
+Sincronização e precisão:
+
+* Verifique se cada efeito começa exatamente no momento da ação correspondente.
+* Confira se a duração do efeito acompanha o movimento visual.
+* Evite efeitos que terminem abruptamente ou permaneçam tocando depois que a ação terminou.
+* Verifique se os efeitos possuem volume adequado e não competem com a narração.
+* Analise se os efeitos estão posicionados espacialmente de maneira coerente, quando aplicável.
+* Evite sobreposição excessiva de efeitos simultâneos.
+* Confira se não existem cliques, estalos ou ruídos causados por emendas de áudio.
+
+Escolha e coerência dos sons:
+
+* Escolha efeitos que combinem com a estética e a atmosfera do vídeo.
+* Não utilize efeitos genéricos apenas para preencher espaços vazios.
+* Evite sons caricatos, exagerados ou com aparência de vídeos amadores.
+* Não utilize efeitos modernos em reconstituições históricas quando isso comprometer a ambientação.
+* Diferencie sons reais, efeitos de biblioteca e reconstruções sonoras.
+* Nunca utilize um efeito que sugira um acontecimento que não está sendo representado.
+
+Integração com a trilha e narração:
+
+* Faça o volume dos efeitos acompanhar a hierarquia sonora da cena.
+* Preserve a inteligibilidade da narração em todos os momentos.
+* Utilize ducking quando necessário para reduzir música e efeitos durante as falas.
+* Confira se a música não mascara detalhes sonoros importantes.
+* Evite mudanças bruscas de volume entre cenas.
+* Utilize silêncio intencional como recurso narrativo quando apropriado.
+
+Revisão obrigatória: Em cada checkpoint de 3 minutos, o Haiku deve:
+
+1. Identificar efeitos ausentes em momentos que realmente precisam deles.
+2. Identificar efeitos desnecessários ou exagerados.
+3. Conferir sincronização com imagens, movimentos e animações.
+4. Avaliar volume, duração e qualidade dos efeitos.
+5. Verificar conflitos entre efeitos, música e narração.
+6. Sugerir o efeito adequado e indicar seu ponto exato de entrada e saída.
+
+Toda recomendação deve apresentar o timestamp, o efeito sugerido, sua finalidade narrativa e o ajuste necessário.
+Regra fundamental: os efeitos sonoros devem complementar a imagem e a narrativa, nunca competir com elas. O resultado precisa transmitir acabamento profissional, naturalidade e imersão.

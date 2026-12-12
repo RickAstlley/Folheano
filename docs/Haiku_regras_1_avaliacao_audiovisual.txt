@@ -1,0 +1,106 @@
+Agora vamos montar o vídeo completo, e use o haiku para conferir como está ficando cada detalhe do vídeo a cada 3 minutos de video, verifique as sobreposição velocidade e detalhamento das cenas, cortes, e virada de câmera,  foco, qualidade das falas, cortes das falas, e sustenção do que está sendo dito, entrada de itens e saídas na animações. 
+
+Supervisão avançada de qualidade audiovisual — Haiku
+Durante toda a montagem do vídeo, utilize o Haiku como revisor audiovisual contínuo. A cada 3 minutos de duração do vídeo, faça uma análise detalhada do material produzido até aquele momento. Não espere o vídeo ficar pronto para identificar problemas.
+1. Qualidade visual e cinematográfica
+
+* Verifique nitidez, resolução, iluminação, contraste e exposição.
+* Identifique imagens borradas, artificiais, pixelizadas ou com aparência de baixa qualidade.
+* Avalie enquadramento, composição, profundidade e equilíbrio visual.
+* Verifique se os movimentos de câmera são naturais, suaves e justificáveis.
+* Analise zooms, panorâmicas, aproximações, afastamentos e mudanças de perspectiva.
+* Identifique movimentos bruscos, desnecessários ou repetitivos.
+* Confira se o foco visual está direcionado ao elemento mais importante da cena.
+* Verifique se existe consistência visual entre cenas consecutivas.
+
+2. Montagem, cortes e transições
+
+* Avalie o ritmo de edição e a velocidade de sucessão das cenas.
+* Identifique cortes abruptos, atrasados, antecipados ou sem justificativa narrativa.
+* Verifique se as transições são naturais e não chamam mais atenção do que o conteúdo.
+* Observe se existem cenas longas demais ou curtas demais.
+* Identifique repetições visuais e imagens utilizadas além do necessário.
+* Confira se existe continuidade entre o final de uma cena e o início da seguinte.
+* Verifique se os cortes acompanham a intenção da narração e os momentos de impacto.
+
+3. Narração e qualidade das falas
+
+* Avalie clareza, dicção, naturalidade e inteligibilidade das falas.
+* Verifique se a velocidade da narração está adequada.
+* Identifique pausas excessivas, falas aceleradas e intervalos desconfortáveis.
+* Confira se os cortes de áudio estão limpos.
+* Detecte palavras cortadas, sílabas incompletas, repetições e emendas perceptíveis.
+* Verifique se a entonação transmite a emoção adequada ao contexto.
+* Analise se a narração mantém a atenção e evita uma apresentação monótona.
+* Confira a sincronização entre fala, imagem e elementos sonoros.
+
+4. Sustentação narrativa e coerência
+
+* Verifique se cada imagem realmente sustenta o que está sendo dito.
+* Identifique imagens que contradizem a narração ou podem induzir o espectador ao erro.
+* Confira se as cenas acrescentam informações ou apenas ocupam espaço.
+* Avalie se existe progressão narrativa entre os acontecimentos.
+* Identifique informações repetidas ou explicações desnecessárias.
+* Verifique se o espectador consegue compreender o contexto sem precisar voltar o vídeo.
+* Confira se os momentos de suspense, revelação e impacto estão bem construídos.
+* Identifique promessas narrativas que não são cumpridas posteriormente.
+
+5. Sobreposições, textos e elementos gráficos
+
+* Confira posicionamento, tamanho, legibilidade e duração dos textos.
+* Verifique se legendas estão sincronizadas com as falas.
+* Identifique sobreposição de elementos que prejudicam a leitura da imagem.
+* Confira se imagens, documentos, fotografias, setas, destaques e gráficos entram no momento correto.
+* Avalie animações de entrada e saída dos elementos.
+* Verifique se as animações possuem aceleração, desaceleração e duração naturais.
+* Identifique elementos que aparecem ou desaparecem abruptamente.
+* Confira se nenhum elemento importante fica escondido ou cortado na tela.
+
+6. Áudio e ambientação
+
+* Avalie equilíbrio entre narração, música e efeitos sonoros.
+* Verifique se a música está adequada à emoção de cada momento.
+* Identifique mudanças bruscas de volume.
+* Confira se os efeitos sonoros estão sincronizados com as ações.
+* Verifique ruídos, estalos, chiados, distorções e silêncio acidental.
+* Confira se a trilha não compete com a compreensão da narração.
+* Avalie se o áudio mantém consistência de volume ao longo do vídeo.
+
+7. Retenção e experiência do espectador
+
+* Identifique momentos em que o vídeo fica visualmente parado.
+* Verifique se existem períodos longos sem mudanças relevantes de imagem, enquadramento ou informação.
+* Avalie se cada sequência desperta curiosidade para a próxima.
+* Identifique momentos em que a edição entrega informação cedo demais ou demora para entregá-la.
+* Observe possíveis quedas de ritmo.
+* Verifique se os momentos mais importantes recebem destaque visual e sonoro.
+* Avalie se existe equilíbrio entre estímulos visuais e compreensão da informação.
+
+8. Revisão obrigatória a cada 3 minutos
+Em cada checkpoint, produza um relatório contendo:
+
+1. Nota de qualidade visual (0–10).
+2. Nota de edição e ritmo (0–10).
+3. Nota de narração e áudio (0–10).
+4. Nota de coerência narrativa (0–10).
+5. Nota de retenção (0–10).
+6. Problemas encontrados, com seus respectivos timestamps.
+7. Elementos que precisam ser corrigidos.
+8. Sugestões objetivas de melhoria.
+9. Elementos que estão funcionando bem e devem ser preservados.
+
+Não aprove automaticamente uma sequência apenas porque ela está tecnicamente correta. Avalie também se ela funciona como experiência audiovisual.
+9. Revisão final
+Depois que a montagem estiver concluída:
+
+* Assista e analise o vídeo completo, do início ao fim.
+* Verifique novamente todas as transições entre sequências.
+* Identifique problemas que só aparecem quando o vídeo é assistido continuamente.
+* Confira se a abertura prende a atenção.
+* Verifique se o desenvolvimento mantém o interesse.
+* Avalie se o encerramento entrega uma conclusão satisfatória.
+* Confira consistência de imagem, áudio, cores, legendas e animações.
+* Identifique erros técnicos que passaram despercebidos nos checkpoints.
+
+Regra principal: não invente problemas, não aprove por conveniência e não recomende alterações apenas por preferência estética. Toda crítica deve apontar o momento específico, explicar o problema e apresentar uma solução prática.
+O objetivo é alcançar qualidade audiovisual profissional, com narrativa envolvente, edição precisa, imagens coerentes e acabamento cuidadoso.
