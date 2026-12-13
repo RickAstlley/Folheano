@@ -1,0 +1,3641 @@
+{
+ "fps": 60,
+ "cortes": [
+  {
+   "id": "1",
+   "tema": "75 centavos",
+   "end": 81.174,
+   "voiceEnd": 78.575,
+   "segs": [
+    {
+     "part": "05",
+     "from": 112.405,
+     "to": 115.799,
+     "at": 0.2,
+     "end": 3.594
+    },
+    {
+     "part": "02",
+     "from": 39.62,
+     "to": 97.284,
+     "at": 3.714,
+     "end": 61.377
+    },
+    {
+     "part": "02",
+     "from": 97.284,
+     "to": 108.943,
+     "at": 61.497,
+     "end": 73.156
+    },
+    {
+     "part": "02",
+     "from": 161.976,
+     "to": 167.274,
+     "at": 73.276,
+     "end": 78.575
+    }
+   ],
+   "words": [
+    {
+     "text": "Na",
+     "raw": "Na",
+     "start": 0.315,
+     "end": 0.514
+    },
+    {
+     "text": "compra",
+     "raw": "compra",
+     "start": 0.56,
+     "end": 0.913
+    },
+    {
+     "text": "de",
+     "raw": "de",
+     "start": 0.959,
+     "end": 1.158
+    },
+    {
+     "text": "cem",
+     "raw": "cem",
+     "start": 1.204,
+     "end": 1.404
+    },
+    {
+     "text": "reais,",
+     "raw": "reais,",
+     "start": 1.45,
+     "end": 1.649
+    },
+    {
+     "text": "setenta",
+     "raw": "setenta",
+     "start": 1.805,
+     "end": 2.357
+    },
+    {
+     "text": "e",
+     "raw": "e",
+     "start": 2.4,
+     "end": 2.586
+    },
+    {
+     "text": "cinco",
+     "raw": "cinco",
+     "start": 2.629,
+     "end": 2.957
+    },
+    {
+     "text": "centavos.",
+     "raw": "centavos.",
+     "start": 3,
+     "end": 3.472
+    },
+    {
+     "text": "Pega",
+     "raw": "Pega",
+     "start": 3.934,
+     "end": 4.246
+    },
+    {
+     "text": "uma",
+     "raw": "uma",
+     "start": 4.288,
+     "end": 4.6
+    },
+    {
+     "text": "compra",
+     "raw": "compra",
+     "start": 4.642,
+     "end": 4.954
+    },
+    {
+     "text": "só.",
+     "raw": "só.",
+     "start": 4.995,
+     "end": 5.172
+    },
+    {
+     "text": "Você",
+     "raw": "Você",
+     "start": 5.514,
+     "end": 5.748
+    },
+    {
+     "text": "põe",
+     "raw": "põe",
+     "start": 5.777,
+     "end": 5.91
+    },
+    {
+     "text": "um",
+     "raw": "um",
+     "start": 5.941,
+     "end": 6.072
+    },
+    {
+     "text": "fone",
+     "raw": "fone",
+     "start": 6.102,
+     "end": 6.337
+    },
+    {
+     "text": "de",
+     "raw": "de",
+     "start": 6.367,
+     "end": 6.498
+    },
+    {
+     "text": "ouvido",
+     "raw": "ouvido",
+     "start": 6.529,
+     "end": 6.864
+    },
+    {
+     "text": "no",
+     "raw": "no",
+     "start": 6.895,
+     "end": 7.027
+    },
+    {
+     "text": "carrinho.",
+     "raw": "carrinho.",
+     "start": 7.057,
+     "end": 7.393
+    },
+    {
+     "text": "Cem",
+     "raw": "Cem",
+     "start": 7.643,
+     "end": 8
+    },
+    {
+     "text": "reais.",
+     "raw": "reais.",
+     "start": 8.084,
+     "end": 8.441
+    },
+    {
+     "text": "Confirma.",
+     "raw": "Confirma.",
+     "start": 8.724,
+     "end": 9.264
+    },
+    {
+     "text": "Num",
+     "raw": "Num",
+     "start": 9.584,
+     "end": 9.762
+    },
+    {
+     "text": "quartinho",
+     "raw": "quartinho",
+     "start": 9.803,
+     "end": 10.258
+    },
+    {
+     "text": "cheio",
+     "raw": "cheio",
+     "start": 10.3,
+     "end": 10.478
+    },
+    {
+     "text": "de",
+     "raw": "de",
+     "start": 10.52,
+     "end": 10.698
+    },
+    {
+     "text": "caixa",
+     "raw": "caixa",
+     "start": 10.739,
+     "end": 11.056
+    },
+    {
+     "text": "de",
+     "raw": "de",
+     "start": 11.097,
+     "end": 11.276
+    },
+    {
+     "text": "papelão,",
+     "raw": "papelão,",
+     "start": 11.317,
+     "end": 11.773
+    },
+    {
+     "text": "o",
+     "raw": "o",
+     "start": 11.934,
+     "end": 12.053
+    },
+    {
+     "text": "celular",
+     "raw": "celular",
+     "start": 12.081,
+     "end": 12.386
+    },
+    {
+     "text": "do",
+     "raw": "do",
+     "start": 12.413,
+     "end": 12.532
+    },
+    {
+     "text": "vendedor",
+     "raw": "vendedor",
+     "start": 12.56,
+     "end": 12.864
+    },
+    {
+     "text": "apita.",
+     "raw": "apita.",
+     "start": 12.892,
+     "end": 13.195
+    },
+    {
+     "text": "Ele",
+     "raw": "Ele",
+     "start": 13.313,
+     "end": 13.596
+    },
+    {
+     "text": "pega",
+     "raw": "pega",
+     "start": 13.633,
+     "end": 14.136
+    },
+    {
+     "text": "o",
+     "raw": "o",
+     "start": 14.173,
+     "end": 14.334
+    },
+    {
+     "text": "fone",
+     "raw": "fone",
+     "start": 14.37,
+     "end": 14.654
+    },
+    {
+     "text": "na",
+     "raw": "na",
+     "start": 14.691,
+     "end": 14.85
+    },
+    {
+     "text": "prateleira,",
+     "raw": "prateleira,",
+     "start": 14.887,
+     "end": 15.416
+    },
+    {
+     "text": "passa",
+     "raw": "passa",
+     "start": 15.633,
+     "end": 15.907
+    },
+    {
+     "text": "a",
+     "raw": "a",
+     "start": 15.944,
+     "end": 16.099
+    },
+    {
+     "text": "fita,",
+     "raw": "fita,",
+     "start": 16.133,
+     "end": 16.407
+    },
+    {
+     "text": "cola",
+     "raw": "cola",
+     "start": 16.663,
+     "end": 16.907
+    },
+    {
+     "text": "a",
+     "raw": "a",
+     "start": 16.938,
+     "end": 17.075
+    },
+    {
+     "text": "etiqueta.",
+     "raw": "etiqueta.",
+     "start": 17.108,
+     "end": 17.562
+    },
+    {
+     "text": "Desses",
+     "raw": "Desses",
+     "start": 17.893,
+     "end": 18.212
+    },
+    {
+     "text": "cem",
+     "raw": "cem",
+     "start": 18.255,
+     "end": 18.434
+    },
+    {
+     "text": "reais,",
+     "raw": "reais,",
+     "start": 18.477,
+     "end": 18.657
+    },
+    {
+     "text": "a",
+     "raw": "a",
+     "start": 18.698,
+     "end": 18.88
+    },
+    {
+     "text": "plataforma",
+     "raw": "plataforma",
+     "start": 18.92,
+     "end": 19.597
+    },
+    {
+     "text": "fica",
+     "raw": "fica",
+     "start": 19.639,
+     "end": 19.959
+    },
+    {
+     "text": "com",
+     "raw": "com",
+     "start": 20,
+     "end": 20.181
+    },
+    {
+     "text": "uma",
+     "raw": "uma",
+     "start": 20.222,
+     "end": 20.542
+    },
+    {
+     "text": "comissão.",
+     "raw": "comissão.",
+     "start": 20.584,
+     "end": 21.041
+    },
+    {
+     "text": "No",
+     "raw": "No",
+     "start": 21.294,
+     "end": 21.441
+    },
+    {
+     "text": "nosso",
+     "raw": "nosso",
+     "start": 21.474,
+     "end": 21.733
+    },
+    {
+     "text": "exemplo,",
+     "raw": "exemplo,",
+     "start": 21.767,
+     "end": 22.139
+    },
+    {
+     "text": "quinze",
+     "raw": "quinze",
+     "start": 22.334,
+     "end": 22.809
+    },
+    {
+     "text": "reais.",
+     "raw": "reais.",
+     "start": 22.873,
+     "end": 23.142
+    },
+    {
+     "text": "O",
+     "raw": "O",
+     "start": 23.413,
+     "end": 23.581
+    },
+    {
+     "text": "resto",
+     "raw": "resto",
+     "start": 23.62,
+     "end": 23.916
+    },
+    {
+     "text": "é",
+     "raw": "é",
+     "start": 23.956,
+     "end": 24.184
+    },
+    {
+     "text": "do",
+     "raw": "do",
+     "start": 24.222,
+     "end": 24.39
+    },
+    {
+     "text": "vendedor.",
+     "raw": "vendedor.",
+     "start": 24.428,
+     "end": 24.855
+    },
+    {
+     "text": "Antes",
+     "raw": "Antes",
+     "start": 25.093,
+     "end": 25.399
+    },
+    {
+     "text": "do",
+     "raw": "do",
+     "start": 25.439,
+     "end": 25.612
+    },
+    {
+     "text": "frete,",
+     "raw": "frete,",
+     "start": 25.652,
+     "end": 25.959
+    },
+    {
+     "text": "da",
+     "raw": "da",
+     "start": 25.998,
+     "end": 26.231
+    },
+    {
+     "text": "embalagem",
+     "raw": "embalagem",
+     "start": 26.27,
+     "end": 26.843
+    },
+    {
+     "text": "e",
+     "raw": "e",
+     "start": 26.883,
+     "end": 27.125
+    },
+    {
+     "text": "dos",
+     "raw": "dos",
+     "start": 27.166,
+     "end": 27.338
+    },
+    {
+     "text": "impostos",
+     "raw": "impostos",
+     "start": 27.378,
+     "end": 27.817
+    },
+    {
+     "text": "dele.",
+     "raw": "dele.",
+     "start": 27.858,
+     "end": 28.163
+    },
+    {
+     "text": "A",
+     "raw": "A",
+     "start": 28.533,
+     "end": 28.726
+    },
+    {
+     "text": "Cide-Digital",
+     "raw": "Cide-Digital",
+     "start": 28.771,
+     "end": 29.559
+    },
+    {
+     "text": "não",
+     "raw": "não",
+     "start": 29.604,
+     "end": 29.798
+    },
+    {
+     "text": "pega",
+     "raw": "pega",
+     "start": 29.842,
+     "end": 30.265
+    },
+    {
+     "text": "os",
+     "raw": "os",
+     "start": 30.309,
+     "end": 30.503
+    },
+    {
+     "text": "cem",
+     "raw": "cem",
+     "start": 30.547,
+     "end": 30.741
+    },
+    {
+     "text": "reais.",
+     "raw": "reais.",
+     "start": 30.785,
+     "end": 30.979
+    },
+    {
+     "text": "Pega",
+     "raw": "Pega",
+     "start": 31.214,
+     "end": 31.488
+    },
+    {
+     "text": "os",
+     "raw": "os",
+     "start": 31.524,
+     "end": 31.678
+    },
+    {
+     "text": "quinze.",
+     "raw": "quinze.",
+     "start": 31.714,
+     "end": 31.988
+    },
+    {
+     "text": "5%",
+     "raw": "cinco por cento",
+     "start": 32.223,
+     "end": 33.13
+    },
+    {
+     "text": "de",
+     "raw": "de",
+     "start": 33.172,
+     "end": 33.434
+    },
+    {
+     "text": "quinze",
+     "raw": "quinze",
+     "start": 33.474,
+     "end": 33.795
+    },
+    {
+     "text": "reais",
+     "raw": "reais",
+     "start": 33.837,
+     "end": 34.018
+    },
+    {
+     "text": "dá",
+     "raw": "dá",
+     "start": 34.06,
+     "end": 34.321
+    },
+    {
+     "text": "setenta",
+     "raw": "setenta",
+     "start": 34.363,
+     "end": 34.904
+    },
+    {
+     "text": "e",
+     "raw": "e",
+     "start": 34.946,
+     "end": 35.128
+    },
+    {
+     "text": "cinco",
+     "raw": "cinco",
+     "start": 35.169,
+     "end": 35.489
+    },
+    {
+     "text": "centavos.",
+     "raw": "centavos.",
+     "start": 35.532,
+     "end": 35.991
+    },
+    {
+     "text": "Menos",
+     "raw": "Menos",
+     "start": 36.203,
+     "end": 36.489
+    },
+    {
+     "text": "de",
+     "raw": "de",
+     "start": 36.527,
+     "end": 36.688
+    },
+    {
+     "text": "1%",
+     "raw": "um por cento",
+     "start": 36.726,
+     "end": 37.511
+    },
+    {
+     "text": "do",
+     "raw": "do",
+     "start": 37.548,
+     "end": 37.709
+    },
+    {
+     "text": "preço",
+     "raw": "preço",
+     "start": 37.747,
+     "end": 38.033
+    },
+    {
+     "text": "do",
+     "raw": "do",
+     "start": 38.071,
+     "end": 38.232
+    },
+    {
+     "text": "fone.",
+     "raw": "fone.",
+     "start": 38.27,
+     "end": 38.556
+    },
+    {
+     "text": "Por",
+     "raw": "Por",
+     "start": 38.893,
+     "end": 39.042
+    },
+    {
+     "text": "isso",
+     "raw": "isso",
+     "start": 39.077,
+     "end": 39.339
+    },
+    {
+     "text": "tem",
+     "raw": "tem",
+     "start": 39.375,
+     "end": 39.523
+    },
+    {
+     "text": "gente",
+     "raw": "gente",
+     "start": 39.557,
+     "end": 39.821
+    },
+    {
+     "text": "dizendo",
+     "raw": "dizendo",
+     "start": 39.854,
+     "end": 40.232
+    },
+    {
+     "text": "que",
+     "raw": "que",
+     "start": 40.267,
+     "end": 40.416
+    },
+    {
+     "text": "a",
+     "raw": "a",
+     "start": 40.449,
+     "end": 40.598
+    },
+    {
+     "text": "campanha",
+     "raw": "campanha",
+     "start": 40.633,
+     "end": 41.011
+    },
+    {
+     "text": "do",
+     "raw": "do",
+     "start": 41.044,
+     "end": 41.193
+    },
+    {
+     "text": "Mercado",
+     "raw": "Mercado",
+     "start": 41.227,
+     "end": 41.605
+    },
+    {
+     "text": "Livre",
+     "raw": "Livre",
+     "start": 41.64,
+     "end": 41.962
+    },
+    {
+     "text": "exagera.",
+     "raw": "exagera.",
+     "start": 41.997,
+     "end": 42.489
+    },
+    {
+     "text": "Olhando",
+     "raw": "Olhando",
+     "start": 42.714,
+     "end": 43.139
+    },
+    {
+     "text": "só",
+     "raw": "só",
+     "start": 43.178,
+     "end": 43.345
+    },
+    {
+     "text": "essa",
+     "raw": "essa",
+     "start": 43.384,
+     "end": 43.679
+    },
+    {
+     "text": "conta,",
+     "raw": "conta,",
+     "start": 43.718,
+     "end": 44.015
+    },
+    {
+     "text": "faz",
+     "raw": "faz",
+     "start": 44.203,
+     "end": 44.39
+    },
+    {
+     "text": "sentido.",
+     "raw": "sentido.",
+     "start": 44.434,
+     "end": 44.91
+    },
+    {
+     "text": "Só",
+     "raw": "Só",
+     "start": 45.264,
+     "end": 45.437
+    },
+    {
+     "text": "que",
+     "raw": "que",
+     "start": 45.479,
+     "end": 45.652
+    },
+    {
+     "text": "setenta",
+     "raw": "setenta",
+     "start": 45.693,
+     "end": 46.215
+    },
+    {
+     "text": "e",
+     "raw": "e",
+     "start": 46.256,
+     "end": 46.429
+    },
+    {
+     "text": "cinco",
+     "raw": "cinco",
+     "start": 46.47,
+     "end": 46.779
+    },
+    {
+     "text": "centavos",
+     "raw": "centavos",
+     "start": 46.818,
+     "end": 47.262
+    },
+    {
+     "text": "não",
+     "raw": "não",
+     "start": 47.301,
+     "end": 47.476
+    },
+    {
+     "text": "evaporam.",
+     "raw": "evaporam.",
+     "start": 47.517,
+     "end": 48.154
+    },
+    {
+     "text": "Alguém",
+     "raw": "Alguém",
+     "start": 48.423,
+     "end": 48.809
+    },
+    {
+     "text": "paga.",
+     "raw": "paga.",
+     "start": 48.858,
+     "end": 49.244
+    },
+    {
+     "text": "A",
+     "raw": "A",
+     "start": 49.553,
+     "end": 49.733
+    },
+    {
+     "text": "plataforma",
+     "raw": "plataforma",
+     "start": 49.776,
+     "end": 50.37
+    },
+    {
+     "text": "pode",
+     "raw": "pode",
+     "start": 50.413,
+     "end": 50.732
+    },
+    {
+     "text": "engolir",
+     "raw": "engolir",
+     "start": 50.773,
+     "end": 51.3
+    },
+    {
+     "text": "e",
+     "raw": "e",
+     "start": 51.342,
+     "end": 51.521
+    },
+    {
+     "text": "lucrar",
+     "raw": "lucrar",
+     "start": 51.563,
+     "end": 51.881
+    },
+    {
+     "text": "menos.",
+     "raw": "menos.",
+     "start": 51.923,
+     "end": 52.241
+    },
+    {
+     "text": "Pode",
+     "raw": "Pode",
+     "start": 52.483,
+     "end": 52.767
+    },
+    {
+     "text": "subir",
+     "raw": "subir",
+     "start": 52.803,
+     "end": 53.086
+    },
+    {
+     "text": "a",
+     "raw": "a",
+     "start": 53.123,
+     "end": 53.283
+    },
+    {
+     "text": "comissão,",
+     "raw": "comissão,",
+     "start": 53.321,
+     "end": 53.726
+    },
+    {
+     "text": "e",
+     "raw": "e",
+     "start": 53.934,
+     "end": 54.101
+    },
+    {
+     "text": "aí",
+     "raw": "aí",
+     "start": 54.14,
+     "end": 54.307
+    },
+    {
+     "text": "quem",
+     "raw": "quem",
+     "start": 54.446,
+     "end": 54.613
+    },
+    {
+     "text": "paga",
+     "raw": "paga",
+     "start": 54.652,
+     "end": 54.949
+    },
+    {
+     "text": "é",
+     "raw": "é",
+     "start": 54.988,
+     "end": 55.155
+    },
+    {
+     "text": "o",
+     "raw": "o",
+     "start": 55.193,
+     "end": 55.36
+    },
+    {
+     "text": "vendedor.",
+     "raw": "vendedor.",
+     "start": 55.399,
+     "end": 55.824
+    },
+    {
+     "text": "E",
+     "raw": "E",
+     "start": 56.074,
+     "end": 56.229
+    },
+    {
+     "text": "o",
+     "raw": "o",
+     "start": 56.265,
+     "end": 56.419
+    },
+    {
+     "text": "vendedor",
+     "raw": "vendedor",
+     "start": 56.455,
+     "end": 56.947
+    },
+    {
+     "text": "pode",
+     "raw": "pode",
+     "start": 56.983,
+     "end": 57.258
+    },
+    {
+     "text": "subir",
+     "raw": "subir",
+     "start": 57.294,
+     "end": 57.568
+    },
+    {
+     "text": "o",
+     "raw": "o",
+     "start": 57.604,
+     "end": 57.759
+    },
+    {
+     "text": "preço.",
+     "raw": "preço.",
+     "start": 57.794,
+     "end": 58.068
+    },
+    {
+     "text": "Aí",
+     "raw": "Aí",
+     "start": 58.324,
+     "end": 58.532
+    },
+    {
+     "text": "é",
+     "raw": "é",
+     "start": 58.58,
+     "end": 58.889
+    },
+    {
+     "text": "você.",
+     "raw": "você.",
+     "start": 58.937,
+     "end": 59.306
+    },
+    {
+     "text": "Economista",
+     "raw": "Economista",
+     "start": 59.663,
+     "end": 60.223
+    },
+    {
+     "text": "chama",
+     "raw": "chama",
+     "start": 60.256,
+     "end": 60.497
+    },
+    {
+     "text": "isso",
+     "raw": "isso",
+     "start": 60.53,
+     "end": 60.773
+    },
+    {
+     "text": "de",
+     "raw": "de",
+     "start": 60.804,
+     "end": 60.941
+    },
+    {
+     "text": "repasse.",
+     "raw": "repasse.",
+     "start": 60.973,
+     "end": 61.321
+    },
+    {
+     "text": "E",
+     "raw": "E",
+     "start": 61.553,
+     "end": 61.716
+    },
+    {
+     "text": "o",
+     "raw": "o",
+     "start": 61.754,
+     "end": 61.918
+    },
+    {
+     "text": "Mercado",
+     "raw": "Mercado",
+     "start": 61.956,
+     "end": 62.611
+    },
+    {
+     "text": "Livre",
+     "raw": "Livre",
+     "start": 62.648,
+     "end": 62.938
+    },
+    {
+     "text": "já",
+     "raw": "já",
+     "start": 62.975,
+     "end": 63.138
+    },
+    {
+     "text": "disse",
+     "raw": "disse",
+     "start": 63.176,
+     "end": 63.465
+    },
+    {
+     "text": "o",
+     "raw": "o",
+     "start": 63.504,
+     "end": 63.666
+    },
+    {
+     "text": "que",
+     "raw": "que",
+     "start": 63.704,
+     "end": 63.867
+    },
+    {
+     "text": "vai",
+     "raw": "vai",
+     "start": 63.905,
+     "end": 64.069
+    },
+    {
+     "text": "fazer.",
+     "raw": "fazer.",
+     "start": 64.106,
+     "end": 64.395
+    },
+    {
+     "text": "Na",
+     "raw": "Na",
+     "start": 64.653,
+     "end": 64.797
+    },
+    {
+     "text": "campanha",
+     "raw": "campanha",
+     "start": 64.831,
+     "end": 65.195
+    },
+    {
+     "text": "que",
+     "raw": "que",
+     "start": 65.228,
+     "end": 65.373
+    },
+    {
+     "text": "começou",
+     "raw": "começou",
+     "start": 65.405,
+     "end": 65.77
+    },
+    {
+     "text": "em",
+     "raw": "em",
+     "start": 65.804,
+     "end": 65.947
+    },
+    {
+     "text": "9",
+     "raw": "nove",
+     "start": 65.98,
+     "end": 66.236
+    },
+    {
+     "text": "de",
+     "raw": "de",
+     "start": 66.269,
+     "end": 66.412
+    },
+    {
+     "text": "dezembro",
+     "raw": "dezembro",
+     "start": 66.445,
+     "end": 66.81
+    },
+    {
+     "text": "de",
+     "raw": "de",
+     "start": 66.843,
+     "end": 66.987
+    },
+    {
+     "text": "2026,",
+     "raw": "dois mil e vinte e seis,",
+     "start": 67.02,
+     "end": 68.16
+    },
+    {
+     "text": "avisou:",
+     "raw": "avisou:",
+     "start": 68.303,
+     "end": 68.761
+    },
+    {
+     "text": "se",
+     "raw": "se",
+     "start": 68.993,
+     "end": 69.17
+    },
+    {
+     "text": "o",
+     "raw": "o",
+     "start": 69.212,
+     "end": 69.388
+    },
+    {
+     "text": "projeto",
+     "raw": "projeto",
+     "start": 69.429,
+     "end": 69.879
+    },
+    {
+     "text": "passar",
+     "raw": "passar",
+     "start": 69.92,
+     "end": 70.233
+    },
+    {
+     "text": "desse",
+     "raw": "desse",
+     "start": 70.275,
+     "end": 70.588
+    },
+    {
+     "text": "jeito,",
+     "raw": "jeito,",
+     "start": 70.629,
+     "end": 70.942
+    },
+    {
+     "text": "vai",
+     "raw": "vai",
+     "start": 71.123,
+     "end": 71.313
+    },
+    {
+     "text": "cobrar",
+     "raw": "cobrar",
+     "start": 71.356,
+     "end": 71.691
+    },
+    {
+     "text": "mais",
+     "raw": "mais",
+     "start": 71.734,
+     "end": 71.923
+    },
+    {
+     "text": "de",
+     "raw": "de",
+     "start": 71.968,
+     "end": 72.156
+    },
+    {
+     "text": "quem",
+     "raw": "quem",
+     "start": 72.2,
+     "end": 72.388
+    },
+    {
+     "text": "vende",
+     "raw": "vende",
+     "start": 72.432,
+     "end": 72.767
+    },
+    {
+     "text": "lá.",
+     "raw": "lá.",
+     "start": 72.81,
+     "end": 72.999
+    },
+    {
+     "text": "O",
+     "raw": "O",
+     "start": 73.421,
+     "end": 73.617
+    },
+    {
+     "text": "problema",
+     "raw": "problema",
+     "start": 73.661,
+     "end": 74.159
+    },
+    {
+     "text": "é",
+     "raw": "é",
+     "start": 74.293,
+     "end": 74.488
+    },
+    {
+     "text": "repasse",
+     "raw": "repasse",
+     "start": 74.535,
+     "end": 75.03
+    },
+    {
+     "text": "maior",
+     "raw": "maior",
+     "start": 75.077,
+     "end": 75.272
+    },
+    {
+     "text": "que",
+     "raw": "que",
+     "start": 75.316,
+     "end": 75.512
+    },
+    {
+     "text": "o",
+     "raw": "o",
+     "start": 75.558,
+     "end": 75.754
+    },
+    {
+     "text": "imposto.",
+     "raw": "imposto.",
+     "start": 75.798,
+     "end": 76.296
+    },
+    {
+     "text": "Foi",
+     "raw": "Foi",
+     "start": 76.641,
+     "end": 76.798
+    },
+    {
+     "text": "isso",
+     "raw": "isso",
+     "start": 76.834,
+     "end": 77.113
+    },
+    {
+     "text": "que",
+     "raw": "que",
+     "start": 77.149,
+     "end": 77.308
+    },
+    {
+     "text": "mediram",
+     "raw": "mediram",
+     "start": 77.344,
+     "end": 77.744
+    },
+    {
+     "text": "na",
+     "raw": "na",
+     "start": 77.78,
+     "end": 77.938
+    },
+    {
+     "text": "Europa.",
+     "raw": "Europa.",
+     "start": 77.975,
+     "end": 78.375
+    }
+   ]
+  },
+  {
+   "id": "2",
+   "tema": "Mensagem no WhatsApp",
+   "end": 63.81,
+   "voiceEnd": 61.21,
+   "segs": [
+    {
+     "part": "01",
+     "from": 0.01,
+     "to": 26.066,
+     "at": 0.2,
+     "end": 26.256
+    },
+    {
+     "part": "03",
+     "from": 3.006,
+     "to": 33.878,
+     "at": 26.376,
+     "end": 57.248
+    },
+    {
+     "part": "03",
+     "from": 33.878,
+     "to": 37.721,
+     "at": 57.368,
+     "end": 61.21
+    }
+   ],
+   "words": [
+    {
+     "text": "Seu",
+     "raw": "Seu",
+     "start": 0.21,
+     "end": 0.38
+    },
+    {
+     "text": "celular",
+     "raw": "celular",
+     "start": 0.419,
+     "end": 0.851
+    },
+    {
+     "text": "vibra",
+     "raw": "vibra",
+     "start": 0.89,
+     "end": 1.191
+    },
+    {
+     "text": "em",
+     "raw": "em",
+     "start": 1.231,
+     "end": 1.401
+    },
+    {
+     "text": "cima",
+     "raw": "cima",
+     "start": 1.44,
+     "end": 1.741
+    },
+    {
+     "text": "da",
+     "raw": "da",
+     "start": 1.78,
+     "end": 1.95
+    },
+    {
+     "text": "mesa.",
+     "raw": "mesa.",
+     "start": 1.99,
+     "end": 2.291
+    },
+    {
+     "text": "É",
+     "raw": "É",
+     "start": 2.61,
+     "end": 2.744
+    },
+    {
+     "text": "o",
+     "raw": "o",
+     "start": 2.775,
+     "end": 2.909
+    },
+    {
+     "text": "Mercado",
+     "raw": "Mercado",
+     "start": 2.94,
+     "end": 3.281
+    },
+    {
+     "text": "Livre.",
+     "raw": "Livre.",
+     "start": 3.312,
+     "end": 3.549
+    },
+    {
+     "text": "No",
+     "raw": "No",
+     "start": 3.77,
+     "end": 3.98
+    },
+    {
+     "text": "WhatsApp.",
+     "raw": "WhatsApp.",
+     "start": 4.029,
+     "end": 4.461
+    },
+    {
+     "text": "Você",
+     "raw": "Você",
+     "start": 4.81,
+     "end": 5.067
+    },
+    {
+     "text": "abre",
+     "raw": "abre",
+     "start": 5.1,
+     "end": 5.357
+    },
+    {
+     "text": "achando",
+     "raw": "achando",
+     "start": 5.391,
+     "end": 5.759
+    },
+    {
+     "text": "que",
+     "raw": "que",
+     "start": 5.792,
+     "end": 5.938
+    },
+    {
+     "text": "é",
+     "raw": "é",
+     "start": 5.971,
+     "end": 6.116
+    },
+    {
+     "text": "cupom.",
+     "raw": "cupom.",
+     "start": 6.15,
+     "end": 6.467
+    },
+    {
+     "text": "Não",
+     "raw": "Não",
+     "start": 6.79,
+     "end": 6.997
+    },
+    {
+     "text": "é.",
+     "raw": "é.",
+     "start": 7.045,
+     "end": 7.252
+    },
+    {
+     "text": "É",
+     "raw": "É",
+     "start": 7.53,
+     "end": 7.688
+    },
+    {
+     "text": "um",
+     "raw": "um",
+     "start": 7.725,
+     "end": 7.884
+    },
+    {
+     "text": "aviso",
+     "raw": "aviso",
+     "start": 7.92,
+     "end": 8.422
+    },
+    {
+     "text": "contra",
+     "raw": "contra",
+     "start": 8.459,
+     "end": 8.739
+    },
+    {
+     "text": "um",
+     "raw": "um",
+     "start": 8.776,
+     "end": 8.935
+    },
+    {
+     "text": "imposto.",
+     "raw": "imposto.",
+     "start": 8.971,
+     "end": 9.373
+    },
+    {
+     "text": "\"Quem",
+     "raw": "\"Quem",
+     "start": 9.73,
+     "end": 9.931
+    },
+    {
+     "text": "vende",
+     "raw": "vende",
+     "start": 9.977,
+     "end": 10.333
+    },
+    {
+     "text": "vai",
+     "raw": "vai",
+     "start": 10.379,
+     "end": 10.58
+    },
+    {
+     "text": "ganhar",
+     "raw": "ganhar",
+     "start": 10.626,
+     "end": 10.982
+    },
+    {
+     "text": "menos.",
+     "raw": "menos.",
+     "start": 11.028,
+     "end": 11.384
+    },
+    {
+     "text": "Quem",
+     "raw": "Quem",
+     "start": 11.63,
+     "end": 11.832
+    },
+    {
+     "text": "compra",
+     "raw": "compra",
+     "start": 11.879,
+     "end": 12.237
+    },
+    {
+     "text": "vai",
+     "raw": "vai",
+     "start": 12.284,
+     "end": 12.546
+    },
+    {
+     "text": "pagar",
+     "raw": "pagar",
+     "start": 12.592,
+     "end": 12.95
+    },
+    {
+     "text": "mais.\"",
+     "raw": "mais.\"",
+     "start": 12.997,
+     "end": 13.199
+    },
+    {
+     "text": "O",
+     "raw": "O",
+     "start": 13.246,
+     "end": 13.698
+    },
+    {
+     "text": "imposto",
+     "raw": "imposto",
+     "start": 13.745,
+     "end": 14.258
+    },
+    {
+     "text": "se",
+     "raw": "se",
+     "start": 14.305,
+     "end": 14.507
+    },
+    {
+     "text": "chama",
+     "raw": "chama",
+     "start": 14.554,
+     "end": 14.912
+    },
+    {
+     "text": "Cide-Digital.",
+     "raw": "Cide-Digital.",
+     "start": 14.959,
+     "end": 15.783
+    },
+    {
+     "text": "Só",
+     "raw": "Só",
+     "start": 16.05,
+     "end": 16.194
+    },
+    {
+     "text": "que",
+     "raw": "que",
+     "start": 16.227,
+     "end": 16.371
+    },
+    {
+     "text": "ele",
+     "raw": "ele",
+     "start": 16.404,
+     "end": 16.659
+    },
+    {
+     "text": "não",
+     "raw": "não",
+     "start": 16.692,
+     "end": 16.836
+    },
+    {
+     "text": "é",
+     "raw": "é",
+     "start": 16.869,
+     "end": 17.013
+    },
+    {
+     "text": "cobrado",
+     "raw": "cobrado",
+     "start": 17.046,
+     "end": 17.412
+    },
+    {
+     "text": "de",
+     "raw": "de",
+     "start": 17.445,
+     "end": 17.589
+    },
+    {
+     "text": "você.",
+     "raw": "você.",
+     "start": 17.622,
+     "end": 17.877
+    },
+    {
+     "text": "Nem",
+     "raw": "Nem",
+     "start": 18.15,
+     "end": 18.295
+    },
+    {
+     "text": "da",
+     "raw": "da",
+     "start": 18.329,
+     "end": 18.474
+    },
+    {
+     "text": "lojinha",
+     "raw": "lojinha",
+     "start": 18.508,
+     "end": 18.877
+    },
+    {
+     "text": "que",
+     "raw": "que",
+     "start": 18.91,
+     "end": 19.056
+    },
+    {
+     "text": "te",
+     "raw": "te",
+     "start": 19.089,
+     "end": 19.234
+    },
+    {
+     "text": "vendeu",
+     "raw": "vendeu",
+     "start": 19.268,
+     "end": 19.525
+    },
+    {
+     "text": "a",
+     "raw": "a",
+     "start": 19.559,
+     "end": 19.704
+    },
+    {
+     "text": "capinha.",
+     "raw": "capinha.",
+     "start": 19.738,
+     "end": 20.106
+    },
+    {
+     "text": "É",
+     "raw": "É",
+     "start": 20.33,
+     "end": 20.513
+    },
+    {
+     "text": "cobrado",
+     "raw": "cobrado",
+     "start": 20.555,
+     "end": 21.018
+    },
+    {
+     "text": "das",
+     "raw": "das",
+     "start": 21.06,
+     "end": 21.243
+    },
+    {
+     "text": "gigantes",
+     "raw": "gigantes",
+     "start": 21.285,
+     "end": 21.748
+    },
+    {
+     "text": "da",
+     "raw": "da",
+     "start": 21.79,
+     "end": 21.973
+    },
+    {
+     "text": "internet.",
+     "raw": "internet.",
+     "start": 22.015,
+     "end": 22.478
+    },
+    {
+     "text": "Então",
+     "raw": "Então",
+     "start": 22.78,
+     "end": 23.061
+    },
+    {
+     "text": "por",
+     "raw": "por",
+     "start": 23.168,
+     "end": 23.327
+    },
+    {
+     "text": "que",
+     "raw": "que",
+     "start": 23.424,
+     "end": 23.583
+    },
+    {
+     "text": "uma",
+     "raw": "uma",
+     "start": 23.619,
+     "end": 23.901
+    },
+    {
+     "text": "gigante",
+     "raw": "gigante",
+     "start": 23.937,
+     "end": 24.341
+    },
+    {
+     "text": "mandaria",
+     "raw": "mandaria",
+     "start": 24.378,
+     "end": 24.781
+    },
+    {
+     "text": "esse",
+     "raw": "esse",
+     "start": 24.888,
+     "end": 25.169
+    },
+    {
+     "text": "recado",
+     "raw": "recado",
+     "start": 25.206,
+     "end": 25.61
+    },
+    {
+     "text": "pra",
+     "raw": "pra",
+     "start": 25.646,
+     "end": 25.805
+    },
+    {
+     "text": "você?",
+     "raw": "você?",
+     "start": 25.842,
+     "end": 26.123
+    },
+    {
+     "text": "Porque",
+     "raw": "Porque",
+     "start": 26.58,
+     "end": 26.898
+    },
+    {
+     "text": "imposto",
+     "raw": "imposto",
+     "start": 26.94,
+     "end": 27.396
+    },
+    {
+     "text": "que",
+     "raw": "que",
+     "start": 27.438,
+     "end": 27.618
+    },
+    {
+     "text": "ninguém",
+     "raw": "ninguém",
+     "start": 27.659,
+     "end": 27.977
+    },
+    {
+     "text": "vê,",
+     "raw": "vê,",
+     "start": 28.019,
+     "end": 28.199
+    },
+    {
+     "text": "ninguém",
+     "raw": "ninguém",
+     "start": 28.46,
+     "end": 28.811
+    },
+    {
+     "text": "briga",
+     "raw": "briga",
+     "start": 28.857,
+     "end": 29.208
+    },
+    {
+     "text": "contra.",
+     "raw": "contra.",
+     "start": 29.253,
+     "end": 29.604
+    },
+    {
+     "text": "Se",
+     "raw": "Se",
+     "start": 29.9,
+     "end": 30.031
+    },
+    {
+     "text": "você",
+     "raw": "você",
+     "start": 30.061,
+     "end": 30.292
+    },
+    {
+     "text": "acha",
+     "raw": "acha",
+     "start": 30.323,
+     "end": 30.554
+    },
+    {
+     "text": "que",
+     "raw": "que",
+     "start": 30.584,
+     "end": 30.715
+    },
+    {
+     "text": "a",
+     "raw": "a",
+     "start": 30.745,
+     "end": 30.876
+    },
+    {
+     "text": "conta",
+     "raw": "conta",
+     "start": 30.906,
+     "end": 31.138
+    },
+    {
+     "text": "é",
+     "raw": "é",
+     "start": 31.168,
+     "end": 31.299
+    },
+    {
+     "text": "sua,",
+     "raw": "sua,",
+     "start": 31.329,
+     "end": 31.46
+    },
+    {
+     "text": "vai",
+     "raw": "vai",
+     "start": 31.68,
+     "end": 31.82
+    },
+    {
+     "text": "lá",
+     "raw": "lá",
+     "start": 31.852,
+     "end": 31.991
+    },
+    {
+     "text": "e",
+     "raw": "e",
+     "start": 32.024,
+     "end": 32.163
+    },
+    {
+     "text": "cobra",
+     "raw": "cobra",
+     "start": 32.195,
+     "end": 32.542
+    },
+    {
+     "text": "o",
+     "raw": "o",
+     "start": 32.574,
+     "end": 32.714
+    },
+    {
+     "text": "deputado.",
+     "raw": "deputado.",
+     "start": 32.746,
+     "end": 33.208
+    },
+    {
+     "text": "Cobra",
+     "raw": "Cobra",
+     "start": 33.53,
+     "end": 33.801
+    },
+    {
+     "text": "o",
+     "raw": "o",
+     "start": 33.837,
+     "end": 33.99
+    },
+    {
+     "text": "senador.",
+     "raw": "senador.",
+     "start": 34.025,
+     "end": 34.415
+    },
+    {
+     "text": "E",
+     "raw": "E",
+     "start": 34.8,
+     "end": 34.968
+    },
+    {
+     "text": "a",
+     "raw": "a",
+     "start": 35.007,
+     "end": 35.175
+    },
+    {
+     "text": "empresa",
+     "raw": "empresa",
+     "start": 35.214,
+     "end": 35.64
+    },
+    {
+     "text": "nem",
+     "raw": "nem",
+     "start": 35.679,
+     "end": 35.847
+    },
+    {
+     "text": "precisa",
+     "raw": "precisa",
+     "start": 35.886,
+     "end": 36.312
+    },
+    {
+     "text": "mentir",
+     "raw": "mentir",
+     "start": 36.351,
+     "end": 36.648
+    },
+    {
+     "text": "pra",
+     "raw": "pra",
+     "start": 36.687,
+     "end": 36.855
+    },
+    {
+     "text": "isso.",
+     "raw": "isso.",
+     "start": 36.894,
+     "end": 37.191
+    },
+    {
+     "text": "A",
+     "raw": "A",
+     "start": 37.44,
+     "end": 37.62
+    },
+    {
+     "text": "mensagem",
+     "raw": "mensagem",
+     "start": 37.662,
+     "end": 38.12
+    },
+    {
+     "text": "diz",
+     "raw": "diz",
+     "start": 38.161,
+     "end": 38.341
+    },
+    {
+     "text": "que",
+     "raw": "que",
+     "start": 38.383,
+     "end": 38.563
+    },
+    {
+     "text": "você",
+     "raw": "você",
+     "start": 38.605,
+     "end": 38.924
+    },
+    {
+     "text": "vai",
+     "raw": "vai",
+     "start": 38.966,
+     "end": 39.146
+    },
+    {
+     "text": "pagar",
+     "raw": "pagar",
+     "start": 39.187,
+     "end": 39.506
+    },
+    {
+     "text": "mais.",
+     "raw": "mais.",
+     "start": 39.548,
+     "end": 39.728
+    },
+    {
+     "text": "Não",
+     "raw": "Não",
+     "start": 39.98,
+     "end": 40.119
+    },
+    {
+     "text": "diz",
+     "raw": "diz",
+     "start": 40.152,
+     "end": 40.291
+    },
+    {
+     "text": "que",
+     "raw": "que",
+     "start": 40.323,
+     "end": 40.462
+    },
+    {
+     "text": "o",
+     "raw": "o",
+     "start": 40.495,
+     "end": 40.634
+    },
+    {
+     "text": "imposto",
+     "raw": "imposto",
+     "start": 40.666,
+     "end": 41.02
+    },
+    {
+     "text": "é",
+     "raw": "é",
+     "start": 41.052,
+     "end": 41.192
+    },
+    {
+     "text": "sobre",
+     "raw": "sobre",
+     "start": 41.224,
+     "end": 41.47
+    },
+    {
+     "text": "a",
+     "raw": "a",
+     "start": 41.502,
+     "end": 41.642
+    },
+    {
+     "text": "comissão.",
+     "raw": "comissão.",
+     "start": 41.674,
+     "end": 42.028
+    },
+    {
+     "text": "Nem",
+     "raw": "Nem",
+     "start": 42.3,
+     "end": 42.507
+    },
+    {
+     "text": "que,",
+     "raw": "que,",
+     "start": 42.555,
+     "end": 42.762
+    },
+    {
+     "text": "por",
+     "raw": "por",
+     "start": 42.81,
+     "end": 43.078
+    },
+    {
+     "text": "compra,",
+     "raw": "compra,",
+     "start": 43.125,
+     "end": 43.492
+    },
+    {
+     "text": "pode",
+     "raw": "pode",
+     "start": 43.71,
+     "end": 43.994
+    },
+    {
+     "text": "ser",
+     "raw": "ser",
+     "start": 44.031,
+     "end": 44.261
+    },
+    {
+     "text": "coisa",
+     "raw": "coisa",
+     "start": 44.298,
+     "end": 44.582
+    },
+    {
+     "text": "de",
+     "raw": "de",
+     "start": 44.619,
+     "end": 44.779
+    },
+    {
+     "text": "centavos.",
+     "raw": "centavos.",
+     "start": 44.816,
+     "end": 45.223
+    },
+    {
+     "text": "A",
+     "raw": "A",
+     "start": 45.52,
+     "end": 45.71
+    },
+    {
+     "text": "mensagem",
+     "raw": "mensagem",
+     "start": 45.754,
+     "end": 46.237
+    },
+    {
+     "text": "veio",
+     "raw": "veio",
+     "start": 46.281,
+     "end": 46.471
+    },
+    {
+     "text": "por",
+     "raw": "por",
+     "start": 46.515,
+     "end": 46.706
+    },
+    {
+     "text": "e-mail,",
+     "raw": "e-mail,",
+     "start": 46.749,
+     "end": 47.086
+    },
+    {
+     "text": "pelo",
+     "raw": "pelo",
+     "start": 47.24,
+     "end": 47.544
+    },
+    {
+     "text": "aplicativo",
+     "raw": "aplicativo",
+     "start": 47.583,
+     "end": 48.283
+    },
+    {
+     "text": "e",
+     "raw": "e",
+     "start": 48.322,
+     "end": 48.494
+    },
+    {
+     "text": "pelo",
+     "raw": "pelo",
+     "start": 48.534,
+     "end": 48.837
+    },
+    {
+     "text": "WhatsApp,",
+     "raw": "WhatsApp,",
+     "start": 48.877,
+     "end": 49.18
+    },
+    {
+     "text": "no",
+     "raw": "no",
+     "start": 49.33,
+     "end": 49.505
+    },
+    {
+     "text": "mesmo",
+     "raw": "mesmo",
+     "start": 49.545,
+     "end": 49.855
+    },
+    {
+     "text": "dia",
+     "raw": "dia",
+     "start": 49.895,
+     "end": 50.07
+    },
+    {
+     "text": "da",
+     "raw": "da",
+     "start": 50.11,
+     "end": 50.285
+    },
+    {
+     "text": "votação",
+     "raw": "votação",
+     "start": 50.326,
+     "end": 50.77
+    },
+    {
+     "text": "na",
+     "raw": "na",
+     "start": 50.81,
+     "end": 50.985
+    },
+    {
+     "text": "Câmara.",
+     "raw": "Câmara.",
+     "start": 51.026,
+     "end": 51.47
+    },
+    {
+     "text": "Não",
+     "raw": "Não",
+     "start": 51.77,
+     "end": 51.917
+    },
+    {
+     "text": "tem",
+     "raw": "tem",
+     "start": 51.95,
+     "end": 52.097
+    },
+    {
+     "text": "nada",
+     "raw": "nada",
+     "start": 52.131,
+     "end": 52.39
+    },
+    {
+     "text": "de",
+     "raw": "de",
+     "start": 52.424,
+     "end": 52.57
+    },
+    {
+     "text": "ilegal:",
+     "raw": "ilegal:",
+     "start": 52.604,
+     "end": 52.976
+    },
+    {
+     "text": "empresa",
+     "raw": "empresa",
+     "start": 53.24,
+     "end": 53.593
+    },
+    {
+     "text": "pode",
+     "raw": "pode",
+     "start": 53.625,
+     "end": 53.961
+    },
+    {
+     "text": "defender",
+     "raw": "defender",
+     "start": 53.993,
+     "end": 54.346
+    },
+    {
+     "text": "o",
+     "raw": "o",
+     "start": 54.378,
+     "end": 54.517
+    },
+    {
+     "text": "que",
+     "raw": "que",
+     "start": 54.55,
+     "end": 54.689
+    },
+    {
+     "text": "é",
+     "raw": "é",
+     "start": 54.721,
+     "end": 54.86
+    },
+    {
+     "text": "dela.",
+     "raw": "dela.",
+     "start": 54.892,
+     "end": 55.138
+    },
+    {
+     "text": "Mas",
+     "raw": "Mas",
+     "start": 55.42,
+     "end": 55.61
+    },
+    {
+     "text": "a",
+     "raw": "a",
+     "start": 55.654,
+     "end": 55.844
+    },
+    {
+     "text": "mensagem",
+     "raw": "mensagem",
+     "start": 55.888,
+     "end": 56.371
+    },
+    {
+     "text": "tem",
+     "raw": "tem",
+     "start": 56.535,
+     "end": 56.726
+    },
+    {
+     "text": "lado.",
+     "raw": "lado.",
+     "start": 56.769,
+     "end": 57.106
+    },
+    {
+     "text": "Pra",
+     "raw": "Pra",
+     "start": 57.51,
+     "end": 57.675
+    },
+    {
+     "text": "saber",
+     "raw": "saber",
+     "start": 57.713,
+     "end": 58.004
+    },
+    {
+     "text": "o",
+     "raw": "o",
+     "start": 58.042,
+     "end": 58.207
+    },
+    {
+     "text": "que",
+     "raw": "que",
+     "start": 58.335,
+     "end": 58.5
+    },
+    {
+     "text": "pesa",
+     "raw": "pesa",
+     "start": 58.538,
+     "end": 58.829
+    },
+    {
+     "text": "mais,",
+     "raw": "mais,",
+     "start": 58.867,
+     "end": 59.032
+    },
+    {
+     "text": "tem",
+     "raw": "tem",
+     "start": 59.23,
+     "end": 59.4
+    },
+    {
+     "text": "que",
+     "raw": "que",
+     "start": 59.44,
+     "end": 59.61
+    },
+    {
+     "text": "olhar",
+     "raw": "olhar",
+     "start": 59.649,
+     "end": 60.111
+    },
+    {
+     "text": "quem",
+     "raw": "quem",
+     "start": 60.15,
+     "end": 60.321
+    },
+    {
+     "text": "já",
+     "raw": "já",
+     "start": 60.36,
+     "end": 60.53
+    },
+    {
+     "text": "fez",
+     "raw": "fez",
+     "start": 60.57,
+     "end": 60.74
+    },
+    {
+     "text": "antes.",
+     "raw": "antes.",
+     "start": 60.779,
+     "end": 61.081
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "tema": "Quem perde",
+   "end": 70.587,
+   "voiceEnd": 67.987,
+   "segs": [
+    {
+     "part": "05",
+     "from": 132.752,
+     "to": 136.666,
+     "at": 0.2,
+     "end": 4.114
+    },
+    {
+     "part": "05",
+     "from": 115.799,
+     "to": 125.177,
+     "at": 4.234,
+     "end": 13.612
+    },
+    {
+     "part": "05",
+     "from": 37.451,
+     "to": 59.383,
+     "at": 13.732,
+     "end": 35.665
+    },
+    {
+     "part": "05",
+     "from": 59.383,
+     "to": 74.691,
+     "at": 35.785,
+     "end": 51.093
+    },
+    {
+     "part": "05",
+     "from": 136.666,
+     "to": 153.44,
+     "at": 51.213,
+     "end": 67.987
+    }
+   ],
+   "words": [
+    {
+     "text": "O",
+     "raw": "O",
+     "start": 0.318,
+     "end": 0.48
+    },
+    {
+     "text": "imposto",
+     "raw": "imposto",
+     "start": 0.517,
+     "end": 0.989
+    },
+    {
+     "text": "é",
+     "raw": "é",
+     "start": 1.086,
+     "end": 1.248
+    },
+    {
+     "text": "das",
+     "raw": "das",
+     "start": 1.285,
+     "end": 1.447
+    },
+    {
+     "text": "gigantes",
+     "raw": "gigantes",
+     "start": 1.485,
+     "end": 1.896
+    },
+    {
+     "text": "mas",
+     "raw": "mas",
+     "start": 2.008,
+     "end": 2.35
+    },
+    {
+     "text": "quem",
+     "raw": "quem",
+     "start": 2.388,
+     "end": 2.55
+    },
+    {
+     "text": "paga",
+     "raw": "paga",
+     "start": 2.587,
+     "end": 2.934
+    },
+    {
+     "text": "a",
+     "raw": "a",
+     "start": 2.971,
+     "end": 3.133
+    },
+    {
+     "text": "conta",
+     "raw": "conta",
+     "start": 3.171,
+     "end": 3.457
+    },
+    {
+     "text": "no",
+     "raw": "no",
+     "start": 3.495,
+     "end": 3.657
+    },
+    {
+     "text": "final?",
+     "raw": "final?",
+     "start": 3.694,
+     "end": 3.981
+    },
+    {
+     "text": "O",
+     "raw": "O",
+     "start": 4.356,
+     "end": 4.521
+    },
+    {
+     "text": "Mercado",
+     "raw": "Mercado",
+     "start": 4.559,
+     "end": 4.978
+    },
+    {
+     "text": "Livre",
+     "raw": "Livre",
+     "start": 5.016,
+     "end": 5.308
+    },
+    {
+     "text": "já",
+     "raw": "já",
+     "start": 5.346,
+     "end": 5.512
+    },
+    {
+     "text": "disse",
+     "raw": "disse",
+     "start": 5.55,
+     "end": 5.842
+    },
+    {
+     "text": "que",
+     "raw": "que",
+     "start": 5.88,
+     "end": 6.045
+    },
+    {
+     "text": "vai",
+     "raw": "vai",
+     "start": 6.083,
+     "end": 6.248
+    },
+    {
+     "text": "cobrar",
+     "raw": "cobrar",
+     "start": 6.286,
+     "end": 6.578
+    },
+    {
+     "text": "mais",
+     "raw": "mais",
+     "start": 6.616,
+     "end": 6.781
+    },
+    {
+     "text": "de",
+     "raw": "de",
+     "start": 6.819,
+     "end": 6.985
+    },
+    {
+     "text": "quem",
+     "raw": "quem",
+     "start": 7.023,
+     "end": 7.188
+    },
+    {
+     "text": "vende.",
+     "raw": "vende.",
+     "start": 7.226,
+     "end": 7.518
+    },
+    {
+     "text": "Na",
+     "raw": "Na",
+     "start": 7.766,
+     "end": 7.934
+    },
+    {
+     "text": "Europa,",
+     "raw": "Europa,",
+     "start": 7.972,
+     "end": 8.397
+    },
+    {
+     "text": "a",
+     "raw": "a",
+     "start": 8.566,
+     "end": 8.731
+    },
+    {
+     "text": "Amazon",
+     "raw": "Amazon",
+     "start": 8.769,
+     "end": 9.186
+    },
+    {
+     "text": "fez",
+     "raw": "fez",
+     "start": 9.224,
+     "end": 9.389
+    },
+    {
+     "text": "isso,",
+     "raw": "isso,",
+     "start": 9.427,
+     "end": 9.718
+    },
+    {
+     "text": "e",
+     "raw": "e",
+     "start": 9.906,
+     "end": 10.065
+    },
+    {
+     "text": "o",
+     "raw": "o",
+     "start": 10.101,
+     "end": 10.26
+    },
+    {
+     "text": "cliente",
+     "raw": "cliente",
+     "start": 10.296,
+     "end": 10.577
+    },
+    {
+     "text": "pagou",
+     "raw": "pagou",
+     "start": 10.613,
+     "end": 10.894
+    },
+    {
+     "text": "mais",
+     "raw": "mais",
+     "start": 10.93,
+     "end": 11.089
+    },
+    {
+     "text": "de",
+     "raw": "de",
+     "start": 11.125,
+     "end": 11.284
+    },
+    {
+     "text": "um",
+     "raw": "um",
+     "start": 11.421,
+     "end": 11.579
+    },
+    {
+     "text": "euro",
+     "raw": "euro",
+     "start": 11.616,
+     "end": 11.896
+    },
+    {
+     "text": "pra",
+     "raw": "pra",
+     "start": 11.993,
+     "end": 12.151
+    },
+    {
+     "text": "cada",
+     "raw": "cada",
+     "start": 12.278,
+     "end": 12.558
+    },
+    {
+     "text": "euro",
+     "raw": "euro",
+     "start": 12.595,
+     "end": 12.875
+    },
+    {
+     "text": "de",
+     "raw": "de",
+     "start": 12.912,
+     "end": 13.07
+    },
+    {
+     "text": "imposto.",
+     "raw": "imposto.",
+     "start": 13.107,
+     "end": 13.509
+    },
+    {
+     "text": "Quem",
+     "raw": "Quem",
+     "start": 13.882,
+     "end": 14.043
+    },
+    {
+     "text": "perde",
+     "raw": "perde",
+     "start": 14.081,
+     "end": 14.366
+    },
+    {
+     "text": "primeiro",
+     "raw": "primeiro",
+     "start": 14.403,
+     "end": 14.813
+    },
+    {
+     "text": "são",
+     "raw": "são",
+     "start": 14.85,
+     "end": 15.011
+    },
+    {
+     "text": "as",
+     "raw": "as",
+     "start": 15.049,
+     "end": 15.21
+    },
+    {
+     "text": "plataformas",
+     "raw": "plataformas",
+     "start": 15.247,
+     "end": 15.781
+    },
+    {
+     "text": "grandes,",
+     "raw": "grandes,",
+     "start": 15.818,
+     "end": 16.104
+    },
+    {
+     "text": "na",
+     "raw": "na",
+     "start": 16.141,
+     "end": 16.302
+    },
+    {
+     "text": "margem.",
+     "raw": "margem.",
+     "start": 16.339,
+     "end": 16.625
+    },
+    {
+     "text": "Pelo",
+     "raw": "Pelo",
+     "start": 16.742,
+     "end": 17.114
+    },
+    {
+     "text": "menos",
+     "raw": "menos",
+     "start": 17.162,
+     "end": 17.774
+    },
+    {
+     "text": "no",
+     "raw": "no",
+     "start": 17.822,
+     "end": 18.032
+    },
+    {
+     "text": "começo,",
+     "raw": "começo,",
+     "start": 18.08,
+     "end": 18.614
+    },
+    {
+     "text": "isso",
+     "raw": "isso",
+     "start": 18.812,
+     "end": 19.045
+    },
+    {
+     "text": "é",
+     "raw": "é",
+     "start": 19.076,
+     "end": 19.208
+    },
+    {
+     "text": "certo.",
+     "raw": "certo.",
+     "start": 19.238,
+     "end": 19.532
+    },
+    {
+     "text": "Depois,",
+     "raw": "Depois,",
+     "start": 19.782,
+     "end": 20.313
+    },
+    {
+     "text": "o",
+     "raw": "o",
+     "start": 20.502,
+     "end": 20.667
+    },
+    {
+     "text": "vendedor",
+     "raw": "vendedor",
+     "start": 20.706,
+     "end": 21.126
+    },
+    {
+     "text": "pequeno.",
+     "raw": "pequeno.",
+     "start": 21.164,
+     "end": 21.584
+    },
+    {
+     "text": "O",
+     "raw": "O",
+     "start": 21.812,
+     "end": 21.996
+    },
+    {
+     "text": "elo",
+     "raw": "elo",
+     "start": 22.039,
+     "end": 22.365
+    },
+    {
+     "text": "mais",
+     "raw": "mais",
+     "start": 22.407,
+     "end": 22.591
+    },
+    {
+     "text": "fraco.",
+     "raw": "fraco.",
+     "start": 22.634,
+     "end": 22.96
+    },
+    {
+     "text": "Ele",
+     "raw": "Ele",
+     "start": 23.222,
+     "end": 23.537
+    },
+    {
+     "text": "não",
+     "raw": "não",
+     "start": 23.578,
+     "end": 23.756
+    },
+    {
+     "text": "negocia",
+     "raw": "negocia",
+     "start": 23.797,
+     "end": 24.248
+    },
+    {
+     "text": "comissão.",
+     "raw": "comissão.",
+     "start": 24.289,
+     "end": 24.741
+    },
+    {
+     "text": "Aceita",
+     "raw": "Aceita",
+     "start": 24.982,
+     "end": 25.398
+    },
+    {
+     "text": "a",
+     "raw": "a",
+     "start": 25.436,
+     "end": 25.6
+    },
+    {
+     "text": "que",
+     "raw": "que",
+     "start": 25.638,
+     "end": 25.802
+    },
+    {
+     "text": "vier.",
+     "raw": "vier.",
+     "start": 25.84,
+     "end": 26.004
+    },
+    {
+     "text": "E",
+     "raw": "E",
+     "start": 26.262,
+     "end": 26.431
+    },
+    {
+     "text": "está",
+     "raw": "está",
+     "start": 26.47,
+     "end": 26.769
+    },
+    {
+     "text": "na",
+     "raw": "na",
+     "start": 26.808,
+     "end": 26.976
+    },
+    {
+     "text": "mesma",
+     "raw": "mesma",
+     "start": 27.015,
+     "end": 27.314
+    },
+    {
+     "text": "página",
+     "raw": "página",
+     "start": 27.353,
+     "end": 27.782
+    },
+    {
+     "text": "que",
+     "raw": "que",
+     "start": 27.821,
+     "end": 27.99
+    },
+    {
+     "text": "milhares",
+     "raw": "milhares",
+     "start": 28.029,
+     "end": 28.457
+    },
+    {
+     "text": "de",
+     "raw": "de",
+     "start": 28.496,
+     "end": 28.665
+    },
+    {
+     "text": "outros,",
+     "raw": "outros,",
+     "start": 28.704,
+     "end": 29.003
+    },
+    {
+     "text": "com",
+     "raw": "com",
+     "start": 29.212,
+     "end": 29.372
+    },
+    {
+     "text": "a",
+     "raw": "a",
+     "start": 29.409,
+     "end": 29.569
+    },
+    {
+     "text": "foto",
+     "raw": "foto",
+     "start": 29.606,
+     "end": 29.889
+    },
+    {
+     "text": "do",
+     "raw": "do",
+     "start": 29.926,
+     "end": 30.086
+    },
+    {
+     "text": "mesmo",
+     "raw": "mesmo",
+     "start": 30.122,
+     "end": 30.405
+    },
+    {
+     "text": "produto",
+     "raw": "produto",
+     "start": 30.442,
+     "end": 30.848
+    },
+    {
+     "text": "lado",
+     "raw": "lado",
+     "start": 30.885,
+     "end": 31.168
+    },
+    {
+     "text": "a",
+     "raw": "a",
+     "start": 31.205,
+     "end": 31.365
+    },
+    {
+     "text": "lado.",
+     "raw": "lado.",
+     "start": 31.402,
+     "end": 31.685
+    },
+    {
+     "text": "Subiu",
+     "raw": "Subiu",
+     "start": 31.902,
+     "end": 32.23
+    },
+    {
+     "text": "o",
+     "raw": "o",
+     "start": 32.273,
+     "end": 32.458
+    },
+    {
+     "text": "preço,",
+     "raw": "preço,",
+     "start": 32.501,
+     "end": 32.829
+    },
+    {
+     "text": "perde",
+     "raw": "perde",
+     "start": 33.072,
+     "end": 33.319
+    },
+    {
+     "text": "a",
+     "raw": "a",
+     "start": 33.351,
+     "end": 33.491
+    },
+    {
+     "text": "venda.",
+     "raw": "venda.",
+     "start": 33.523,
+     "end": 33.77
+    },
+    {
+     "text": "Segurou,",
+     "raw": "Segurou,",
+     "start": 33.982,
+     "end": 34.541
+    },
+    {
+     "text": "perde",
+     "raw": "perde",
+     "start": 34.802,
+     "end": 35.059
+    },
+    {
+     "text": "a",
+     "raw": "a",
+     "start": 35.093,
+     "end": 35.238
+    },
+    {
+     "text": "margem.",
+     "raw": "margem.",
+     "start": 35.271,
+     "end": 35.528
+    },
+    {
+     "text": "E",
+     "raw": "E",
+     "start": 35.922,
+     "end": 36.075
+    },
+    {
+     "text": "no",
+     "raw": "no",
+     "start": 36.11,
+     "end": 36.264
+    },
+    {
+     "text": "fim",
+     "raw": "fim",
+     "start": 36.299,
+     "end": 36.452
+    },
+    {
+     "text": "da",
+     "raw": "da",
+     "start": 36.487,
+     "end": 36.64
+    },
+    {
+     "text": "fila,",
+     "raw": "fila,",
+     "start": 36.676,
+     "end": 36.947
+    },
+    {
+     "text": "quem",
+     "raw": "quem",
+     "start": 37.222,
+     "end": 37.436
+    },
+    {
+     "text": "compra.",
+     "raw": "compra.",
+     "start": 37.485,
+     "end": 37.863
+    },
+    {
+     "text": "Se",
+     "raw": "Se",
+     "start": 38.152,
+     "end": 38.306
+    },
+    {
+     "text": "o",
+     "raw": "o",
+     "start": 38.342,
+     "end": 38.496
+    },
+    {
+     "text": "Brasil",
+     "raw": "Brasil",
+     "start": 38.531,
+     "end": 38.804
+    },
+    {
+     "text": "repetir",
+     "raw": "repetir",
+     "start": 38.839,
+     "end": 39.23
+    },
+    {
+     "text": "a",
+     "raw": "a",
+     "start": 39.266,
+     "end": 39.42
+    },
+    {
+     "text": "Europa,",
+     "raw": "Europa,",
+     "start": 39.455,
+     "end": 39.846
+    },
+    {
+     "text": "o",
+     "raw": "o",
+     "start": 40.022,
+     "end": 40.238
+    },
+    {
+     "text": "preço",
+     "raw": "preço",
+     "start": 40.274,
+     "end": 40.55
+    },
+    {
+     "text": "sobe",
+     "raw": "sobe",
+     "start": 40.586,
+     "end": 40.862
+    },
+    {
+     "text": "um",
+     "raw": "um",
+     "start": 40.898,
+     "end": 41.054
+    },
+    {
+     "text": "pouco.",
+     "raw": "pouco.",
+     "start": 41.09,
+     "end": 41.366
+    },
+    {
+     "text": "Centavos",
+     "raw": "Centavos",
+     "start": 41.552,
+     "end": 42.04
+    },
+    {
+     "text": "por",
+     "raw": "por",
+     "start": 42.084,
+     "end": 42.276
+    },
+    {
+     "text": "pedido.",
+     "raw": "pedido.",
+     "start": 42.32,
+     "end": 42.808
+    },
+    {
+     "text": "Poucos",
+     "raw": "Poucos",
+     "start": 43.032,
+     "end": 43.381
+    },
+    {
+     "text": "reais",
+     "raw": "reais",
+     "start": 43.427,
+     "end": 43.624
+    },
+    {
+     "text": "numa",
+     "raw": "numa",
+     "start": 43.67,
+     "end": 44.019
+    },
+    {
+     "text": "compra",
+     "raw": "compra",
+     "start": 44.064,
+     "end": 44.414
+    },
+    {
+     "text": "maior.",
+     "raw": "maior.",
+     "start": 44.459,
+     "end": 44.656
+    },
+    {
+     "text": "Mas",
+     "raw": "Mas",
+     "start": 44.922,
+     "end": 45.076
+    },
+    {
+     "text": "é",
+     "raw": "é",
+     "start": 45.112,
+     "end": 45.266
+    },
+    {
+     "text": "você",
+     "raw": "você",
+     "start": 45.302,
+     "end": 45.575
+    },
+    {
+     "text": "pagando",
+     "raw": "pagando",
+     "start": 45.61,
+     "end": 46.002
+    },
+    {
+     "text": "um",
+     "raw": "um",
+     "start": 46.037,
+     "end": 46.192
+    },
+    {
+     "text": "imposto",
+     "raw": "imposto",
+     "start": 46.227,
+     "end": 46.619
+    },
+    {
+     "text": "que",
+     "raw": "que",
+     "start": 46.654,
+     "end": 46.809
+    },
+    {
+     "text": "não",
+     "raw": "não",
+     "start": 46.844,
+     "end": 46.998
+    },
+    {
+     "text": "tem",
+     "raw": "tem",
+     "start": 47.034,
+     "end": 47.258
+    },
+    {
+     "text": "o",
+     "raw": "o",
+     "start": 47.294,
+     "end": 47.448
+    },
+    {
+     "text": "seu",
+     "raw": "seu",
+     "start": 47.484,
+     "end": 47.638
+    },
+    {
+     "text": "nome.",
+     "raw": "nome.",
+     "start": 47.674,
+     "end": 47.946
+    },
+    {
+     "text": "E",
+     "raw": "E",
+     "start": 48.172,
+     "end": 48.336
+    },
+    {
+     "text": "essa",
+     "raw": "essa",
+     "start": 48.374,
+     "end": 48.665
+    },
+    {
+     "text": "linha",
+     "raw": "linha",
+     "start": 48.703,
+     "end": 48.993
+    },
+    {
+     "text": "nunca",
+     "raw": "nunca",
+     "start": 49.031,
+     "end": 49.322
+    },
+    {
+     "text": "aparece",
+     "raw": "aparece",
+     "start": 49.36,
+     "end": 49.903
+    },
+    {
+     "text": "na",
+     "raw": "na",
+     "start": 49.941,
+     "end": 50.105
+    },
+    {
+     "text": "sua",
+     "raw": "sua",
+     "start": 50.143,
+     "end": 50.307
+    },
+    {
+     "text": "nota",
+     "raw": "nota",
+     "start": 50.345,
+     "end": 50.636
+    },
+    {
+     "text": "fiscal.",
+     "raw": "fiscal.",
+     "start": 50.674,
+     "end": 50.964
+    },
+    {
+     "text": "O",
+     "raw": "O",
+     "start": 51.346,
+     "end": 51.529
+    },
+    {
+     "text": "imposto",
+     "raw": "imposto",
+     "start": 51.571,
+     "end": 52.106
+    },
+    {
+     "text": "é",
+     "raw": "é",
+     "start": 52.148,
+     "end": 52.331
+    },
+    {
+     "text": "das",
+     "raw": "das",
+     "start": 52.374,
+     "end": 52.557
+    },
+    {
+     "text": "gigantes,",
+     "raw": "gigantes,",
+     "start": 52.599,
+     "end": 53.064
+    },
+    {
+     "text": "isso",
+     "raw": "isso",
+     "start": 53.206,
+     "end": 53.451
+    },
+    {
+     "text": "é",
+     "raw": "é",
+     "start": 53.483,
+     "end": 53.621
+    },
+    {
+     "text": "verdade.",
+     "raw": "verdade.",
+     "start": 53.653,
+     "end": 54.004
+    },
+    {
+     "text": "Mas,",
+     "raw": "Mas,",
+     "start": 54.216,
+     "end": 54.394
+    },
+    {
+     "text": "se",
+     "raw": "se",
+     "start": 54.435,
+     "end": 54.613
+    },
+    {
+     "text": "o",
+     "raw": "o",
+     "start": 54.655,
+     "end": 54.833
+    },
+    {
+     "text": "Brasil",
+     "raw": "Brasil",
+     "start": 54.874,
+     "end": 55.189
+    },
+    {
+     "text": "repetir",
+     "raw": "repetir",
+     "start": 55.23,
+     "end": 55.682
+    },
+    {
+     "text": "a",
+     "raw": "a",
+     "start": 55.723,
+     "end": 55.902
+    },
+    {
+     "text": "Europa,",
+     "raw": "Europa,",
+     "start": 55.943,
+     "end": 56.395
+    },
+    {
+     "text": "quem",
+     "raw": "quem",
+     "start": 56.626,
+     "end": 56.786
+    },
+    {
+     "text": "paga",
+     "raw": "paga",
+     "start": 56.823,
+     "end": 57.175
+    },
+    {
+     "text": "a",
+     "raw": "a",
+     "start": 57.212,
+     "end": 57.372
+    },
+    {
+     "text": "conta",
+     "raw": "conta",
+     "start": 57.408,
+     "end": 57.691
+    },
+    {
+     "text": "no",
+     "raw": "no",
+     "start": 57.728,
+     "end": 57.887
+    },
+    {
+     "text": "final",
+     "raw": "final",
+     "start": 57.924,
+     "end": 58.347
+    },
+    {
+     "text": "é",
+     "raw": "é",
+     "start": 58.384,
+     "end": 58.543
+    },
+    {
+     "text": "quem",
+     "raw": "quem",
+     "start": 58.58,
+     "end": 58.8
+    },
+    {
+     "text": "compra.",
+     "raw": "compra.",
+     "start": 58.837,
+     "end": 59.119
+    },
+    {
+     "text": "Aos",
+     "raw": "Aos",
+     "start": 59.356,
+     "end": 59.604
+    },
+    {
+     "text": "poucos:",
+     "raw": "poucos:",
+     "start": 59.661,
+     "end": 60.099
+    },
+    {
+     "text": "centavos",
+     "raw": "centavos",
+     "start": 60.306,
+     "end": 60.85
+    },
+    {
+     "text": "nas",
+     "raw": "nas",
+     "start": 60.9,
+     "end": 61.114
+    },
+    {
+     "text": "compras",
+     "raw": "compras",
+     "start": 61.164,
+     "end": 61.543
+    },
+    {
+     "text": "pequenas,",
+     "raw": "pequenas,",
+     "start": 61.592,
+     "end": 62.137
+    },
+    {
+     "text": "alguns",
+     "raw": "alguns",
+     "start": 62.316,
+     "end": 62.746
+    },
+    {
+     "text": "reais",
+     "raw": "reais",
+     "start": 62.802,
+     "end": 63.045
+    },
+    {
+     "text": "nas",
+     "raw": "nas",
+     "start": 63.101,
+     "end": 63.344
+    },
+    {
+     "text": "grandes.",
+     "raw": "grandes.",
+     "start": 63.4,
+     "end": 63.83
+    },
+    {
+     "text": "E,",
+     "raw": "E,",
+     "start": 64.056,
+     "end": 64.243
+    },
+    {
+     "text": "pelo",
+     "raw": "pelo",
+     "start": 64.376,
+     "end": 64.629
+    },
+    {
+     "text": "que",
+     "raw": "que",
+     "start": 64.662,
+     "end": 64.805
+    },
+    {
+     "text": "mediram",
+     "raw": "mediram",
+     "start": 64.838,
+     "end": 65.201
+    },
+    {
+     "text": "lá",
+     "raw": "lá",
+     "start": 65.234,
+     "end": 65.377
+    },
+    {
+     "text": "fora,",
+     "raw": "fora,",
+     "start": 65.41,
+     "end": 65.663
+    },
+    {
+     "text": "pode",
+     "raw": "pode",
+     "start": 65.846,
+     "end": 66.147
+    },
+    {
+     "text": "passar",
+     "raw": "passar",
+     "start": 66.186,
+     "end": 66.487
+    },
+    {
+     "text": "do",
+     "raw": "do",
+     "start": 66.526,
+     "end": 66.696
+    },
+    {
+     "text": "tamanho",
+     "raw": "tamanho",
+     "start": 66.735,
+     "end": 67.167
+    },
+    {
+     "text": "do",
+     "raw": "do",
+     "start": 67.206,
+     "end": 67.376
+    },
+    {
+     "text": "imposto.",
+     "raw": "imposto.",
+     "start": 67.415,
+     "end": 67.847
+    }
+   ]
+  }
+ ]
+}
