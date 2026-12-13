@@ -1,5 +1,5 @@
 // Spoiler do Brasil — EP05, cortes 9:16 com tema próprio, montados a partir da narração inteira do episódio
-// (raw/take_parte01..05.mp3, enviadas pelo dono do canal). Sem voz nova: cada corte junta frases que já existem.
+// (raw/take_parte01..05.mp3, enviadas pelo dono do canal; take_parte06.mp3 = pedaços de 40 s do Drive juntados). Sem voz nova: cada corte junta frases que já existem.
 // Tempos das palavras: raw/disp_parteNN.json (scripts/align-local.py + scripts/disp-words.py).
 // Escreve public/spoiler05/corteN.mp3 e src/spoiler05/cortes.json (palavras no tempo do corte).
 import fs from 'node:fs';
@@ -18,7 +18,11 @@ const CORTES = [
       ['05', 'Na compra de cem reais', 'setenta e cinco centavos.'],
       ['02', 'Pega uma compra só.', 'Economista chama isso de repasse.'],
       ['02', 'E o Mercado Livre já disse', 'de quem vende lá.'],
+      ['02', 'Se ele joga tudo em você', 'Número de exemplo.'],
       ['02', 'O problema é repasse maior', 'mediram na Europa.'],
+      ['03', 'Depois eles foram ver o preço final.', 'duas vezes e meia.'],
+      ['04', 'Só que o Brasil não é a França.', 'Mas parte de menos.'],
+      ['06', 'O veredito.', 'a cobrança começar.'],
     ],
   },
   {
@@ -26,8 +30,14 @@ const CORTES = [
     tema: 'Mensagem no WhatsApp',
     segs: [
       ['01', 'Seu celular vibra', 'esse recado pra você?'],
+      ['01', 'A alíquota é de 5%.', 'dados de usuários.'],
+      ['01', 'O imposto não cai no preço', 'ficam de fora.'],
+      ['01', 'É imposto de gigante.', 'No papel.'],
+      ['02', 'Até aqui:', 'chegou no seu celular?'],
       ['03', 'Porque imposto que ninguém vê', 'mensagem tem lado.'],
-      ['03', 'Pra saber o que pesa mais', 'quem já fez antes.'],
+      ['02', 'E o Mercado Livre já disse', 'Ninguém de fora conferiu.'],
+      ['05', 'E a mensagem do Mercado Livre?', 'Não a empresa.'],
+      ['06', 'E se a mensagem do Mercado Livre', 'o que ela dizia.'],
     ],
   },
   {
@@ -36,16 +46,19 @@ const CORTES = [
     segs: [
       ['05', 'O imposto é das gigantes —', 'conta no final?'],
       ['05', 'O Mercado Livre já disse que vai cobrar', 'cada euro de imposto.'],
+      ['04', 'Quem ganha e quem perde.', 'é o repasse.'],
+      ['05', 'Quem ganha primeiro é o governo.', 'em comparação.'],
       ['05', 'Quem perde primeiro', 'Segurou, perde a margem.'],
       ['05', 'E no fim da fila', 'na sua nota fiscal.'],
       ['05', 'O imposto é das gigantes, isso é verdade.', 'do tamanho do imposto.'],
+      ['06', 'Agora é com você.', 'Comenta A ou B.'],
     ],
   },
 ];
 
 const norm = (x) => x.toLowerCase().normalize('NFD').replace(/[^a-z0-9—%]/g, '');
 const W = {};
-for (const p of ['01', '02', '03', '05']) W[p] = JSON.parse(fs.readFileSync(`${RAW}/disp_parte${p}.json`, 'utf8')).words;
+for (const p of ['01', '02', '03', '04', '05', '06']) W[p] = JSON.parse(fs.readFileSync(`${RAW}/disp_parte${p}.json`, 'utf8')).words;
 const find = (ws, phrase, from = 0) => {
   const p = phrase.split(/\s+/).map(norm);
   for (let i = from; i < ws.length; i++) if (p.every((x, k) => ws[i + k] && norm(ws[i + k].text) === x)) return i;
