@@ -1,6 +1,5 @@
 import React from 'react';
 import {AbsoluteFill, Audio, Img, Sequence, interpolate, staticFile, useCurrentFrame} from 'remotion';
-import {Globo} from '../modelos/globo/Globo';
 import {
   ACC,
   BLUE,
@@ -43,6 +42,7 @@ import {
 // Spoiler do Brasil — EP05 (CIDE-Digital: quem paga a conta?), prévia do 1º minuto (T01–T03 do roteiro v5).
 // Cores da bandeira do Brasil (azul de fundo, amarelo de destaque, verde e branco de apoio); só o logo é vermelho.
 // O print do WhatsApp do Mercado Livre (enviado pelo dono do canal) ilustra o aviso; a capa da pasta não entra.
+// Só mídia da pasta do EP05 no Drive (vídeos, fotos e o print); nada de imagem de fora.
 // Planos ligados por fusão sobre o fundo contínuo; fundos sempre em movimento; cada elemento entra na palavra dita.
 
 const PRINT = {w: 1080, h: 2400};
@@ -242,7 +242,8 @@ const Mensagem: React.FC = () => {
   const size = 760;
   return (
     <AbsoluteFill>
-      <DarkBg />
+      <Photo file="whatsapp-ml.jpg" dim={0.3} z={[1.3, 1.42]} pos="50% 25%" blur={18} seed={53} />
+      <AbsoluteFill style={{background: 'rgba(3,17,46,0.55)'}} />
       <Cam push={0.035}>
         <div style={{position: 'absolute', left: 150, top: 70}}>
           <div style={{position: 'relative'}}>
@@ -379,59 +380,59 @@ const Aprovou: React.FC = () => {
   );
 };
 
+/** Metade da tela com foto da pasta, rótulo do país e ano. */
+const Lado: React.FC<{file: string; pos: string; at: number; pais: string; ano: string; anoAt: number; side: 'l' | 'r'; seed: number}> = ({file, pos, at, pais, ano, anoAt, side, seed}) => {
+  const t = useT();
+  const k = ez(t, at, 0.8);
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        top: 0,
+        bottom: 0,
+        left: side === 'l' ? 0 : 960,
+        width: 960,
+        overflow: 'hidden',
+        opacity: Math.min(1, k * 1.3),
+        clipPath: `inset(0 ${side === 'l' ? (1 - k) * 100 : 0}% 0 ${side === 'r' ? (1 - k) * 100 : 0}%)`,
+      }}
+    >
+      <Photo file={file} dim={0.55} z={[1.08, 1.2]} pos={pos} seed={seed} />
+      <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(3,17,46,0.25) 0%, rgba(3,17,46,0) 40%, rgba(3,17,46,0.85) 100%)'}} />
+      <div style={{position: 'absolute', left: 70, top: 120}}>
+        <BigLine at={at + 0.15} size={110}>
+          {pais}
+        </BigLine>
+        <div style={{marginTop: 14}}>
+          <RedBox at={anoAt} size={62}>
+            {ano}
+          </RedBox>
+        </div>
+      </div>
+    </div>
+  );
+};
+
 const Mundo: React.FC = () => {
+  const t = useT();
   const at = useAt();
   const fr = at('E08', 'França');
   const uk = at('E08', 'Reino Unido');
   const anos = at('E08', 'anos atrás');
   const conf = at('E08', 'conferir');
+  const k = ez(t, conf - 0.1, 0.6);
   return (
     <AbsoluteFill>
       <DarkBg />
-      <Globo
-        cx={1300}
-        cy={500}
-        keys={[
-          {t: 0, c: [-40, -5], s: 430},
-          {t: fr + 0.2, c: [-20, 25], s: 470},
-          {t: anos + 0.4, c: [-4, 45], s: 640},
-          {t: conf + 3, c: [0, 48], s: 700},
-        ]}
-        lit={[
-          {id: '076', color: GREEN, at: -1},
-          {id: '250', color: BLUE, at: fr - 0.1},
-          {id: '826', color: BLUE, at: uk - 0.1},
-        ]}
-        arcs={[
-          {from: [-47, -15], to: [2.3, 46.6], at: fr, d: 1.1, color: ACC},
-          {from: [-47, -15], to: [-1.5, 52.5], at: uk, d: 1.1, color: ACC},
-        ]}
-        pins={[
-          {c: [2.35, 48.85], label: 'FRANÇA · 2019', at: anos, dy: 70},
-          {c: [-0.12, 51.5], label: 'REINO UNIDO · 2020', at: anos + 0.35},
-        ]}
-        spin={0.7}
-        halo="255,223,0"
-        ocean={['#0E2E6E', '#08204F', INK]}
-        land="#1F3A72"
-      />
-      <Cam>
-        <div style={{position: 'absolute', left: 130, top: 260, width: 760}}>
-          <Kicker at={fr - 0.2}>ANTES DO BRASIL</Kicker>
-          <BigLine at={fr} size={110}>
-            A FRANÇA
-          </BigLine>
-          <BigLine at={uk} size={110}>
-            E O REINO UNIDO
-          </BigLine>
-          <div style={{marginTop: 30}}>
-            <RedBox at={conf} size={64}>
-              JÁ CONFERIRAM QUEM PAGOU
-            </RedBox>
-          </div>
-        </div>
-      </Cam>
-      <Footer text="Imposto sobre serviços digitais: França (2019) e Reino Unido (2020)" at={anos} />
+      <Lado file="C19.jpg" pos="56% 38%" at={fr - 0.15} pais="FRANÇA" ano="IMPOSTO DIGITAL · 2019" anoAt={anos} side="l" seed={62} />
+      <Lado file="C21.jpg" pos="50% 50%" at={uk - 0.15} pais="REINO UNIDO" ano="IMPOSTO DIGITAL · 2020" anoAt={anos + 0.3} side="r" seed={63} />
+      <div style={{position: 'absolute', left: 957, top: 0, bottom: 0, width: 6, background: ACC, opacity: ez(t, uk - 0.15, 0.6)}} />
+      <AbsoluteFill style={{alignItems: 'center', justifyContent: 'flex-end', paddingBottom: 330, opacity: Math.min(1, k * 1.3)}}>
+        <RedBox at={conf - 0.1} size={84}>
+          JÁ CONFERIRAM QUEM PAGOU
+        </RedBox>
+      </AbsoluteFill>
+      <Footer text="Imposto digital: França (2019) · Reino Unido (2020)" at={anos} />
     </AbsoluteFill>
   );
 };
@@ -467,7 +468,8 @@ const Termina: React.FC = () => {
   const term = at('E10', 'termina');
   return (
     <AbsoluteFill>
-      <DarkBg tint="#123A8A" />
+      <Photo file="C23.jpg" dim={0.3} z={[1.06, 1.16]} seed={64} />
+      <AbsoluteFill style={{background: 'rgba(3,17,46,0.5)'}} />
       <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center', paddingBottom: 120}}>
         <BigLine at={eu} size={150} style={{opacity: 1 - ez(t, term + 0.12, 0.2)}}>
           EU SEI COMO TERMINA.
@@ -577,7 +579,8 @@ const Projeto: React.FC = () => {
   };
   return (
     <AbsoluteFill>
-      <DarkBg />
+      <Photo file="A15.jpg" dim={0.28} z={[1.05, 1.14]} seed={65} />
+      <Vignette k={0.7} />
       <Cam push={0.025}>
         <Panel at={pl - 0.3} light style={{left: 560 - 420 * slide, top: 130, width: 800, height: 600, padding: '60px 70px', borderTop: `14px solid ${GREEN}`}}>
           <div style={{fontFamily: COND, fontWeight: 600, fontSize: 28, letterSpacing: 3, color: '#4A5A7A', whiteSpace: 'nowrap'}}>CÂMARA DOS DEPUTADOS · SENADO FEDERAL</div>
@@ -649,10 +652,10 @@ export const SFX: [string, number, number][] = [
   ['tick', A('E07', 'aprovar', 0.1), 0.3],
   ['tick', A('E07', 'aprovar', 0.35), 0.3],
   ['whoosh', b('E08') + 0.02, 0.26],
-  ['whoosh', A('E08', 'França'), 0.2],
-  ['whoosh', A('E08', 'Reino Unido'), 0.2],
+  ['whoosh', A('E08', 'França', -0.15), 0.24],
+  ['whoosh', A('E08', 'Reino Unido', -0.15), 0.24],
   ['ding', A('E08', 'anos atrás', 0.1), 0.24],
-  ['ding', A('E08', 'anos atrás', 0.45), 0.22],
+  ['ding', A('E08', 'anos atrás', 0.4), 0.22],
   ['seco', A('E08', 'conferir'), 0.3],
   ['swish', b('E09') + 0.05, 0.2],
   ['impacto', A('E09', 'mas quem'), 0.4],

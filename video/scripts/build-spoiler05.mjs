@@ -37,7 +37,10 @@ const tokens = (txt) => {
 };
 const norm = (x) => x.toLowerCase().normalize('NFD').replace(/[^a-z0-9—]/g, '');
 
-const takeFile = `${RAW}/take_parte01.wav`;
+// take_parte01.mp3 = a parte 01 inteira, enviada pelo dono do canal (mesma tomada dos pedaços, sem emendas).
+// Sem ela, junta os pedaços de 40 s num .wav.
+const FULL = `${RAW}/take_parte01.mp3`;
+const takeFile = fs.existsSync(FULL) ? FULL : `${RAW}/take_parte01.wav`;
 if (!fs.existsSync(takeFile)) {
   const parts = [0, 1, 2, 3, 4].map((i) => `${RAW}/take_parte01_0${i}.mp3`);
   execFileSync('ffmpeg', ['-v', 'error', '-y', ...parts.flatMap((f) => ['-i', f]), '-filter_complex', `concat=n=${parts.length}:v=0:a=1`, '-ar', '44100', takeFile]);

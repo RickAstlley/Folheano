@@ -1,7 +1,7 @@
 {
  "fps": 60,
- "durationInFrames": 3811,
- "end": 63.511,
+ "durationInFrames": 3812,
+ "end": 63.521,
  "scenes": [
   {
    "id": "E01",
@@ -55,31 +55,31 @@
    "id": "E09",
    "start": 36.44,
    "end": 40.164,
-   "pauseEnd": 40.21
+   "pauseEnd": 40.22
   },
   {
    "id": "E10",
-   "start": 40.21,
-   "end": 41.581,
-   "pauseEnd": 42.331
+   "start": 40.22,
+   "end": 41.591,
+   "pauseEnd": 42.341
   },
   {
    "id": "E11",
-   "start": 42.331,
-   "end": 49.886,
-   "pauseEnd": 49.931
+   "start": 42.341,
+   "end": 49.896,
+   "pauseEnd": 49.941
   },
   {
    "id": "E12",
-   "start": 49.931,
-   "end": 56.195,
-   "pauseEnd": 56.241
+   "start": 49.941,
+   "end": 56.215,
+   "pauseEnd": 56.251
   },
   {
    "id": "E13",
-   "start": 56.241,
-   "end": 62.411,
-   "pauseEnd": 63.511
+   "start": 56.251,
+   "end": 62.421,
+   "pauseEnd": 63.521
   }
  ],
  "stings": [],
@@ -777,326 +777,326 @@
   {
    "text": "Eu",
    "raw": "Eu",
-   "start": 40.41,
-   "end": 40.577
+   "start": 40.42,
+   "end": 40.587
   },
   {
    "text": "sei",
    "raw": "sei",
-   "start": 40.616,
-   "end": 40.783
+   "start": 40.626,
+   "end": 40.793
   },
   {
    "text": "como",
    "raw": "como",
-   "start": 40.822,
-   "end": 41.118
+   "start": 40.832,
+   "end": 41.128
   },
   {
    "text": "termina.",
    "raw": "termina.",
-   "start": 41.157,
-   "end": 41.581
+   "start": 41.167,
+   "end": 41.591
   },
   {
    "text": "CIDE",
    "raw": "Cide",
-   "start": 42.531,
-   "end": 42.858
+   "start": 42.541,
+   "end": 42.868
   },
   {
    "text": "quer",
    "raw": "quer",
-   "start": 42.901,
-   "end": 43.086
+   "start": 42.911,
+   "end": 43.096
   },
   {
    "text": "dizer",
    "raw": "dizer",
-   "start": 43.188,
-   "end": 43.516
+   "start": 43.198,
+   "end": 43.526
   },
   {
    "text": "Contribuição",
    "raw": "Contribuição",
-   "start": 43.558,
-   "end": 44.29
+   "start": 43.568,
+   "end": 44.3
   },
   {
    "text": "de",
    "raw": "de",
-   "start": 44.333,
-   "end": 44.518
+   "start": 44.343,
+   "end": 44.528
   },
   {
    "text": "Intervenção",
    "raw": "Intervenção",
-   "start": 44.56,
-   "end": 45.172
+   "start": 44.57,
+   "end": 45.182
   },
   {
    "text": "no",
    "raw": "no",
-   "start": 45.215,
-   "end": 45.4
+   "start": 45.225,
+   "end": 45.41
   },
   {
    "text": "Domínio",
    "raw": "Domínio",
-   "start": 45.442,
-   "end": 45.912
+   "start": 45.452,
+   "end": 45.922
   },
   {
    "text": "Econômico.",
    "raw": "Econômico.",
-   "start": 45.954,
-   "end": 46.708
+   "start": 45.964,
+   "end": 46.718
   },
   {
    "text": "É",
    "raw": "É",
-   "start": 46.971,
-   "end": 47.123
+   "start": 46.981,
+   "end": 47.133
   },
   {
    "text": "um",
    "raw": "um",
-   "start": 47.158,
-   "end": 47.309
+   "start": 47.168,
+   "end": 47.319
   },
   {
    "text": "tributo",
    "raw": "tributo",
-   "start": 47.344,
-   "end": 47.729
+   "start": 47.354,
+   "end": 47.739
   },
   {
    "text": "que",
    "raw": "que",
-   "start": 47.764,
-   "end": 47.916
+   "start": 47.774,
+   "end": 47.926
   },
   {
    "text": "o",
    "raw": "o",
-   "start": 47.951,
-   "end": 48.103
+   "start": 47.961,
+   "end": 48.113
   },
   {
    "text": "governo",
    "raw": "governo",
-   "start": 48.138,
-   "end": 48.523
+   "start": 48.148,
+   "end": 48.533
   },
   {
    "text": "federal",
    "raw": "federal",
-   "start": 48.558,
-   "end": 48.943
+   "start": 48.568,
+   "end": 48.953
   },
   {
    "text": "pode",
    "raw": "pode",
-   "start": 48.978,
-   "end": 49.246
+   "start": 48.988,
+   "end": 49.256
   },
   {
    "text": "criar",
    "raw": "criar",
-   "start": 49.281,
-   "end": 49.513
+   "start": 49.291,
+   "end": 49.523
   },
   {
    "text": "por",
    "raw": "por",
-   "start": 49.548,
-   "end": 49.699
+   "start": 49.558,
+   "end": 49.709
   },
   {
    "text": "lei.",
    "raw": "lei.",
-   "start": 49.734,
-   "end": 49.886
+   "start": 49.744,
+   "end": 49.896
   },
   {
    "text": "Essa",
    "raw": "Essa",
-   "start": 50.131,
-   "end": 50.408
+   "start": 50.141,
+   "end": 50.418
   },
   {
    "text": "veio",
    "raw": "veio",
-   "start": 50.444,
-   "end": 50.601
+   "start": 50.454,
+   "end": 50.611
   },
   {
    "text": "no",
    "raw": "no",
-   "start": 50.637,
-   "end": 50.794
+   "start": 50.647,
+   "end": 50.804
   },
   {
    "text": "Projeto",
    "raw": "Projeto",
-   "start": 50.83,
-   "end": 51.228
+   "start": 50.84,
+   "end": 51.238
   },
   {
    "text": "de",
    "raw": "de",
-   "start": 51.264,
-   "end": 51.42
+   "start": 51.274,
+   "end": 51.43
   },
   {
    "text": "Lei",
    "raw": "Lei",
-   "start": 51.456,
-   "end": 51.613
+   "start": 51.466,
+   "end": 51.623
   },
   {
    "text": "6.155,",
    "raw": "seis mil cento e cinquenta e cinco,",
-   "start": 51.649,
-   "end": 53.445
+   "start": 51.659,
+   "end": 53.455
   },
   {
    "text": "de",
    "raw": "de",
-   "start": 53.481,
-   "end": 53.638
+   "start": 53.491,
+   "end": 53.648
   },
   {
    "text": "2026,",
    "raw": "dois mil e vinte e seis,",
-   "start": 53.674,
-   "end": 54.915
+   "start": 53.684,
+   "end": 54.925
   },
   {
    "text": "o",
    "raw": "o",
-   "start": 55.101,
-   "end": 55.257
+   "start": 55.111,
+   "end": 55.269
   },
   {
    "text": "do",
    "raw": "do",
-   "start": 55.293,
-   "end": 55.45
+   "start": 55.305,
+   "end": 55.463
   },
   {
    "text": "ajuste",
    "raw": "ajuste",
-   "start": 55.486,
-   "end": 55.882
+   "start": 55.499,
+   "end": 55.899
   },
   {
    "text": "fiscal.",
    "raw": "fiscal.",
-   "start": 55.918,
-   "end": 56.195
+   "start": 55.936,
+   "end": 56.215
   },
   {
    "text": "O",
    "raw": "O",
-   "start": 56.441,
-   "end": 56.619
+   "start": 56.451,
+   "end": 56.629
   },
   {
    "text": "projeto",
    "raw": "projeto",
-   "start": 56.66,
-   "end": 57.112
+   "start": 56.67,
+   "end": 57.122
   },
   {
    "text": "mexe",
    "raw": "mexe",
-   "start": 57.153,
-   "end": 57.468
+   "start": 57.163,
+   "end": 57.478
   },
   {
    "text": "em",
    "raw": "em",
-   "start": 57.509,
-   "end": 57.688
+   "start": 57.519,
+   "end": 57.698
   },
   {
    "text": "outras",
    "raw": "outras",
-   "start": 57.729,
-   "end": 58.044
+   "start": 57.739,
+   "end": 58.054
   },
   {
    "text": "coisas,",
    "raw": "coisas,",
-   "start": 58.085,
-   "end": 58.4
+   "start": 58.095,
+   "end": 58.41
   },
   {
    "text": "tipo",
    "raw": "tipo",
-   "start": 58.571,
-   "end": 58.889
+   "start": 58.591,
+   "end": 58.909
   },
   {
    "text": "o",
    "raw": "o",
-   "start": 58.931,
-   "end": 59.111
+   "start": 58.951,
+   "end": 59.13
   },
   {
    "text": "imposto",
    "raw": "imposto",
-   "start": 59.152,
-   "end": 59.609
+   "start": 59.172,
+   "end": 59.629
   },
   {
    "text": "dos",
    "raw": "dos",
-   "start": 59.65,
-   "end": 59.83
+   "start": 59.67,
+   "end": 59.85
   },
   {
    "text": "bancos.",
    "raw": "bancos.",
-   "start": 59.871,
-   "end": 60.19
+   "start": 59.891,
+   "end": 60.209
   },
   {
    "text": "Aqui",
    "raw": "Aqui",
-   "start": 60.421,
-   "end": 60.731
+   "start": 60.431,
+   "end": 60.741
   },
   {
    "text": "fica",
    "raw": "fica",
-   "start": 60.772,
-   "end": 61.082
+   "start": 60.782,
+   "end": 61.092
   },
   {
    "text": "só",
    "raw": "só",
-   "start": 61.123,
-   "end": 61.298
+   "start": 61.133,
+   "end": 61.308
   },
   {
    "text": "a",
    "raw": "a",
-   "start": 61.339,
-   "end": 61.514
+   "start": 61.349,
+   "end": 61.524
   },
   {
    "text": "parte",
    "raw": "parte",
-   "start": 61.554,
-   "end": 61.925
+   "start": 61.564,
+   "end": 61.935
   },
   {
    "text": "digital.",
    "raw": "digital.",
-   "start": 61.965,
-   "end": 62.411
+   "start": 61.975,
+   "end": 62.421
   }
  ]
 }
