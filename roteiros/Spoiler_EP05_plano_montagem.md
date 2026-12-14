@@ -19,14 +19,14 @@ Cada capítulo abre com um cartão: "CAPÍTULO N" e o título entrando da esquer
 | Tempo | Capítulo |
 |---|---|
 | 0:00 | O aviso no seu WhatsApp |
-| 0:42 | O que o Congresso aprovou |
-| 3:44 | Como a conta viaja até o carrinho |
-| 6:31 | O spoiler: França e Reino Unido |
-| 9:49 | O Brasil pode ser diferente? |
-| 11:45 | Quem ganha e quem perde |
-| 14:03 | Veredito: quem paga no final |
-| 15:24 | Três sinais pra assistir |
-| 16:26 | A ou B: o que vai acontecer? |
+| 0:43 | O que o Congresso aprovou |
+| 3:47 | Como a conta viaja até o carrinho |
+| 6:39 | O spoiler: França e Reino Unido |
+| 9:46 | O Brasil pode ser diferente? |
+| 11:44 | Quem ganha e quem perde |
+| 14:05 | Veredito: quem paga no final |
+| 15:29 | Três sinais pra assistir |
+| 16:31 | A ou B: o que vai acontecer? |
 
 ## Plano por trecho (imagem → o que aparece na tela)
 
@@ -76,7 +76,7 @@ Cada capítulo abre com um cartão: "CAPÍTULO N" e o título entrando da esquer
 - **T25** casal embalando → relógio: "POR ANOS, NINGUÉM SABIA" → laptop: "2 ECONOMISTAS · ALEMANHA E ÁUSTRIA · ESTUDO DE 2025, ATUALIZADO EM MAI/2026", com fonte no rodapé.
 - **T26** prateleira de supermercado (C16): "MESMO PRODUTO" → etiquetas de preço europeias (C15): "ANTES / DEPOIS" → "PAÍS SEM IMPOSTO NENHUM" → "FOI O IMPOSTO".
 - **T27** galpão: "TAXA ≈ TAMANHO DO IMPOSTO" → print → caixa de supermercado: "+2% · França, Espanha, Reino Unido".
-- **T28** notas de euro (C13): "€ 1,50 A € 2,50 POR € 1 DE IMPOSTO" → "REINO UNIDO 2,5×" → "AS GIGANTES FICARAM COM UMA PARTE PEQUENA".
+- **T28** notas de euro (C13): "+ DE € 1 POR € 1 DE IMPOSTO" → "MAIS QUE O PRÓPRIO IMPOSTO" → "AS GIGANTES FICARAM COM UMA PARTE PEQUENA".
 - **T29** "1 · A PLATAFORMA SOBE A TAXA / 2 · ARREDONDA PRA CIMA / 3 · OUTRAS TARIFAS SOBEM JUNTO" → loja no celular: "VOCÊ NÃO TEM PRA ONDE FUGIR".
 - **T30–T31** "Itália: Amazon menor, preço quase igual" → laptop: "PREVISÃO DE 2019: 55% consumidor / 40% vendedores / 5% plataformas" → "A MEDIÇÃO DEU PIOR" → cadeia "GIGANTES → VENDEDORES → CLIENTES: O CLIENTE PAGOU MAIS QUE O IMPOSTO".
 
