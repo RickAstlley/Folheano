@@ -1,12 +1,17 @@
 import React from 'react';
 import {AbsoluteFill, Img, Sequence, interpolate, useCurrentFrame} from 'remotion';
 import tl from './timeline.json';
-import {ACC, BRoll, COND, FPS, Footer, GRAY, GREEN, HEAD, INK, LogoMark, ON_ACC, PAPER, Photo, SANS, Shot, blurIn, cl, ease3, ez, src, usePop, useT} from '../kit';
+import {ACC, BRoll, COND, FPS, GRAY, GREEN, HEAD, INK, LogoMark, ON_ACC, PAPER, Photo, SANS, Shot, blurIn, cl, ease3, ez, src, usePop, useT} from '../kit';
 
 // Spoiler do Brasil — EP05 completo: motor de montagem.
 // Cada plano começa numa frase da narração (busca em ordem, então frases repetidas não se confundem) e traz um fundo
 // da pasta do EP05 (vídeo ou foto, sempre com câmera andando) mais as informações que entram na palavra dita.
 // Pedido do dono do canal: cada imagem mostra o que está sendo falado, o mínimo de tela parada, efeitos quase nulos.
+// Identidade "Brasil clara" (correções da pasta do EP05): vídeo da pasta em tela cheia e claro, informações em cartões
+// brancos com verde e amarelo, legenda em bloco branco, capítulos em tela clara. Só o logo é vermelho.
+
+export const BLUE_T = '#002776'; // texto (azul da bandeira)
+export const NOTE_T = '#3A4A66';
 
 export type Wd = {text: string; start: number; end: number};
 export const WORDS = (tl as unknown as {words: Wd[]}).words;
@@ -39,12 +44,12 @@ const PrintBg: React.FC<{y0: number; y1: number; side: 'l' | 'r'}> = ({y0, y1, s
   const s = (w - 28) / PRINT_W;
   return (
     <AbsoluteFill style={{overflow: 'hidden', background: INK}}>
-      <Photo file="whatsapp-ml.jpg" dim={0.3} z={[1.35, 1.45]} pos="50% 25%" blur={20} seed={91} />
-      <AbsoluteFill style={{background: 'rgba(3,17,46,0.45)'}} />
+      <Photo file="whatsapp-ml.jpg" dim={0.7} z={[1.35, 1.45]} pos="50% 25%" blur={22} seed={91} />
+      <AbsoluteFill style={{background: 'rgba(255,255,255,0.3)'}} />
       <div
         style={{
           position: 'absolute',
-          left: side === 'r' ? 1260 : 190,
+          left: side === 'r' ? 1180 : 190,
           top: 40,
           width: w,
           height: w * 2.08,
@@ -65,26 +70,32 @@ const PrintBg: React.FC<{y0: number; y1: number; side: 'l' | 'r'}> = ({y0, y1, s
 };
 
 const BgView: React.FC<{bg: Bg; seed: number}> = ({bg, seed}) => {
-  if ('v' in bg) return <BRoll file={bg.v} len={bg.len} from={bg.from ?? 0} rate={bg.rate ?? 1} pos={bg.pos} dim={bg.dim ?? 0.5} sat={0.85} z={[1.05, 1.15]} seed={seed} />;
-  if ('f' in bg) return <Photo file={bg.f} pos={bg.pos} dim={bg.dim ?? 0.5} z={bg.z ?? [1.05, 1.17]} seed={seed} />;
+  if ('v' in bg) return <BRoll file={bg.v} len={bg.len} from={bg.from ?? 0} rate={bg.rate ?? 1} pos={bg.pos} dim={bg.dim ?? 0.9} sat={1} z={[1.05, 1.15]} seed={seed} />;
+  if ('f' in bg) return <Photo file={bg.f} pos={bg.pos} dim={bg.dim ?? 0.9} z={bg.z ?? [1.05, 1.17]} seed={seed} />;
   if ('print' in bg) return <PrintBg y0={bg.print[0]} y1={bg.print[1]} side={bg.side ?? 'r'} />;
   return <AbsoluteFill style={{background: INK}} />;
 };
 
 // ───────────────────────── informação na tela ─────────────────────────
 
-export const Big: React.FC<{children: React.ReactNode; size?: number; color?: string}> = ({children, size = 120, color = PAPER}) => (
-  <div style={{fontFamily: HEAD, fontSize: size, lineHeight: 1.15, color, letterSpacing: 1, textShadow: '0 10px 36px rgba(0,0,0,0.75)'}}>{children}</div>
-);
+/** Título do cartão. `color={ACC}` vira marca-texto amarelo (texto azul), legível no cartão branco. */
+export const Big: React.FC<{children: React.ReactNode; size?: number; color?: string}> = ({children, size = 110, color = BLUE_T}) =>
+  color === ACC ? (
+    <div style={{fontFamily: HEAD, fontSize: size, lineHeight: 1.15, letterSpacing: 1, marginTop: 6}}>
+      <span style={{background: ACC, color: BLUE_T, padding: '0 0.18em', boxDecorationBreak: 'clone', WebkitBoxDecorationBreak: 'clone'}}>{children}</span>
+    </div>
+  ) : (
+    <div style={{fontFamily: HEAD, fontSize: size, lineHeight: 1.15, color: color === PAPER ? BLUE_T : color, letterSpacing: 1}}>{children}</div>
+  );
 export const Tag: React.FC<{children: React.ReactNode; size?: number; bg?: string; fg?: string}> = ({children, size = 70, bg = ACC, fg = ON_ACC}) => (
   <div style={{display: 'inline-block', background: bg, color: fg, fontFamily: HEAD, fontSize: size, lineHeight: 1.16, padding: `${size * 0.08}px ${size * 0.32}px ${size * 0.02}px`, transform: 'skewX(-6deg)', boxShadow: '0 14px 34px rgba(0,0,0,0.5)', marginTop: 12}}>
     <div style={{transform: 'skewX(6deg)'}}>{children}</div>
   </div>
 );
 export const Note: React.FC<{children: React.ReactNode}> = ({children}) => (
-  <div style={{fontFamily: SANS, fontWeight: 600, fontSize: 28, color: 'rgba(255,255,255,0.85)', marginTop: 12, letterSpacing: 1, textShadow: '0 3px 10px rgba(0,0,0,0.8)'}}>{children}</div>
+  <div style={{fontFamily: SANS, fontWeight: 700, fontSize: 28, color: NOTE_T, marginTop: 10, letterSpacing: 1}}>{children}</div>
 );
-export const NO = {bg: 'rgba(3,17,46,0.88)', fg: PAPER};
+export const NO = {bg: '#002776', fg: PAPER};
 export const YES = {bg: GREEN, fg: PAPER};
 
 /** Bloco de informação: entra com escala, desfoque e deslize; sai com fade. `pos`: c centro, l esquerda, r direita. */
@@ -111,7 +122,7 @@ const InfoView: React.FC<{from: number; to: number; pos: 'c' | 'l' | 'r'; y: num
         transform: `translate(${(1 - k) * dx}px, ${(1 - k) * 26}px) scale(${interpolate(p, [0, 1], [0.9, 1])})`,
       }}
     >
-      {children}
+      <div style={{background: 'rgba(255,255,255,0.96)', borderRadius: 20, padding: '22px 40px 20px', borderTop: `10px solid ${GREEN}`, boxShadow: '0 24px 60px rgba(0,30,80,0.35)', display: 'flex', flexDirection: 'column', alignItems: 'inherit', maxWidth: '100%'}}>{children}</div>
     </div>
   );
 };
@@ -121,7 +132,7 @@ const Shade: React.FC = () => (
   <AbsoluteFill
     style={{
       background:
-        'linear-gradient(180deg, rgba(3,17,46,0.72) 0%, rgba(3,17,46,0.2) 30%, rgba(3,17,46,0.05) 55%, rgba(3,17,46,0.75) 82%, rgba(3,17,46,0.92) 100%)',
+        'linear-gradient(180deg, rgba(0,20,60,0.28) 0%, rgba(0,20,60,0) 16%, rgba(0,20,60,0) 80%, rgba(0,20,60,0.25) 100%)',
     }}
   />
 );
@@ -162,16 +173,18 @@ const Legenda: React.FC<{hide: [number, number][]}> = ({hide}) => {
   if (t > c[c.length - 1].end + 0.45) return null;
   const k = interpolate(t, [c[0].start - 0.05, c[0].start + 0.1], [0, 1], cl);
   return (
-    <div style={{position: 'absolute', left: 0, right: 0, top: 872, display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: '0 14px', padding: '0 260px', fontFamily: SANS, fontWeight: 800, fontSize: 56, lineHeight: 1.5, textTransform: 'uppercase', opacity: k, transform: `translateY(${(1 - k) * 12}px)`}}>
+    <div style={{position: 'absolute', left: 0, right: 0, top: 880, display: 'flex', justifyContent: 'center', opacity: k, transform: `translateY(${(1 - k) * 12}px)`}}>
+     <div style={{display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: '0 12px', maxWidth: 1400, background: 'rgba(255,255,255,0.96)', borderRadius: 16, padding: '4px 22px', boxShadow: '0 14px 40px rgba(0,30,80,0.35)', fontFamily: SANS, fontWeight: 800, fontSize: 52, lineHeight: 1.5, textTransform: 'uppercase'}}>
       {c.map((w, i) => {
         const on = t >= w.start - 0.03 && t < (c[i + 1]?.start ?? w.end + 0.45);
         const txt = w.text.replace(/["“”]/g, '');
         return (
-          <span key={i} style={{color: on ? ON_ACC : '#fff', background: on ? ACC : 'transparent', borderRadius: 8, padding: '0 10px', WebkitTextStroke: on ? '0px' : '10px #000', paintOrder: 'stroke fill', textShadow: '0 5px 14px rgba(0,0,0,0.6)'}}>
+          <span key={i} style={{color: BLUE_T, background: on ? ACC : 'transparent', borderRadius: 8, padding: '0 8px'}}>
             {txt}
           </span>
         );
       })}
+     </div>
     </div>
   );
 };
@@ -183,11 +196,16 @@ const Capitulo: React.FC<{n: number; title: string; at: number; d: number}> = ({
   const o = 1 - interpolate(t, [at + d - 0.4, at + d], [0, 1], cl);
   if (t < at - 0.05 || t > at + d + 0.05) return null;
   return (
-    <AbsoluteFill style={{background: `rgba(3,17,46,${0.55 * k * o})`}}>
-      <div style={{position: 'absolute', left: 110, top: 330, opacity: Math.min(1, k * 1.3) * o, filter: blurIn(k, 14), transform: `translateX(${(1 - k) * -80}px)`}}>
-        <div style={{fontFamily: COND, fontWeight: 600, fontSize: 40, letterSpacing: 10, color: ACC}}>CAPÍTULO {n}</div>
-        <div style={{width: 120 * ez(t, at + 0.15, 0.5), height: 8, background: GREEN, margin: '14px 0 18px'}} />
-        <div style={{fontFamily: HEAD, fontSize: 118, lineHeight: 1.15, color: PAPER, maxWidth: 1500, textShadow: '0 10px 36px rgba(0,0,0,0.7)'}}>{title.toUpperCase()}</div>
+    <AbsoluteFill style={{opacity: o}}>
+      <AbsoluteFill style={{background: '#FFFFFF', clipPath: `inset(0 ${(1 - k) * 100}% 0 0)`}}>
+        <AbsoluteFill style={{opacity: 0.08, backgroundImage: `repeating-linear-gradient(-45deg, ${GREEN} 0 3px, transparent 3px 36px)`, backgroundPosition: `${t * 14}px 0`}} />
+        <div style={{position: 'absolute', left: 0, top: 0, bottom: 0, width: 26, background: GREEN}} />
+        <div style={{position: 'absolute', left: 26, top: 0, bottom: 0, width: 14, background: ACC}} />
+      </AbsoluteFill>
+      <div style={{position: 'absolute', left: 150, top: 340, opacity: Math.min(1, k * 1.3), filter: blurIn(k, 14), transform: `translateX(${(1 - k) * -80}px)`}}>
+        <div style={{fontFamily: COND, fontWeight: 600, fontSize: 42, letterSpacing: 10, color: GREEN}}>CAPÍTULO {n}</div>
+        <div style={{width: 140 * ez(t, at + 0.15, 0.5), height: 10, background: ACC, margin: '14px 0 20px'}} />
+        <div style={{fontFamily: HEAD, fontSize: 124, lineHeight: 1.15, color: BLUE_T, maxWidth: 1550}}>{title.toUpperCase()}</div>
       </div>
     </AbsoluteFill>
   );
@@ -229,7 +247,7 @@ export const Tarja: React.FC<{at: number; rip?: number; until: number}> = ({at, 
 // ───────────────────────── sequência ─────────────────────────
 
 export type Inf = {at: string; to?: string; hold?: boolean; d?: number; pos?: 'c' | 'l' | 'r'; y?: number; key?: boolean; el: React.ReactNode};
-export type Plano = {at: string; bg: Bg; infos?: Inf[]; src?: string; over?: (t0: number, t1: number) => React.ReactNode};
+export type Plano = {at: string; bg: Bg; infos?: Inf[]; src?: string; over?: (t0: number, t1: number, at: (phrase: string) => number) => React.ReactNode};
 
 export type Built = {shots: {p: Plano; from: number; to: number; seed: number}[]; infos: {i: Inf; from: number; to: number}[]; overs: {node: React.ReactNode}[]; srcs: {text: string; from: number; to: number}[]};
 
@@ -264,7 +282,7 @@ export const build = (seq: Plano[]): Built => {
       infos.push({i, from, to});
     });
     if (p.src) srcs.push({text: p.src, from: starts[n], to: shotEnd});
-    if (p.over) overs.push({node: p.over(starts[n], shotEnd)});
+    if (p.over) overs.push({node: p.over(starts[n], shotEnd, (ph: string) => WORDS[findIdx(ph, idx[n])].start)});
   });
   return {shots, infos, overs, srcs};
 };
@@ -275,8 +293,9 @@ const Fonte: React.FC<{text: string; from: number; to: number}> = ({text, from, 
   if (t < from || t > to) return null;
   const o = interpolate(t, [from + 0.3, from + 0.9, to - 0.3, to], [0, 1, 1, 0], cl);
   return (
-    <div style={{opacity: o}}>
-      <Footer text={text} at={-10} />
+    <div style={{position: 'absolute', left: 60, bottom: 28, opacity: o, background: 'rgba(255,255,255,0.92)', borderRadius: 10, padding: '6px 16px', display: 'flex', alignItems: 'center', gap: 10, fontFamily: COND, fontWeight: 600, fontSize: 22, letterSpacing: 1, color: NOTE_T, textTransform: 'uppercase'}}>
+      <div style={{width: 6, height: 22, background: GREEN}} />
+      {text}
     </div>
   );
 };
@@ -321,7 +340,7 @@ const Fim: React.FC = () => {
   const k = ez(t, at, 0.7);
   if (t < at - 0.05) return null;
   return (
-    <AbsoluteFill style={{background: `rgba(3,17,46,${0.9 * k})`, alignItems: 'center', justifyContent: 'center'}}>
+    <AbsoluteFill style={{background: `rgba(255,255,255,${0.96 * k})`, alignItems: 'center', justifyContent: 'center'}}>
       <div style={{opacity: k, filter: blurIn(k, 12), transform: `scale(${0.9 + 0.1 * k})`}}>
         <LogoMark scale={2.2} />
       </div>
