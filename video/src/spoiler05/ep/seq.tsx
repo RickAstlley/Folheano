@@ -68,6 +68,15 @@ const FR: React.FC<{w?: number}> = ({w = 150}) => (
   </div>
 );
 
+/** Bandeira da Itália desenhada (a pasta não tem foto da Itália). */
+const IT: React.FC<{w?: number}> = ({w = 150}) => (
+  <div style={{display: 'flex', width: w, height: w * 0.62, borderRadius: 8, overflow: 'hidden', marginTop: 14, boxShadow: '0 6px 18px rgba(0,30,80,0.25)'}}>
+    <div style={{flex: 1, background: '#009246'}} />
+    <div style={{flex: 1, background: '#FFFFFF'}} />
+    <div style={{flex: 1, background: '#CE2B37'}} />
+  </div>
+);
+
 /** Três colunas de alíquota (Brasil × França × Reino Unido). */
 const Aliquotas: React.FC = () => (
   <div style={{display: 'flex', gap: 60, alignItems: 'flex-end'}}>
@@ -207,37 +216,37 @@ export const SEQ: Plano[] = [
   {at: 'E outras tarifas', bg: V('A34.mp4', L.A34, '50% 50%', 5), infos: [{at: 'subiram junto', pos: 'l', y: 220, hold: true, el: <Tag>3 · OUTRAS TARIFAS SOBEM JUNTO</Tag>}]},
   {at: 'Se quase todo mundo', bg: V('A05.mp4', L.A05), infos: [{at: 'pra onde fugir', hold: true, el: <Big>VOCÊ NÃO TEM PRA ONDE FUGIR</Big>}]},
   {at: 'Esse estudo olhou', bg: V('A05.mp4', L.A05, '50% 50%', 4), infos: [{at: 'Não mede', hold: true, el: <><Tag>ESTUDO: A AMAZON (MARKETPLACE)</Tag><Note>NÃO MEDE ANÚNCIO DO GOOGLE NEM DO INSTAGRAM</Note></>}]},
-  {at: 'E teve um país', cuts: [['Quase não mexeu', F('C15.jpg', '50% 50%')]], bg: F('C16.jpg', '40% 50%'), infos: [{at: 'Itália', el: <Big size={150}>ITÁLIA</Big>}, {at: 'fatia menor', hold: true, el: <><Big size={150}>ITÁLIA</Big><Tag {...YES}>AMAZON MENOR → PREÇO QUASE IGUAL</Tag></>}]},
+  {at: 'E teve um país', cuts: [['Lá a Amazon', F('A32.jpg', '50% 60%')], ['Quase não mexeu', V('C25.mp4', L.C25, '50% 50%', 1)]], bg: V('D23.mp4', L.D23, '58% 50%', 12), src: 'Langenmayr & Muddasani, CESifo WP 12713 (mai/2026)', infos: [{at: 'Itália', el: <><Big size={150}>ITÁLIA</Big><IT /></>}, {at: 'fatia menor', hold: true, el: <><Big size={150}>ITÁLIA</Big><Tag {...YES}>AMAZON MENOR → PREÇO QUASE IGUAL</Tag></>}]},
   {at: 'Antes do imposto francês', cuts: [['previu que', V('D23.mp4', L.D23, '58% 50%', 2)], ['nos vendedores', V('B04.mp4', L.B04, '40% 50%', 4)], ['nas plataformas', V('A34.mp4', L.A34, '50% 50%', 3)]], bg: V('C08.mp4', L.C08, '35% 50%', 2), src: 'Estudo Taj (Deloitte), mar/2019, encomendado pela CCIA (empresas de tecnologia)', infos: [{at: 'previu', el: <><Note>PREVISÃO DE 2019</Note><Big>QUEM IA PAGAR?</Big></>}, {at: '55%', pos: 'l', y: 200, hold: true, el: <Tag>55% CONSUMIDOR</Tag>}, {at: '40%', pos: 'l', y: 366, hold: true, el: <Tag {...NO}>40% VENDEDORES</Tag>}, {at: 'Só 5%', pos: 'l', y: 532, hold: true, el: <Tag {...NO}>5% PLATAFORMAS</Tag>}]},
   {at: 'Aquilo era previsão', bg: V('C25.mp4', L.C25, '50% 50%', 3), infos: [{at: 'de quem tinha interesse', el: <Note>ERA PREVISÃO, E DE QUEM TINHA INTERESSE</Note>}, {at: 'deu pior', key: true, hold: true, el: <Big>A MEDIÇÃO DEU PIOR PRO CONSUMIDOR</Big>}]},
-  {at: 'Na Europa, o imposto era', cuts: [['Elas passaram', V('B26.mp4', L.B26, '30% 50%', 2)], ['pros clientes', V('D23.mp4', L.D23, '58% 50%', 8)]], bg: F('C20.jpg'), infos: [{at: 'das gigantes', pos: 'l', y: 180, hold: true, el: <Tag {...NO}>GIGANTES</Tag>}, {at: 'pros vendedores', pos: 'l', y: 346, hold: true, el: <Tag {...NO}>→ VENDEDORES</Tag>}, {at: 'pros clientes', pos: 'l', y: 512, hold: true, el: <Tag>→ CLIENTES</Tag>}, {at: 'mais do que o imposto', pos: 'l', y: 678, hold: true, el: <Big>O CLIENTE PAGOU MAIS QUE O IMPOSTO</Big>}]},
+  {at: 'Na Europa, o imposto era', cuts: [['Elas passaram', V('B26.mp4', L.B26, '30% 50%', 2)], ['pros clientes', V('D23.mp4', L.D23, '58% 50%', 8)]], bg: F('C20.jpg'), infos: [{at: 'das gigantes', pos: 'l', y: 180, hold: true, el: <Tag {...NO}>GIGANTES</Tag>}, {at: 'pros vendedores', pos: 'l', y: 346, hold: true, el: <Tag {...NO}>→ VENDEDORES</Tag>}, {at: 'pros clientes', pos: 'l', y: 512, hold: true, el: <Tag>→ CLIENTES</Tag>}, {at: 'mais do que o imposto', pos: 'l', y: 678, hold: true, el: <Tag>= MAIS QUE O IMPOSTO</Tag>}]},
 
   // ───── 5. O Brasil pode ser diferente? ─────
   {at: 'Só que o Brasil', bg: F('A11.jpg', '45% 50%'), infos: [{at: 'não é a França', el: <Big>O BRASIL NÃO É A FRANÇA</Big>}, {at: 'Nem tudo', hold: true, el: <><Big>O BRASIL NÃO É A FRANÇA</Big><Note>TEM COISA QUE PODE MUDAR O FINAL. NEM TUDO A SEU FAVOR</Note></>}]},
   {at: 'Na Europa, a Amazon repassou', bg: V('A34.mp4', L.A34, '50% 50%', 8), infos: [{at: 'porcentagem da venda', pos: 'l', y: 240, hold: true, el: <><Note>EUROPA</Note><Big>% DA VENDA</Big></>}]},
   {at: 'Aqui o imposto bate', bg: V('B06.mp4', L.B06, '38% 50%'), infos: [{at: 'Na comissão', pos: 'r', y: 240, hold: true, el: <><Note>BRASIL</Note><Big color={ACC}>SÓ NA COMISSÃO</Big></>}]},
-  {at: 'Com repasse honesto', bg: F('B22.jpg'), infos: [{at: 'setenta e cinco centavos', el: <><Note>COM REPASSE HONESTO</Note><Big color={ACC}>R$ 0,75 EM R$ 100</Big></>}, {at: 'parte de menos', hold: true, el: <Big>PODE VIR MAIOR, MAS PARTE DE MENOS</Big>}]},
+  {at: 'Com repasse honesto', cuts: [['Aqueles setenta', V('B06.mp4', L.B06, '50% 50%', 2)], ['Pode vir maior', F('B22.jpg', '40% 50%')]], bg: V('B27.mp4', L.B27, '35% 50%', 3), infos: [{at: 'setenta e cinco centavos', el: <><Note>COM REPASSE HONESTO · NO NOSSO EXEMPLO</Note><Big color={ACC}>R$ 0,75 EM R$ 100</Big><Note>5% DE R$ 15 DE COMISSÃO</Note></>}, {at: 'parte de menos', hold: true, el: <Big>PODE VIR MAIOR, MAS PARTE DE MENOS</Big>}]},
   {at: 'E aqui tem briga', bg: V('A05.mp4', L.A05), infos: [{at: 'briga entre', hold: true, el: <Big>BRIGA ENTRE PLATAFORMAS</Big>}]},
-  {at: 'Quem vende online', bg: F('D09.jpg', '55% 50%'), infos: [{at: 'Mercado Livre, Shopee', hold: true, el: <Note>MERCADO LIVRE · SHOPEE · AMAZON · MAGALU · LOJA PRÓPRIA · INSTAGRAM</Note>}]},
+  {at: 'Quem vende online', bg: V('B05.mp4', L.B05), infos: [{at: 'Mercado Livre, Shopee', hold: true, el: <><Tag>MERCADO LIVRE · SHOPEE · AMAZON</Tag><Tag>MAGALU · LOJA PRÓPRIA · INSTAGRAM</Tag></>}]},
   {at: 'Se uma sobe demais', bg: V('B26.mp4', L.B26, '30% 50%', 3), infos: [{at: 'muda de casa', hold: true, el: <Tag size={84}>O VENDEDOR MUDA DE CASA</Tag>}]},
   {at: 'E a plataforma pensa', bg: V('B04.mp4', L.B04, '40% 50%', 12), infos: [{at: 'duas vezes', hold: true, el: <Big>A PLATAFORMA PENSA DUAS VEZES</Big>}]},
-  {at: 'Lembra da Itália', bg: F('C16.jpg', '60% 50%'), infos: [{at: 'segurou o imposto', el: <><Big>ITÁLIA</Big><Tag {...YES}>ONDE A AMAZON ERA MENOR, SEGUROU</Tag></>}, {at: 'Isso é pista', hold: true, el: <><Big>É PISTA</Big><Note>SE FUNCIONA AQUI, SÓ QUANDO A COBRANÇA COMEÇAR</Note></>}]},
+  {at: 'Lembra da Itália', cuts: [['Isso é pista', V('D15.mp4', L.D15, '50% 50%', 6)]], bg: F('A32.jpg', '40% 55%'), src: 'Langenmayr & Muddasani, CESifo WP 12713 (mai/2026)', infos: [{at: 'segurou o imposto', el: <><Big>ITÁLIA</Big><IT w={120} /><Tag {...YES}>ONDE A AMAZON ERA MENOR, SEGUROU</Tag></>}, {at: 'Isso é pista', hold: true, el: <><Big>É PISTA</Big><Note>SE FUNCIONA AQUI, SÓ QUANDO A COBRANÇA COMEÇAR</Note></>}]},
   {at: 'E tem o desconto', bg: V('C27.mp4', L.C27), infos: [{at: 'desconto', d: 1.6, el: <Big>E TEM O DESCONTO</Big>}]},
   {at: 'Pensa num galpão', bg: V('D03.mp4', L.D03)},
-  {at: 'Quem tem esse tanto', bg: V('C06.mp4', L.C06), infos: [{at: '1,25% em vez', key: true, hold: true, el: <><Big size={170} color={ACC}>1,25%</Big><Note>EM VEZ DE 5%</Note></>}]},
+  {at: 'Quem tem esse tanto', bg: V('C06.mp4', L.C06), infos: [{at: '1,25% em vez', key: true, hold: true, el: <><Note>PODE PAGAR (DESCONTO DE ATÉ 75%)</Note><Big size={170} color={ACC}>1,25%</Big><Note>EM VEZ DE 5%</Note></>}]},
   {at: 'Se as plataformas conseguirem', cuts: [['Mas os critérios', F('A15.jpg', '50% 60%')]], bg: V('C27.mp4', L.C27, '50% 50%', 4), infos: [{at: 'um quarto', el: <Big>¼ DO QUE A MENSAGEM DÁ A ENTENDER</Big>}, {at: 'critérios', hold: true, el: <Tag {...NO}>OS CRITÉRIOS AINDA NÃO SAÍRAM</Tag>}]},
   {at: 'O que joga contra', bg: F('B16.jpg', '60% 40%'), infos: [{at: 'tamanho', hold: true, el: <Big>O QUE JOGA CONTRA: O TAMANHO</Big>}]},
-  {at: '5% é mais que', bg: F('C20.jpg'), infos: [{at: '5% é mais', hold: true, el: <Aliquotas />}]},
-  {at: 'Lá, com 2 ou 3%', bg: F('C13.jpg', '55% 50%'), infos: [{at: 'pagou mais que o imposto', el: <Note>LÁ, COM 2 OU 3%, O CLIENTE PAGOU MAIS QUE O IMPOSTO</Note>}, {at: 'Aqui, com 5', key: true, hold: true, el: <Big color={ACC}>AQUI, COM 5%, O REPASSE PODE SER MAIOR</Big>}]},
+  {at: '5% é mais que', bg: V('B06.mp4', L.B06, '50% 50%', 5), infos: [{at: '5% é mais', hold: true, el: <Aliquotas />}]},
+  {at: 'Lá, com 2 ou 3%', cuts: [['Aqui, com 5', F('B22.jpg', '60% 50%')]], bg: F('C13.jpg', '55% 50%'), infos: [{at: 'pagou mais que o imposto', el: <Note>LÁ, COM 2 OU 3%, O CLIENTE PAGOU MAIS QUE O IMPOSTO</Note>}, {at: 'Aqui, com 5', key: true, hold: true, el: <Big color={ACC}>AQUI, COM 5%, O REPASSE PODE SER MAIOR</Big>}]},
   {at: 'Pode sair mais barato', bg: V('D23.mp4', L.D23, '58% 50%', 8), infos: [{at: 'mais barato', el: <Big>PODE SAIR MAIS BARATO QUE NA EUROPA</Big>}, {at: 'Esse "se"', hold: true, el: <Tag {...NO}>ESSE "SE" AINDA NÃO ACONTECEU</Tag>}]},
   {at: 'E tem coisa que nem', bg: F('A14.jpg'), infos: [{at: 'nem o governo sabe', hold: true, el: <Big>NEM O GOVERNO SABE</Big>}]},
-  {at: 'Quanto cada empresa', cuts: [['A comissão pode', V('B26.mp4', L.B26, '30% 50%', 8)], ['E alguém ainda', F('A14.jpg', '50% 40%')]], bg: V('B27.mp4', L.B27, '35% 50%', 8), infos: [{at: 'depende do desconto', pos: 'l', y: 200, hold: true, el: <Tag>? QUANTO CADA UMA PAGA</Tag>}, {at: 'de uma vez', pos: 'l', y: 366, hold: true, el: <Tag>? DE UMA VEZ OU AOS POUCOS</Tag>}, {at: 'Justiça', pos: 'l', y: 532, hold: true, el: <Tag>? JUSTIÇA ANTES DA COBRANÇA</Tag>}]},
+  {at: 'Quanto cada empresa', cuts: [['A comissão pode', V('B26.mp4', L.B26, '30% 50%', 8)], ['E alguém ainda', F('A15.jpg', '50% 60%')]], bg: V('B27.mp4', L.B27, '35% 50%', 8), infos: [{at: 'depende do desconto', pos: 'l', y: 150, hold: true, el: <Tag>? QUANTO CADA UMA PAGA</Tag>}, {at: 'de uma vez', pos: 'l', y: 340, hold: true, el: <Tag>? DE UMA VEZ OU AOS POUCOS</Tag>}, {at: 'Justiça', pos: 'l', y: 590, hold: true, el: <Tag>? JUSTIÇA ANTES DA COBRANÇA</Tag>}]},
   {at: 'O que a gente tem', bg: F('C20.jpg'), infos: [{at: 'pista forte', hold: true, el: <><Big>PISTA FORTE</Big><Tag {...NO}>NÃO SENTENÇA</Tag></>}]},
 
   // ───── 6. Quem ganha e quem perde ─────
   {at: 'Quem ganha e quem perde', bg: V('D23.mp4', L.D23, '58% 50%'), infos: [{at: 'Sem torcida', hold: true, el: <><Big>QUEM GANHA · QUEM PERDE</Big><Note>SEM TORCIDA</Note></>}]},
   {at: 'Quem defende', bg: VB('A08.mp4', L.A08), infos: [{at: 'Quem defende', pos: 'l', y: 200, hold: true, el: <Tag {...YES}>QUEM DEFENDE</Tag>}, {at: 'faturam muito', pos: 'l', y: 366, hold: true, el: <Note>AS GIGANTES DIGITAIS FATURAM MUITO NO BRASIL</Note>}]},
-  {at: 'Muitas têm sede', bg: V('C08.mp4', L.C08, '35% 50%'), infos: [{at: 'sede lá fora', pos: 'l', y: 200, hold: true, el: <Big>SEDE LÁ FORA, POUCO IMPOSTO AQUI</Big>}, {at: 'premia quem gera', pos: 'l', y: 420, hold: true, el: <Note>O DESCONTO PREMIA QUEM GERA EMPREGO NO PAÍS</Note>}]},
+  {at: 'Muitas têm sede', cuts: [['Cobrar sobre a receita', F('B22.jpg', '50% 50%')], ['premia quem gera', V('C27.mp4', L.C27)]], bg: V('C08.mp4', L.C08, '35% 50%'), infos: [{at: 'sede lá fora', pos: 'l', y: 200, hold: true, el: <><Tag {...YES}>QUEM DEFENDE DIZ</Tag><Big>SEDE LÁ FORA, POUCO IMPOSTO AQUI</Big></>}, {at: 'premia quem gera', pos: 'l', y: 745, hold: true, el: <Note>O DESCONTO PREMIA QUEM GERA EMPREGO NO PAÍS</Note>}]},
   {at: 'Do outro lado', cuts: [['Cobra até', F('D07.jpg', '50% 50%')], ['E no fim escorre', V('D21.mp4', L.D21, '50% 50%', 2)]], bg: V('B27.mp4', L.B27, '35% 50%'), infos: [{at: 'Do outro lado', pos: 'r', y: 200, hold: true, el: <Tag {...NO}>QUEM CRITICA</Tag>}, {at: 'não o lucro', pos: 'r', y: 366, hold: true, el: <Big>PEGA A RECEITA, NÃO O LUCRO</Big>}, {at: 'escorre até', pos: 'r', y: 558, hold: true, el: <Note>E ESCORRE ATÉ O VENDEDOR E O CLIENTE</Note>}]},
   {at: 'Quem resolve', bg: F('B16.jpg', '60% 40%'), infos: [{at: 'repasse', key: true, hold: true, el: <><Big>QUEM RESOLVE:</Big><Tag size={110}>O REPASSE</Tag></>}]},
   {at: 'Quem ganha primeiro', bg: F('A15.jpg'), infos: [{at: 'governo', pos: 'l', y: 200, hold: true, el: <Tag {...YES}>GANHA · O GOVERNO</Tag>}, {at: 'caixa federal', pos: 'l', y: 366, hold: true, el: <Note>CAIXA FEDERAL A PARTIR DE 2027 · AJUSTE FISCAL</Note>}]},
