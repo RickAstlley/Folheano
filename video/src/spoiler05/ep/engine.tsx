@@ -57,7 +57,7 @@ const PrintBg: React.FC<{y0: number; y1: number; side: 'l' | 'r'}> = ({y0, y1, s
           background: '#0b0b0e',
           padding: 14,
           boxShadow: '0 50px 120px rgba(0,0,0,0.65), 0 0 0 3px rgba(255,255,255,0.12)',
-          transform: `rotate(${side === 'r' ? 2.5 : -2.5}deg) translateY(${(1 - ez(t, 0, 0.8)) * 120}px)`,
+          transform: `rotate(${side === 'r' ? 2.5 : -2.5}deg) translateY(${(1 - ez(t, 0, 0.8)) * 120 - t * 3}px) scale(${1 + t * 0.006})`,
           opacity: ez(t, 0, 0.6),
         }}
       >
@@ -81,7 +81,7 @@ const BgView: React.FC<{bg: Bg; seed: number}> = ({bg, seed}) => {
 /** Título do cartão. `color={ACC}` vira marca-texto amarelo (texto azul), legível no cartão branco. */
 export const Big: React.FC<{children: React.ReactNode; size?: number; color?: string}> = ({children, size = 110, color = BLUE_T}) =>
   color === ACC ? (
-    <div style={{fontFamily: HEAD, fontSize: size, lineHeight: 1.15, letterSpacing: 1, marginTop: 6}}>
+    <div style={{fontFamily: HEAD, fontSize: size, lineHeight: 1.15, letterSpacing: 1, marginTop: 18}}>
       <span style={{background: ACC, color: BLUE_T, padding: '0 0.18em', boxDecorationBreak: 'clone', WebkitBoxDecorationBreak: 'clone'}}>{children}</span>
     </div>
   ) : (
@@ -93,7 +93,7 @@ export const Tag: React.FC<{children: React.ReactNode; size?: number; bg?: strin
   </div>
 );
 export const Note: React.FC<{children: React.ReactNode}> = ({children}) => (
-  <div style={{fontFamily: SANS, fontWeight: 700, fontSize: 28, color: NOTE_T, marginTop: 10, letterSpacing: 1}}>{children}</div>
+  <div style={{fontFamily: SANS, fontWeight: 700, fontSize: 34, color: NOTE_T, marginTop: 10, letterSpacing: 1}}>{children}</div>
 );
 export const NO = {bg: '#002776', fg: PAPER};
 export const YES = {bg: GREEN, fg: PAPER};
@@ -307,7 +307,7 @@ const Fonte: React.FC<{text: string; from: number; to: number}> = ({text, from, 
   if (t < from || t > to) return null;
   const o = interpolate(t, [from + 0.3, from + 0.9, to - 0.3, to], [0, 1, 1, 0], cl);
   return (
-    <div style={{position: 'absolute', left: 60, bottom: 28, opacity: o, background: 'rgba(255,255,255,0.92)', borderRadius: 10, padding: '6px 16px', display: 'flex', alignItems: 'center', gap: 10, fontFamily: COND, fontWeight: 600, fontSize: 22, letterSpacing: 1, color: NOTE_T, textTransform: 'uppercase'}}>
+    <div style={{position: 'absolute', left: 60, bottom: 28, opacity: o, background: 'rgba(255,255,255,0.92)', borderRadius: 10, padding: '6px 16px', display: 'flex', alignItems: 'center', gap: 10, fontFamily: COND, fontWeight: 600, fontSize: 26, letterSpacing: 1, color: NOTE_T, textTransform: 'uppercase'}}>
       <div style={{width: 6, height: 22, background: GREEN}} />
       {text}
     </div>
@@ -315,7 +315,7 @@ const Fonte: React.FC<{text: string; from: number; to: number}> = ({text, from, 
 };
 
 export const EpisodeView: React.FC<{b: Built}> = ({b}) => {
-  const tarjaHide: [number, number][] = [];
+  const tarjaHide: [number, number][] = CHAPTERS.filter((c) => c.n > 1).map((c) => [c.at - 0.05, c.wordAt - 0.05]);
   return (
     <AbsoluteFill style={{background: INK}}>
       {b.shots.map(({p, from, to, seed}, i) => (
