@@ -247,7 +247,8 @@ export const Tarja: React.FC<{at: number; rip?: number; until: number}> = ({at, 
 // ───────────────────────── sequência ─────────────────────────
 
 export type Inf = {at: string; to?: string; hold?: boolean; d?: number; pos?: 'c' | 'l' | 'r'; y?: number; key?: boolean; el: React.ReactNode};
-export type Plano = {at: string; bg: Bg; infos?: Inf[]; src?: string; over?: (t0: number, t1: number, at: (phrase: string) => number) => React.ReactNode};
+/** `cuts`: troca só o fundo na frase dada (os cartões e a fonte seguem o plano inteiro). */
+export type Plano = {at: string; bg: Bg; cuts?: [string, Bg][]; infos?: Inf[]; src?: string; over?: (t0: number, t1: number, at: (phrase: string) => number) => React.ReactNode};
 
 export type Built = {shots: {p: Plano; from: number; to: number; seed: number}[]; infos: {i: Inf; from: number; to: number}[]; overs: {node: React.ReactNode}[]; srcs: {text: string; from: number; to: number}[]};
 
@@ -260,7 +261,20 @@ export const build = (seq: Plano[]): Built => {
     return i;
   });
   const starts = idx.map((i, n) => (n === 0 ? 0 : WORDS[i].start - 0.15));
-  const shots = seq.map((p, n) => ({p, from: starts[n], to: n < seq.length - 1 ? starts[n + 1] + 0.35 : END + 0.1, seed: n * 3 + 11}));
+  const shots: Built['shots'] = [];
+  seq.forEach((p, n) => {
+    const end = n < seq.length - 1 ? starts[n + 1] : END - 0.25;
+    let c = idx[n];
+    const segs: {bg: Bg; at: string; from: number}[] = [{bg: p.bg, at: p.at, from: starts[n]}];
+    (p.cuts ?? []).forEach(([ph, bg]) => {
+      c = findIdx(ph, c);
+      segs.push({bg, at: ph, from: WORDS[c].start - 0.15});
+    });
+    segs.forEach((g, m) => {
+      const to = m < segs.length - 1 ? segs[m + 1].from : end;
+      shots.push({p: {...p, at: g.at, bg: g.bg}, from: g.from, to: to + 0.35, seed: n * 3 + 11 + m * 7});
+    });
+  });
   const infos: Built['infos'] = [];
   const overs: Built['overs'] = [];
   const srcs: Built['srcs'] = [];
