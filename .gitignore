@@ -14,3 +14,6 @@ projeto/curiosidades/*/w[0-9].json
 video/public/spoiler05/raw/take_parte01.wav
 entregas/*.mp3
 entregas/*.jpg
+video/public/spoiler06/src/
+video/public/spoiler06/raw/
+video/public/spoiler06/previa_narracao.wav

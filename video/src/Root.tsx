@@ -2,6 +2,7 @@ import {Spoiler03Previa, previaFrames as spoiler03PreviaFrames} from './spoiler0
 import {Spoiler03Ep, spoiler03EpFrames} from './spoiler03/ep/Episode';
 import {Composition} from 'remotion';
 import {Spoiler05Previa, previaFrames as spoiler05PreviaFrames} from './spoiler05/Previa';
+import {Spoiler06Previa, previaFrames as spoiler06PreviaFrames} from './spoiler06/Previa';
 import {Spoiler05Corte, corte05Frames} from './spoiler05/Cortes';
 import {Spoiler05CapaCorte2} from './spoiler05/CapaCorte';
 import {Spoiler05Ep, spoiler05EpFrames} from './spoiler05/ep/Episode';
@@ -88,6 +89,7 @@ export const RemotionRoot: React.FC = () => (
       <Composition id="SPOILER-05-CORTE1" component={Spoiler05Corte} defaultProps={{id: '1'}} durationInFrames={corte05Frames('1')} fps={60} width={1080} height={1920} />
       <Composition id="SPOILER-05-CORTE2" component={Spoiler05Corte} defaultProps={{id: '2'}} durationInFrames={corte05Frames('2')} fps={60} width={1080} height={1920} />
       <Composition id="SPOILER-05-CORTE3" component={Spoiler05Corte} defaultProps={{id: '3'}} durationInFrames={corte05Frames('3')} fps={60} width={1080} height={1920} />
+      <Composition id="SPOILER-06-PREVIA" component={Spoiler06Previa} durationInFrames={spoiler06PreviaFrames} fps={60} width={1920} height={1080} />
       <Composition id="SPOILER-05-PREVIA" component={Spoiler05Previa} durationInFrames={spoiler05PreviaFrames} fps={60} width={1920} height={1080} />
       <Composition id="SPOILER-03-PREVIA" component={Spoiler03Previa} durationInFrames={spoiler03PreviaFrames} fps={60} width={1920} height={1080} />
   <Composition id="SPOILER-03" component={Spoiler03Ep} durationInFrames={spoiler03EpFrames} fps={60} width={1920} height={1080} />
