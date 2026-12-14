@@ -205,7 +205,7 @@ const Capitulo: React.FC<{n: number; title: string; at: number; d: number}> = ({
       <div style={{position: 'absolute', left: 150, top: 340, opacity: Math.min(1, k * 1.3), filter: blurIn(k, 14), transform: `translateX(${(1 - k) * -80}px)`}}>
         <div style={{fontFamily: COND, fontWeight: 600, fontSize: 42, letterSpacing: 10, color: GREEN}}>CAPÍTULO {n}</div>
         <div style={{width: 140 * ez(t, at + 0.15, 0.5), height: 10, background: ACC, margin: '14px 0 20px'}} />
-        <div style={{fontFamily: HEAD, fontSize: 124, lineHeight: 1.15, color: BLUE_T, maxWidth: 1550}}>{title.toUpperCase()}</div>
+        <div style={{fontFamily: HEAD, fontSize: 124, lineHeight: 1.15, color: BLUE_T, maxWidth: 1550}}>{title.toUpperCase().replace(/ (\S) /g, ' $1\u00a0')}</div>
       </div>
     </AbsoluteFill>
   );
