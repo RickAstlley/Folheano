@@ -354,8 +354,8 @@ const Fim: React.FC = () => {
   const k = ez(t, at, 0.7);
   if (t < at - 0.05) return null;
   return (
-    <AbsoluteFill style={{background: `rgba(255,255,255,${0.96 * k})`, alignItems: 'center', justifyContent: 'center'}}>
-      <div style={{opacity: k, filter: blurIn(k, 12), transform: `scale(${0.9 + 0.1 * k})`}}>
+    <AbsoluteFill style={{background: `rgba(3,17,46,${0.9 * k})`, alignItems: 'center', justifyContent: 'center'}}>
+      <div style={{opacity: k, filter: blurIn(k, 12), transform: `scale(${0.9 + 0.1 * k + 0.012 * Math.max(0, t - at)})`}}>
         <LogoMark scale={2.2} />
       </div>
     </AbsoluteFill>
