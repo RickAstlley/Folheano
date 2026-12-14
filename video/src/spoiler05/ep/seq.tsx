@@ -7,6 +7,7 @@ import {BLUE_T, Big, NO, NOTE_T, Note, Plano, Tag, Tarja, YES, Bg} from './engin
 // roteiros/Spoiler_EP05_plano_montagem.md). `at` = começo da frase em que o plano entra.
 
 const V = (v: string, len: number, pos = '50% 50%', from = 0): Bg => ({v, len, pos, from});
+const VB = (v: string, len: number, pos = '50% 50%', from = 0): Bg => ({v, len, pos, from, dim: 1.3});
 const F = (f: string, pos = '50% 50%'): Bg => ({f, pos});
 const PR = (y0: number, y1: number, side: 'l' | 'r' = 'r'): Bg => ({print: [y0, y1], side});
 const L = {
@@ -84,11 +85,11 @@ const Aliquotas: React.FC = () => (
 
 export const SEQ: Plano[] = [
   // ───── 1. O aviso no seu WhatsApp ─────
-  {at: 'Seu celular vibra', bg: V('A01.mp4', L.A01, '55% 50%')},
+  {at: 'Seu celular vibra', bg: V('A02.mp4', 6.24, '50% 55%')},
   {at: 'É o Mercado Livre', bg: PR(110, 150), infos: [{at: 'Mercado Livre', pos: 'l', y: 300, hold: true, el: <><Big>MERCADO LIVRE</Big><Tag>NO WHATSAPP</Tag></>}]},
   {at: 'Você abre', bg: V('A35.mp4', L.A35), infos: [{at: 'cupom', el: <Big size={140}>CUPOM?</Big>}, {at: 'aviso contra', key: true, hold: true, el: <><Note>NÃO É CUPOM</Note><Big>UM AVISO CONTRA UM IMPOSTO</Big></>}]},
   {at: '"Quem vende', bg: PR(260, 390), infos: [{at: 'Quem vende', pos: 'l', y: 240, hold: true, el: <><Note>A MENSAGEM</Note><Big size={90}>QUEM VENDE</Big><Big size={90} color={ACC}>VAI GANHAR MENOS</Big></>}, {at: 'Quem compra', pos: 'l', y: 560, hold: true, el: <><Big size={90}>QUEM COMPRA</Big><Big size={90} color={ACC}>VAI PAGAR MAIS</Big></>}]},
-  {at: 'O imposto se chama', bg: V('A08.mp4', L.A08), infos: [{at: 'Cide-Digital', key: true, hold: true, el: <><Note>O NOME DO IMPOSTO</Note><Big size={170} color={ACC}>CIDE-DIGITAL</Big></>}]},
+  {at: 'O imposto se chama', bg: VB('A08.mp4', L.A08), infos: [{at: 'Cide-Digital', key: true, hold: true, el: <><Note>O NOME DO IMPOSTO</Note><Big size={170} color={ACC}>CIDE-DIGITAL</Big></>}]},
   {at: 'Só que ele', bg: V('D23.mp4', L.D23, '58% 50%'), infos: [{at: 'cobrado de você', pos: 'l', y: 260, hold: true, el: <><Big size={130}>VOCÊ</Big><Tag {...NO}>NÃO É COBRADO</Tag></>}]},
   {at: 'Nem da lojinha', bg: F('A10.jpg', '62% 38%'), infos: [{at: 'lojinha', pos: 'r', y: 260, hold: true, el: <Big size={120}>A LOJINHA</Big>}]},
   {at: 'que te vendeu', bg: V('B03.mp4', L.B03, '45% 50%'), infos: [{at: 'capinha', pos: 'r', y: 260, hold: true, el: <><Big size={110}>QUE VENDEU A CAPINHA</Big><Tag {...NO}>NÃO É COBRADA</Tag></>}]},
@@ -115,18 +116,22 @@ export const SEQ: Plano[] = [
     infos: [{at: 'É um tributo', y: 640, hold: true, el: <Tag {...YES}>TRIBUTO FEDERAL · CRIADO POR LEI</Tag>}],
   },
   {at: 'Essa veio no Projeto', bg: F('A15.jpg'), src: 'PL 6.155/2026 · Câmara dos Deputados e Senado Federal', over: (t0, t1, at) => <PL at={at('Projeto de Lei') - 0.2} stamp={at('ajuste fiscal')} to={t1} />},
-  {at: 'O projeto mexe', bg: V('B27.mp4', L.B27, '35% 50%'), infos: [{at: 'imposto dos bancos', el: <><Note>O PROJETO MEXE EM OUTRAS COISAS</Note><Tag {...NO}>IMPOSTO DOS BANCOS</Tag></>}, {at: 'Aqui fica', hold: true, el: <><Note>AQUI, SÓ</Note><Big color={ACC}>A PARTE DIGITAL</Big></>}]},
-  {at: 'A alíquota é de 5%', bg: V('A08.mp4', L.A08, '50% 50%', 3), infos: [{at: '5%', key: true, el: <><Note>ALÍQUOTA</Note><Big size={230} color={ACC}>5%</Big></>}, {at: 'três coisas', hold: true, el: <><Big size={230} color={ACC}>5%</Big><Note>SOBRE O QUE A EMPRESA FATURA NO BRASIL COM 3 COISAS</Note></>}]},
+  {at: 'O projeto mexe', bg: V('B27.mp4', L.B27, '35% 50%'), infos: [{at: 'imposto dos bancos', el: <><Note>O PROJETO MEXE EM OUTRAS COISAS</Note><Tag {...NO}><span style={{textDecoration: 'line-through', textDecorationColor: ACC, textDecorationThickness: 10}}>IMPOSTO DOS BANCOS</span></Tag></>}, {at: 'Aqui fica', hold: true, el: <><Note>AQUI, SÓ</Note><Big color={ACC}>A PARTE DIGITAL</Big></>}]},
+  {at: 'A alíquota é de 5%', bg: VB('A08.mp4', L.A08, '50% 50%', 3), src: 'PL 6.155/2026 (texto aprovado)', infos: [{at: '5%', key: true, el: <><Note>ALÍQUOTA</Note><Big size={230} color={ACC}>5%</Big></>}, {at: 'três coisas', hold: true, el: <><Big size={230} color={ACC}>5%</Big><Note>SOBRE O QUE A EMPRESA FATURA NO BRASIL COM 3 COISAS</Note></>}]},
   {at: 'Anúncio:', bg: V('A07.mp4', L.A07), infos: [{at: 'Anúncio', pos: 'l', y: 240, hold: true, el: <><Tag>1 · ANÚNCIO</Tag><Note>O POST PATROCINADO NO FEED</Note></>}]},
   {at: 'Ou o link', bg: V('B09.mp4', L.B09), infos: [{at: 'topo da busca', pos: 'l', y: 240, hold: true, el: <><Tag>1 · ANÚNCIO</Tag><Note>O LINK NO TOPO DA BUSCA</Note></>}]},
   {at: 'Intermediação:', bg: V('B04.mp4', L.B04, '40% 50%'), infos: [{at: 'Intermediação', pos: 'l', y: 240, hold: true, el: <><Tag>2 · INTERMEDIAÇÃO</Tag><Note>JUNTA QUEM VENDE E QUEM COMPRA E FICA COM UM PEDAÇO</Note></>}]},
-  {at: 'E exploração', bg: V('A08.mp4', L.A08, '50% 50%', 5), infos: [{at: 'dados', pos: 'l', y: 240, hold: true, el: <Tag>3 · DADOS DE USUÁRIOS</Tag>}]},
+  {at: 'E exploração', bg: VB('A08.mp4', L.A08, '50% 50%', 5), infos: [{at: 'dados', pos: 'l', y: 240, hold: true, el: <Tag>3 · DADOS DE USUÁRIOS</Tag>}]},
   {at: 'É o que dizem', bg: F('A19.jpg', '50% 45%'), src: 'Relatos da votação na Câmara · foto de arquivo: Bruno Spada/Câmara dos Deputados (CC BY)', infos: [{at: '9 de dezembro', hold: true, el: <Tag size={84}>CÂMARA · 09/12/2026</Tag>}]},
   {at: 'O imposto não cai', bg: V('A05.mp4', L.A05), infos: [{at: 'não cai', el: <Big>NÃO CAI NO PREÇO DA TELA</Big>}, {at: 'Cai no que', key: true, hold: true, el: <><Big>NÃO CAI NO PREÇO DA TELA</Big><Tag>CAI NO QUE A PLATAFORMA GANHA</Tag></>}]},
-  {at: 'E não é qualquer', bg: F('A30.jpg', '45% 50%'), infos: [{at: 'setecentos e cinquenta', pos: 'l', y: 220, hold: true, el: <><Note>NO MUNDO</Note><Big color={ACC}>€ 750 MILHÕES</Big></>}, {at: 'cem milhões', pos: 'r', y: 220, hold: true, el: <><Note>NO BRASIL</Note><Big color={ACC}>R$ 100 MILHÕES</Big></>}, {at: 'Tem que bater', y: 560, hold: true, el: <Tag>TEM QUE BATER AS DUAS</Tag>}]},
-  {at: 'A loja pequena', bg: F('D22.jpg', '50% 40%'), src: 'Cobertura da aprovação no Senado, 10/12/2026', infos: [{at: 'loja pequena', pos: 'l', y: 200, hold: true, el: <Tag {...NO}>A LOJA PEQUENA</Tag>}, {at: 'aplicativo novo', pos: 'l', y: 366, hold: true, el: <Tag {...NO}>O APLICATIVO NOVO</Tag>}, {at: 'startup', pos: 'l', y: 532, hold: true, el: <Tag {...NO}>A STARTUP DO BAIRRO</Tag>}, {at: 'ficam de fora', pos: 'l', y: 698, hold: true, el: <Big>FICAM DE FORA</Big>}]},
-  {at: 'É imposto de gigante', bg: V('A34.mp4', L.A34, '50% 50%', 6), infos: [{at: 'gigante', key: true, hold: true, el: <><Big color={ACC}>IMPOSTO DE GIGANTE</Big><Note>NO PAPEL</Note></>}]},
-  {at: 'Os 5% têm', bg: V('B27.mp4', L.B27, '35% 50%', 3), infos: [{at: 'desconto', el: <Big>DESCONTO DE ATÉ 75%</Big>}, {at: '75% de 5', key: true, hold: true, el: <><Big>5% COM 75% DE DESCONTO</Big><Big size={150} color={ACC}>= 1,25%</Big></>}]},
+  {at: 'E não é qualquer', bg: V('A34.mp4', L.A34, '30% 50%', 8), src: 'PL 6.155/2026 (texto aprovado)', infos: [{at: 'setecentos e cinquenta', pos: 'l', y: 220, hold: true, el: <><Note>NO MUNDO</Note><Big color={ACC}>€ 750 MILHÕES</Big></>}, {at: 'cem milhões', pos: 'r', y: 220, hold: true, el: <><Note>NO BRASIL</Note><Big color={ACC}>R$ 100 MILHÕES</Big></>}, {at: 'Tem que bater', y: 560, hold: true, el: <Tag>TEM QUE BATER AS DUAS</Tag>}]},
+  {at: 'A loja pequena', bg: F('D22.jpg', '50% 40%'), infos: [{at: 'loja pequena', pos: 'l', y: 220, hold: true, el: <Tag {...NO}>A LOJA PEQUENA</Tag>}]},
+  {at: 'o aplicativo novo', bg: F('A06.jpg', '50% 45%'), infos: [{at: 'aplicativo novo', pos: 'l', y: 220, hold: true, el: <Tag {...NO}>O APLICATIVO NOVO</Tag>}]},
+  {at: 'startup do seu', bg: V('A12.mp4', L.A12, '50% 50%', 2), infos: [{at: 'startup', pos: 'l', y: 220, hold: true, el: <Tag {...NO}>A STARTUP DO BAIRRO</Tag>}]},
+  {at: 'ficam de fora', bg: F('D22.jpg', '35% 55%'), src: 'Cobertura da aprovação no Senado, 10/12/2026', infos: [{at: 'ficam de fora', hold: true, el: <><Note>A LOJA PEQUENA · O APLICATIVO NOVO · A STARTUP</Note><Big size={140}>FICAM DE FORA</Big></>}]},
+  {at: 'É imposto de gigante', bg: V('C06.mp4', L.C06), infos: [{at: 'gigante', key: true, hold: true, el: <><Big color={ACC}>IMPOSTO DE GIGANTE</Big><Note>NO PAPEL</Note></>}]},
+  {at: 'Os 5% têm', bg: V('B27.mp4', L.B27, '35% 50%', 3), src: 'PL 6.155/2026 (texto aprovado)', infos: [{at: 'desconto', hold: true, el: <Big>DESCONTO DE ATÉ 75%</Big>}]},
+  {at: '75% de 5', bg: V('B06.mp4', L.B06), src: 'PL 6.155/2026 (texto aprovado)' + ' · cálculo do canal', infos: [{at: '75% de 5', key: true, hold: true, el: <><Big>5% COM 75% DE DESCONTO</Big><Big size={150} color={ACC}>= 1,25%</Big></>}]},
   {at: 'Pra isso', bg: V('C27.mp4', L.C27), infos: [{at: 'carteira assinada', hold: true, el: <Tag>MUITA GENTE DE CARTEIRA ASSINADA NO BRASIL</Tag>}]},
   {at: 'Quanto é muita', bg: V('A12.mp4', L.A12, '40% 50%'), infos: [{at: 'regulamentação', hold: true, el: <><Big>QUANTO É MUITA GENTE?</Big><Note>A REGULAMENTAÇÃO AINDA VAI DIZER</Note></>}]},
   {at: 'E daí? A mesma', bg: V('D03.mp4', L.D03), infos: [{at: '5% pra uma', pos: 'l', y: 240, hold: true, el: <><Note>UMA EMPRESA</Note><Big size={170}>5%</Big></>}, {at: '1,25% pra outra', pos: 'r', y: 240, hold: true, el: <><Note>OUTRA EMPRESA</Note><Big size={170} color={ACC}>1,25%</Big></>}]},
@@ -134,12 +139,13 @@ export const SEQ: Plano[] = [
   {at: 'No Congresso', bg: F('A25.jpg'), src: 'Câmara dos Deputados · foto de arquivo: Roque de Sá/Agência Senado (CC BY)', infos: [{at: '361 votos', pos: 'l', y: 220, hold: true, el: <><Note>CÂMARA · 09/12/2026</Note><Big size={170}>361 × 122</Big></>}]},
   {at: 'Senado, 10', bg: F('A22.jpg'), src: 'Senado Federal · foto de arquivo: Jonas Pereira/Agência Senado (CC BY)', infos: [{at: '47 a 25', pos: 'r', y: 220, hold: true, el: <><Note>SENADO · 10/12/2026</Note><Big size={170} color={ACC}>47 × 25</Big></>}]},
   {at: 'O Senado mexeu', bg: F('A14.jpg'), infos: [{at: 'devolveu pra Câmara', el: <Tag>VOLTOU PRA CÂMARA</Tag>}, {at: 'aceitou umas', hold: true, el: <><Tag>VOLTOU PRA CÂMARA</Tag><Note>ACEITOU UMAS MUDANÇAS E REJEITOU OUTRAS</Note></>}]},
-  {at: 'Agora está na mesa', bg: V('D15.mp4', L.D15), infos: [{at: 'mesa do presidente', el: <Tag>NA MESA DO PRESIDENTE</Tag>}, {at: '4 de janeiro', key: true, hold: true, el: <><Note>PRAZO PRA SANCIONAR</Note><Big color={ACC}>ATÉ 04/01/2027</Big></>}]},
+  {at: 'Agora está na mesa', bg: F('A15.jpg', '50% 60%'), infos: [{at: 'mesa do presidente', hold: true, el: <Tag>FALTA A SANÇÃO DO PRESIDENTE</Tag>}]},
+  {at: 'O prazo pra sancionar', bg: V('D15.mp4', L.D15, '50% 50%', 5), infos: [{at: '4 de janeiro', key: true, hold: true, el: <><Note>PRAZO PRA SANCIONAR</Note><Big color={ACC}>ATÉ 04/01/2027</Big></>}]},
   {at: 'A cobrança começa', bg: V('D15.mp4', L.D15, '50% 50%', 9), infos: [{at: 'quarto mês', el: <><Note>A COBRANÇA COMEÇA NO</Note><Big>1º DIA DO 4º MÊS</Big><Note>DEPOIS QUE A LEI SAI PUBLICADA</Note></>}, {at: 'Publicou em dezembro', pos: 'l', y: 240, hold: true, el: <><Note>PUBLICOU EM DEZEMBRO</Note><Big color={ACC}>ABRIL/2027</Big></>}, {at: 'Escorregou', pos: 'r', y: 240, hold: true, el: <><Note>ESCORREGOU PRA JANEIRO</Note><Big color={ACC}>MAIO/2027</Big></>}]},
   {at: 'E não, isso', bg: V('A04.mp4', L.A04, '57% 50%'), infos: [{at: 'Cade', el: <><Big>NÃO É O PROJETO DO CADE</Big><Note>PL 4.675/2025 · TEMA DO EP03</Note></>}, {at: 'Não cria imposto', hold: true, el: <><Big>NÃO É O PROJETO DO CADE</Big><Tag>AQUELE NÃO CRIA IMPOSTO. ESTE CRIA.</Tag></>}]},
   {at: 'Também não é imposto', bg: F('A17.jpg', '55% 50%'), infos: [{at: 'Pix', key: true, el: <Big>NÃO É IMPOSTO NO PIX</Big>}, {at: 'Banco Central', hold: true, el: <><Big>NÃO É IMPOSTO NO PIX</Big><Tag {...YES}>PAGAMENTOS DO BANCO CENTRAL: FORA</Tag></>}]},
   {at: 'O Pix do pão', bg: V('A16.mp4', L.A16), infos: [{at: 'continua igual', hold: true, el: <Tag {...YES}>O PIX DO PÃO CONTINUA IGUAL</Tag>}]},
-  {at: 'Até aqui', bg: V('A08.mp4', L.A08, '50% 50%', 2), infos: [{at: '5% sobre', hold: true, el: <><Big size={170} color={ACC}>5%</Big><Note>ANÚNCIO · INTERMEDIAÇÃO · DADOS · SÓ GIGANTES · DESCONTO POR EMPREGO</Note></>}]},
+  {at: 'Até aqui', bg: VB('A08.mp4', L.A08, '50% 50%', 2), infos: [{at: '5% sobre', hold: true, el: <><Big size={170} color={ACC}>5%</Big><Note>ANÚNCIO · INTERMEDIAÇÃO · DADOS · SÓ GIGANTES · DESCONTO POR EMPREGO</Note></>}]},
   {at: 'Ninguém falou', bg: V('A35.mp4', L.A35, '50% 50%', 6), infos: [{at: 'Ninguém falou', el: <Big>NINGUÉM FALOU EM VOCÊ</Big>}, {at: 'Então por que a mensagem', hold: true, el: <><Big>NINGUÉM FALOU EM VOCÊ</Big><Tag>ENTÃO POR QUE A MENSAGEM CHEGOU?</Tag></>}]},
 
   // ───── 3. Como a conta viaja até o carrinho ─────
@@ -230,8 +236,8 @@ export const SEQ: Plano[] = [
 
   // ───── 6. Quem ganha e quem perde ─────
   {at: 'Quem ganha e quem perde', bg: V('D23.mp4', L.D23, '58% 50%'), infos: [{at: 'Sem torcida', hold: true, el: <><Big>QUEM GANHA · QUEM PERDE</Big><Note>SEM TORCIDA</Note></>}]},
-  {at: 'Quem defende', bg: V('A08.mp4', L.A08), infos: [{at: 'Quem defende', pos: 'l', y: 200, hold: true, el: <Tag {...YES}>QUEM DEFENDE</Tag>}, {at: 'faturam muito', pos: 'l', y: 366, hold: true, el: <Note>AS GIGANTES DIGITAIS FATURAM MUITO NO BRASIL</Note>}]},
-  {at: 'Muitas têm sede', bg: F('A30.jpg', '45% 50%'), infos: [{at: 'sede lá fora', pos: 'l', y: 200, hold: true, el: <Big>SEDE LÁ FORA, POUCO IMPOSTO AQUI</Big>}, {at: 'premia quem gera', pos: 'l', y: 420, hold: true, el: <Note>O DESCONTO PREMIA QUEM GERA EMPREGO NO PAÍS</Note>}]},
+  {at: 'Quem defende', bg: VB('A08.mp4', L.A08), infos: [{at: 'Quem defende', pos: 'l', y: 200, hold: true, el: <Tag {...YES}>QUEM DEFENDE</Tag>}, {at: 'faturam muito', pos: 'l', y: 366, hold: true, el: <Note>AS GIGANTES DIGITAIS FATURAM MUITO NO BRASIL</Note>}]},
+  {at: 'Muitas têm sede', bg: V('C08.mp4', L.C08, '35% 50%'), infos: [{at: 'sede lá fora', pos: 'l', y: 200, hold: true, el: <Big>SEDE LÁ FORA, POUCO IMPOSTO AQUI</Big>}, {at: 'premia quem gera', pos: 'l', y: 420, hold: true, el: <Note>O DESCONTO PREMIA QUEM GERA EMPREGO NO PAÍS</Note>}]},
   {at: 'Do outro lado', bg: V('B27.mp4', L.B27, '35% 50%'), infos: [{at: 'Do outro lado', pos: 'r', y: 200, hold: true, el: <Tag {...NO}>QUEM CRITICA</Tag>}, {at: 'não o lucro', pos: 'r', y: 366, hold: true, el: <Big>PEGA A RECEITA, NÃO O LUCRO</Big>}, {at: 'escorre até', pos: 'r', y: 558, hold: true, el: <Note>E ESCORRE ATÉ O VENDEDOR E O CLIENTE</Note>}]},
   {at: 'Quem resolve', bg: F('B16.jpg', '60% 40%'), infos: [{at: 'repasse', key: true, hold: true, el: <><Big>QUEM RESOLVE:</Big><Tag size={110}>O REPASSE</Tag></>}]},
   {at: 'Quem ganha primeiro', bg: F('A15.jpg'), infos: [{at: 'governo', pos: 'l', y: 200, hold: true, el: <Tag {...YES}>GANHA · O GOVERNO</Tag>}, {at: 'caixa federal', pos: 'l', y: 366, hold: true, el: <Note>CAIXA FEDERAL A PARTIR DE 2027 · AJUSTE FISCAL</Note>}]},
@@ -251,7 +257,7 @@ export const SEQ: Plano[] = [
   {at: 'O que não muda', bg: F('A17.jpg', '55% 50%'), infos: [{at: 'seu Pix', hold: true, el: <><Tag {...YES}>NÃO MUDA</Tag><Big>PIX E BANCO DIGITAL (PAGAMENTO)</Big><Note>OPERAÇÕES REGULADAS PELO BANCO CENTRAL</Note></>}]},
 
   // ───── 7. Veredito: quem paga no final ─────
-  {at: '5% sobre o que as gigantes', bg: V('A08.mp4', L.A08, '50% 50%', 4), infos: [{at: '5% sobre', hold: true, el: <><Big size={180} color={ACC}>5%</Big><Note>ANÚNCIO · INTERMEDIAÇÃO · DADOS</Note></>}]},
+  {at: '5% sobre o que as gigantes', bg: VB('A08.mp4', L.A08, '50% 50%', 4), infos: [{at: '5% sobre', hold: true, el: <><Big size={180} color={ACC}>5%</Big><Note>ANÚNCIO · INTERMEDIAÇÃO · DADOS</Note></>}]},
   {at: 'Na compra de cem', bg: F('B22.jpg'), infos: [{at: 'setenta e cinco', hold: true, el: <><Big>R$ 100</Big><Big size={150} color={ACC}>= R$ 0,75</Big></>}]},
   {at: 'O Mercado Livre já disse que vai', bg: PR(120, 330), infos: [{at: 'cobrar mais', pos: 'l', y: 280, hold: true, el: <><Big>VAI COBRAR MAIS</Big><Tag>DE QUEM VENDE</Tag></>}]},
   {at: 'Na Europa, a Amazon fez isso', bg: F('C22.jpg', '50% 40%'), infos: [{at: 'mais de um euro', key: true, hold: true, el: <><Big color={ACC}>+ DE € 1</Big><Note>PAGO PELO CLIENTE POR € 1 DE IMPOSTO</Note></>}]},

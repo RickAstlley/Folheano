@@ -305,7 +305,7 @@ export const EpisodeView: React.FC<{b: Built}> = ({b}) => {
   return (
     <AbsoluteFill style={{background: INK}}>
       {b.shots.map(({p, from, to, seed}, i) => (
-        <Shot key={i} name={`${p.at}`} from={from} to={to} fadeIn={i ? 0.3 : 0} fadeOut={i < b.shots.length - 1}>
+        <Shot key={i} name={`${p.at}`} from={from} to={to} fadeIn={i ? 0.3 : 0} fadeOut={false}>
           <BgView bg={p.bg} seed={seed} />
         </Shot>
       ))}
