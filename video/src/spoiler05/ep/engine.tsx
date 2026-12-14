@@ -325,7 +325,7 @@ export const EpisodeView: React.FC<{b: Built}> = ({b}) => {
         <LogoMark scale={0.62} style={{transformOrigin: 'right top'}} />
       </div>
       {CHAPTERS.filter((c) => c.n > 1).map((c) => (
-        <Capitulo key={c.n} n={c.n} title={c.title} at={c.at - 0.05} d={c.wordAt - c.at + 2.6} />
+        <Capitulo key={c.n} n={c.n} title={c.title} at={c.at - 0.05} d={c.wordAt - c.at + 1.3} />
       ))}
       <Legenda hide={tarjaHide} />
       <Fim />

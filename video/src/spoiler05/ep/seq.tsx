@@ -57,6 +57,15 @@ const PL: React.FC<{at: number; stamp: number; to: number}> = ({at, stamp, to}) 
   );
 };
 
+/** Bandeira da França desenhada, para o cartão (nenhuma foto da pasta mostra a francesa sozinha). */
+const FR: React.FC<{w?: number}> = ({w = 150}) => (
+  <div style={{display: 'flex', width: w, height: w * 0.62, borderRadius: 8, overflow: 'hidden', marginTop: 14, boxShadow: '0 6px 18px rgba(0,30,80,0.25)'}}>
+    <div style={{flex: 1, background: '#0055A4'}} />
+    <div style={{flex: 1, background: '#FFFFFF'}} />
+    <div style={{flex: 1, background: '#EF4135'}} />
+  </div>
+);
+
 /** Três colunas de alíquota (Brasil × França × Reino Unido). */
 const Aliquotas: React.FC = () => (
   <div style={{display: 'flex', gap: 60, alignItems: 'flex-end'}}>
@@ -87,7 +96,7 @@ export const SEQ: Plano[] = [
   {at: 'Então por que uma', bg: V('A04.mp4', L.A04, '57% 50%'), infos: [{at: 'recado', hold: true, el: <Big>POR QUE TE MANDARAM ISSO?</Big>}]},
   {at: 'Fui atrás', bg: V('C08.mp4', L.C08, '35% 50%'), infos: [{at: 'Fui atrás', d: 1.6, el: <Big size={130}>FUI ATRÁS</Big>}]},
   {at: 'O Brasil acabou', bg: F('A25.jpg'), src: 'Foto de arquivo: plenário da Câmara · Roque de Sá/Agência Senado (CC BY)', infos: [{at: 'aprovar', hold: true, el: <Tag size={90}>O BRASIL APROVOU</Tag>}]},
-  {at: 'A França e', bg: F('C19.jpg', '56% 40%'), infos: [{at: 'França', pos: 'l', y: 220, hold: true, el: <Big size={120}>FRANÇA</Big>}]},
+  {at: 'A França e', bg: F('C23.jpg', '35% 50%'), infos: [{at: 'França', pos: 'l', y: 220, hold: true, el: <><Big size={120}>FRANÇA</Big><FR /></>}]},
   {at: 'o Reino Unido fizeram', bg: F('C21.jpg'), infos: [{at: 'Reino Unido', pos: 'l', y: 220, hold: true, el: <><Big size={120}>REINO UNIDO</Big><Tag>ANOS ATRÁS</Tag></>}]},
   {at: 'E lá alguém', bg: V('C25.mp4', L.C25), infos: [{at: 'quem pagou', hold: true, el: <Big>ALGUÉM FOI CONFERIR QUEM PAGOU</Big>}]},
   {at: 'O imposto é das gigantes', bg: F('B16.jpg', '60% 40%'), infos: [{at: 'O imposto', el: <Big>O IMPOSTO É DAS GIGANTES</Big>}, {at: 'mas quem paga', key: true, hold: true, el: <><Big>O IMPOSTO É DAS GIGANTES</Big><Tag size={84}>MAS QUEM PAGA A CONTA NO FINAL?</Tag></>}]},
@@ -164,15 +173,15 @@ export const SEQ: Plano[] = [
   {at: 'E a empresa nem', bg: PR(300, 520), infos: [{at: 'vai pagar mais', pos: 'l', y: 260, el: <><Note>A MENSAGEM DIZ</Note><Big>VOCÊ VAI PAGAR MAIS</Big></>}, {at: 'Não diz que', pos: 'l', y: 260, el: <><Note>NÃO DIZ</Note><Big>QUE É SOBRE A COMISSÃO</Big></>}, {at: 'coisa de centavos', pos: 'l', y: 260, hold: true, el: <><Note>NEM QUE, POR COMPRA,</Note><Big color={ACC}>PODE SER CENTAVOS</Big></>}]},
   {at: 'A mensagem veio', bg: F('B18.jpg', '70% 50%'), infos: [{at: 'e-mail', pos: 'l', y: 200, hold: true, el: <Tag>E-MAIL</Tag>}, {at: 'aplicativo', pos: 'l', y: 366, hold: true, el: <Tag>APLICATIVO</Tag>}, {at: 'pelo WhatsApp', pos: 'l', y: 532, hold: true, el: <Tag>WHATSAPP</Tag>}, {at: 'mesmo dia', pos: 'l', y: 698, hold: true, el: <Note>NO MESMO DIA DA VOTAÇÃO NA CÂMARA (09/12/2026)</Note>}]},
   {at: 'Não tem nada', bg: V('A35.mp4', L.A35, '50% 50%', 5), infos: [{at: 'ilegal', el: <Note>NÃO TEM NADA DE ILEGAL</Note>}, {at: 'tem lado', key: true, hold: true, el: <><Big>A MENSAGEM</Big><Tag size={110}>TEM LADO</Tag></>}]},
-  {at: 'Pra saber o que pesa', bg: F('C19.jpg', '56% 40%'), infos: [{at: 'quem já fez antes', hold: true, el: <Big>QUEM JÁ FEZ ANTES?</Big>}]},
+  {at: 'Pra saber o que pesa', bg: F('C20.jpg', '50% 45%'), infos: [{at: 'quem já fez antes', hold: true, el: <Big>QUEM JÁ FEZ ANTES?</Big>}]},
 
   // ───── 4. O spoiler: França e Reino Unido ─────
   {at: 'E é aqui que eu sei', bg: F('C23.jpg'), over: (t0, t1, at) => <Tarja at={t0 + 0.05} rip={at('O Brasil não é o primeiro') - 0.25} until={t1 + 0.4} />},
   {at: 'O Brasil não é o primeiro', bg: F('C20.jpg'), infos: [{at: 'imposto sobre serviços', hold: true, el: <><Note>NA EUROPA</Note><Big>IMPOSTO SOBRE SERVIÇOS DIGITAIS</Big></>}]},
-  {at: 'A França criou', bg: F('C19.jpg', '56% 40%'), infos: [{at: '2019', pos: 'l', y: 220, hold: true, el: <><Big>FRANÇA · 2019</Big><Tag size={110}>3%</Tag><Note>PUBLICIDADE DIGITAL E INTERMEDIAÇÃO</Note></>}, {at: 'Quase o nosso', pos: 'r', y: 220, hold: true, el: <><Note>BRASIL</Note><Big size={150} color={ACC}>5%</Big></>}]},
+  {at: 'A França criou', bg: F('C23.jpg', '70% 45%'), infos: [{at: '2019', pos: 'l', y: 220, hold: true, el: <><FR w={120} /><Big>FRANÇA · 2019</Big><Tag size={110}>3%</Tag><Note>PUBLICIDADE DIGITAL E INTERMEDIAÇÃO</Note></>}, {at: 'Quase o nosso', pos: 'r', y: 220, hold: true, el: <><Note>BRASIL</Note><Big size={150} color={ACC}>5%</Big></>}]},
   {at: 'O Reino Unido veio', bg: F('C21.jpg'), infos: [{at: '2020', pos: 'l', y: 220, hold: true, el: <><Big>REINO UNIDO · 2020</Big><Tag size={110}>2%</Tag><Note>BUSCA · REDE SOCIAL · MARKETPLACE</Note></>}]},
   {at: 'E a Amazon?', bg: F('A32.jpg', '50% 60%'), infos: [{at: 'Amazon', d: 1.6, el: <Big size={140}>E A AMAZON?</Big>}]},
-  {at: 'Na França, em 2019', bg: F('C23.jpg'), src: 'Tax Foundation (2019, 2020)', infos: [{at: 'tarifas iam subir', pos: 'l', y: 240, hold: true, el: <><Note>FRANÇA · 2019 · AVISO AOS VENDEDORES</Note><Big>TARIFAS</Big><Tag size={110}>+3%</Tag></>}]},
+  {at: 'Na França, em 2019', bg: V('B26.mp4', L.B26, '30% 50%', 12), src: 'Tax Foundation (2019, 2020)', infos: [{at: 'tarifas iam subir', pos: 'l', y: 240, hold: true, el: <><Note>FRANÇA · 2019 · AVISO AOS VENDEDORES</Note><Big>TARIFAS</Big><Tag size={110}>+3%</Tag></>}]},
   {at: 'No Reino Unido, em 2020', bg: F('C22.jpg', '50% 40%'), src: 'Tax Foundation (2019, 2020)', infos: [{at: 'tarifas 2%', pos: 'l', y: 240, hold: true, el: <><Note>REINO UNIDO · 2020</Note><Big>TARIFAS</Big><Tag size={110}>+2%</Tag></>}]},
   {at: 'O imposto era da Amazon', bg: V('A34.mp4', L.A34, '50% 50%', 3), infos: [{at: 'passou pro vendedor', key: true, hold: true, el: <Tag size={84}>A AMAZON PASSOU PRO VENDEDOR</Tag>}]},
   {at: 'O que o Mercado Livre anunciou', bg: PR(120, 330), infos: [{at: 'já tinha acontecido', pos: 'l', y: 280, hold: true, el: <Big>LÁ JÁ TINHA ACONTECIDO</Big>}]},
