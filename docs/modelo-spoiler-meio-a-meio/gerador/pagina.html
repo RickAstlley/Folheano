@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>carregando</title>
+<style>
+@font-face { font-family: 'Mont'; font-weight: 700; src: url('%%FONTES%%/montserrat/files/montserrat-latin-700-normal.woff2'); }
+@font-face { font-family: 'Mont'; font-weight: 800; src: url('%%FONTES%%/montserrat/files/montserrat-latin-800-normal.woff2'); }
+@font-face { font-family: 'Mont'; font-weight: 900; src: url('%%FONTES%%/montserrat/files/montserrat-latin-900-normal.woff2'); }
+html, body { margin: 0; background: #002776; }
+#tela { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #002776; font-family: 'Mont', sans-serif; }
+.cena { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; visibility: hidden; }
+.cena > svg { position: absolute; left: 0; top: 0; }
+#titulo { position: absolute; left: 0; right: 0; top: 70px; text-align: center; z-index: 40; pointer-events: none; }
+#titulo .g { display: block; font-weight: 900; font-size: 150px; line-height: 1; color: #FFDF00; letter-spacing: -2px;
+  -webkit-text-stroke: 22px #002776; paint-order: stroke fill; }
+#titulo .p { display: block; margin-top: 6px; font-weight: 800; font-size: 50px; color: #fff; -webkit-text-stroke: 12px #002776; paint-order: stroke fill; }
+#titulo span.l { display: inline-block; white-space: pre; }
+#legenda { position: absolute; left: 0; right: 0; bottom: 54px; text-align: center; z-index: 50; }
+#legenda i { font-style: normal; font-weight: 800; font-size: 44px; color: #fff; -webkit-text-stroke: 8px #002776; paint-order: stroke fill; padding: 0 5px; }
+#legenda i.agora { color: #FFDF00; }
+#legenda i.vem { color: #fff; opacity: .55; }
+</style>
+</head>
+<body>
+<div id="tela">
+  <div id="cenas"></div>
+  <div id="video" style="position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;z-index:30;opacity:0"><img id="vidA" style="width:1920px;height:1080px;object-fit:cover;transform-origin:50% 50%"></div>
+  <div id="titulo"></div>
+  <div id="legenda"></div>
+</div>
+<script>
+%%JS%%
+/* ================= render(t) ================= */
+async function render(t) {
+  for (const nome in CENA) if (aplicaCena(nome, t)) ANIMA[nome](t);
+  await renderVideo(t); titulo(t); legenda(t);
+}
+document.fonts.ready.then(async () => { await render(0); document.title = 'pronto'; });
+</script>
+</body>
+</html>
