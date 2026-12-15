@@ -114,7 +114,7 @@ export const SEQ: Plano[] = [
     at: 'Eu sei como termina',
     bg: F('C23.jpg'),
     infos: [{at: 'Eu sei', d: 1.2, el: <Big size={130}>EU SEI COMO TERMINA.</Big>}],
-    over: (t0, t1, at) => <Tarja at={at('termina') + 0.25} until={t1 + 0.6} />,
+    over: (t0, t1, at) => <Tarja at={at('como') - 0.05} until={t1 + 0.6} />,
   },
 
   // ───── 2. O que o Congresso aprovou ─────
